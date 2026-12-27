@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">Нік не може бути порожнім</string>
     <string name="welcome_nick_error_invalid">Нік містить недопустимі символи</string>
     <string name="welcome_nick_error_long">Нік має містити не більше 16 символів</string>
+    <string name="setup_step">Крок %1$d з %2$d</string>
+    <string name="setup_topics_title">Що вас цікавить?</string>
+    <string name="setup_topics_subtitle">Виберіть кілька тем, і ми запропонуємо канали, до яких можна приєднатися.</string>
+    <string name="setup_topics_loading">Завантаження пропозицій…</string>
+    <string name="setup_topics_unavailable">Зараз не вдається завантажити пропозиції. Ви можете пропустити цей крок і знайти канали пізніше в розділі «Мережі».</string>
+    <string name="setup_channels_title">Запропоновані канали</string>
+    <string name="setup_channels_subtitle">Позначте канали, до яких хочете приєднатися. Будь-який з них можна залишити пізніше.</string>
+    <string name="setup_channel_users">Користувачів: %1$s</string>
+    <string name="setup_topic_show_all">Показати всі (%1$d)</string>
+    <string name="setup_finish">Готово</string>
+    <string name="setup_finish_count">Готово (вибрано: %1$d)</string>
+    <string name="discover_title">Знайти канали</string>
+    <string name="discover_join_count">Приєднатися (%1$d)</string>
+    <string name="discover_search_hint">Пошук каналів</string>
+    <string name="discover_search_clear">Очистити пошук</string>
+    <string name="discover_searching">Пошук…</string>
+    <string name="discover_no_results">Канали не знайдено. Спробуйте інше слово.</string>
+    <string name="discover_search_failed">Пошук зараз недоступний.</string>
+    <string name="discover_load_more">Завантажити ще</string>
+    <string name="discover_results_count">Результатів: %1$s</string>
+    <string name="discover_added">Додано</string>
+    <string name="topic_chat">Спілкування</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Програмування</string>
+    <string name="topic_gaming">Ігри</string>
+    <string name="topic_music">Музика і радіо</string>
+    <string name="topic_anime">Аніме і манга</string>
+    <string name="topic_retro">Ретрокомп’ютери</string>
+    <string name="topic_security">Безпека і приватність</string>
+    <string name="topic_science">Наука і космос</string>
+    <string name="topic_sports">Спорт</string>
+    <string name="topic_movies">Фільми і серіали</string>
+    <string name="topic_books">Книги і письмо</string>
+    <string name="topic_news">Новини</string>
+    <string name="topic_help">Допомога з IRC</string>
 
     <!-- Common / Navigation -->
     <string name="back">Назад</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">Перемістити вгору</string>
     <string name="networks_move_down">Перемістити вниз</string>
     <string name="networks_empty_detail">Виберіть мережу, щоб побачити її відомості</string>
+    <string name="networks_open">Відкрити</string>
+    <string name="networks_summary">Підключено: %1$d з %2$d</string>
+    <string name="networks_section_favourites">Улюблені</string>
+    <string name="networks_section_other">Інші мережі</string>
+    <string name="networks_search">Пошук мереж</string>
+    <string name="networks_search_empty">Немає відповідних мереж</string>
+    <string name="networks_info_server">Сервер</string>
+    <string name="networks_info_security">Безпека</string>
+    <string name="networks_info_tls">Шифрування (TLS)</string>
+    <string name="networks_info_plaintext">Без шифрування</string>
+    <string name="networks_info_account">Акаунт</string>
+    <string name="networks_info_lag">Затримка</string>
+    <string name="networks_info_lag_ms">%1$d мс</string>
+    <string name="networks_info_proxy">Проксі</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Канали</string>
@@ -462,7 +512,6 @@
     <string name="list_title">Список каналів</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Отримати поточні режими</string>
     <string name="chat_key_password_label">Ключ / пароль</string>
     <string name="chat_max_users_label">Макс. користувачів</string>
     <string name="chat_message_label">Повідомлення</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">Заглушення</string>
     <string name="chat_except_title">Винятки</string>
     <string name="chat_invex_title">Invex</string>
-    <string name="chat_text_formatting">Форматування тексту</string>
     <string name="chat_send_message">Надіслати повідомлення</string>
     <string name="chat_user_list">Список користувачів</string>
     <string name="chat_drag_reorder">Перетягніть, щоб змінити порядок</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">Дозволити попередній перегляд зображень і посилань YouTube, надісланих у чат. Посилання Twitter/X розпізнаються через fxtwitter.com - перегляд не відбувається автоматично.</string>
     <string name="setting_previews_wifi_only">Лише Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Завантажувати перегляди лише за підключення до Wi-Fi, щоб не витрачати мобільні дані.</string>
+    <string name="setting_media_cache">Кеш</string>
+    <string name="setting_media_cache_size">Кешовані файли займають %1$s</string>
+    <string name="setting_media_cache_desc">Перегляди зображень і файли відеоплеєра. Їхній розмір обмежено, за потреби вони завантажуються знову.</string>
+    <string name="setting_media_cache_clear">Очистити кеш</string>
     <string name="theme_system_default">Системна</string>
     <string name="settings_export_backup">Експортувати резервну копію</string>
     <string name="settings_restore_backup">Відновити з резервної копії</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">Власний файл шрифту…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Тема</string>
-    <string name="chat_modes_panel">Режими каналу</string>
     <string name="chat_mode_no_external">Без зовнішніх повідомлень</string>
     <string name="chat_mode_no_external_desc">Блокувати повідомлення від користувачів, яких немає в каналі</string>
     <string name="chat_mode_ops_topic">Тема лише для операторів</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">URL домашньої сторінки</string>
     <string name="metadata_pronouns">Займенники</string>
     <string name="metadata_bio">Про себе</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Канал</string>
+    <string name="chan_tools_tab_modes">Режими</string>
+    <string name="chan_tools_tab_people">Люди</string>
+    <string name="chan_tools_refresh">Оновити</string>
+    <string name="chan_topic_undo">Скасувати зміни</string>
+    <string name="chan_profile_title">Профіль каналу</string>
+    <string name="chan_profile_desc">Зображення й назва каналу у списках розмов і сповіщеннях, у HexDroid та інших клієнтах із підтримкою метаданих каналів.</string>
+    <string name="chan_profile_unsupported">Для зображень і назв каналів потрібен сервер із draft/metadata-2. Цей сервер його не підтримує.</string>
+    <string name="chan_profile_avatar">Адреса зображення (https)</string>
+    <string name="chan_profile_avatar_error">Вкажіть адресу, що починається з https://</string>
+    <string name="chan_profile_display_name">Відображуване ім\'я</string>
+    <string name="chan_profile_save">Зберегти профіль</string>
+    <string name="chan_profile_saved">Збережено</string>
+    <string name="chan_profile_waiting">Надіслано. Очікування відповіді сервера.</string>
+    <string name="chan_profile_no_reply">Сервер не підтвердив зміну. Якщо він відмовив, причина у вкладці сервера.</string>
+    <string name="chan_profile_clear_hint">Очистіть поле й збережіть, щоб видалити його.</string>
+    <string name="chan_modes_joining">Вхід</string>
+    <string name="chan_modes_messages">Повідомлення</string>
+    <string name="chan_modes_listing">Тема й видимість</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Зареєструвати акаунт</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(повідомлення видалив %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(повідомлення видалив %1$s: %2$s)</string>
     <string name="vm_history_divider">── Історія чату • Останнє повідомлення: %1$s ──</string>
-    <string name="vm_history_gap">── Деяких старіших повідомлень досі бракує. Відкрийте цю розмову знову, щоб продовжити їх завантаження ──</string>
+    <string name="vm_history_gap">Тут бракує повідомлень. Натисніть, щоб завантажити їх</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">Мережі (%1$d): %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">Перегляньте текст, перш ніж публікувати його.</string>
     <string name="debug_info_copy">Копіювати</string>
     <string name="debug_info_copied">Діагностичні дані скопійовано</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Вставити емодзі</string>
+    <string name="emoji_recent">Нещодавні</string>
+    <string name="emoji_recent_empty">Тут з’являться емодзі, які ви використовуєте</string>
+    <string name="emoji_smileys">Смайли</string>
+    <string name="emoji_people">Люди</string>
+    <string name="emoji_nature">Тварини й природа</string>
+    <string name="emoji_food">Їжа й напої</string>
+    <string name="emoji_activities">Заняття</string>
+    <string name="emoji_travel">Подорожі й місця</string>
+    <string name="emoji_objects">Предмети</string>
+    <string name="emoji_symbols">Символи</string>
+    <string name="emoji_flags">Прапори</string>
+    <string name="composer_tab_emoji">Емодзі</string>
+    <string name="composer_tab_format">Форматування</string>
+    <string name="composer_cd_picker">Форматування, емодзі та завантаження файлів</string>
+    <string name="chat_fmt_applies_selection">Застосовується до виділеного тексту</string>
+    <string name="chat_fmt_applies_next">Застосовується до того, що ви введете далі</string>
+    <string name="menu_mentions">Згадки</string>
+    <string name="menu_mentions_count">Згадки (%1$d)</string>
+    <string name="mentions_title">Згадки</string>
+    <string name="mentions_empty">Тут з’являться повідомлення, у яких вас згадують.</string>
+    <string name="mentions_clear">Очистити</string>
+    <string name="mentions_clear_title">Очистити згадки?</string>
+    <string name="mentions_clear_body">Прибрати всі згадки з цього списку? Самі повідомлення залишаться у своїх розмовах.</string>
+    <string name="mentions_dismiss">Прибрати зі списку</string>
+    <string name="menu_notify_list">Список стеження</string>
+    <string name="notify_list_title">Список стеження: %1$s</string>
+    <string name="notify_list_desc">Сервер повідомляє HexDroid, коли ці люди з’являються в мережі або виходять з неї.</string>
+    <string name="notify_add">Додати</string>
+    <string name="notify_add_hint">Нік</string>
+    <string name="notify_empty">У списку стеження поки нікого немає.</string>
+    <string name="notify_online">у мережі</string>
+    <string name="notify_offline">не в мережі</string>
+    <string name="notify_unknown">статус невідомий</string>
+    <string name="notify_remove">Видалити %1$s</string>
+    <string name="notify_unsupported">Цей сервер не підтримує MONITOR, тому статус у мережі недоступний.</string>
+    <string name="nick_notify_add">Додати до списку стеження</string>
+    <string name="nick_notify_add_desc">Повідомляти, коли користувач з’явиться в мережі</string>
+    <string name="nick_notify_remove">Видалити зі списку стеження</string>
+    <string name="nick_notify_remove_desc">Більше не стежити за появою в мережі</string>
+    <string name="notif_watched_online_title">%1$s у мережі</string>
+    <string name="notif_watched_online_text">Зараз у мережі на %1$s</string>
+    <string name="notif_mark_read">Позначити як прочитане</string>
+    <string name="notif_mute_hour">Без звуку на 1 годину</string>
+    <string name="channel_settings_muted_until">Сповіщення призупинено до %1$s</string>
+    <string name="channel_settings_unmute_now">Відновити</string>
+    <string name="vm_notify_added">%1$s додано до списку стеження</string>
+    <string name="vm_notify_already">%1$s уже в списку стеження</string>
+    <string name="vm_notify_empty">Список стеження порожній. Додайте когось командою /notify &lt;нік&gt;.</string>
+    <string name="vm_notify_list">Список стеження (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s немає у списку стеження</string>
+    <string name="vm_notify_removed">%1$s видалено зі списку стеження</string>
+    <string name="vm_notify_usage">Використання: /notify [нік] або /unnotify &lt;нік&gt;</string>
+    <string name="vm_say_usage">Використання: /say &lt;текст&gt;</string>
+    <string name="vm_server_buffer_text">Це вікно сервера, тому введений тут текст не надсилається. Зайдіть на канал командою /join #канал або надішліть сиру команду через /quote.</string>
+    <string name="cmd_say">Надіслати текст як є, навіть якщо він починається з /</string>
+    <string name="cmd_notify">Показати список стеження або додати до нього нік</string>
+    <string name="cmd_unnotify">Видалити нік зі списку стеження</string>
+    <string name="cmd_mentions">Відкрити список повідомлень, у яких вас згадують</string>
+    <string name="paste_guard_body">Кожен рядок буде надіслано окремим повідомленням.</string>
+    <string name="paste_guard_batched">Це буде надіслано одним багаторядковим повідомленням. Клієнти без підтримки багаторядкових повідомлень покажуть кожен рядок окремо.</string>
+    <string name="paste_upload">Завантажити як paste і надіслати посилання</string>
+    <string name="paste_one_line">Об’єднати в один рядок</string>
+    <string name="paste_uploading">Завантаження…</string>
+    <string name="paste_upload_failed">Не вдалося завантажити: %1$s</string>
+    <string name="paste_no_service">Для цієї мережі немає доступного сервісу paste.</string>
+    <string name="paste_no_upload_hint">Щоб завантажувати довгий текст як paste, укажіть сервіс paste у розділі Налаштування &gt; Чат і повідомлення.</string>
+    <string name="share_to_title">Поділитися в</string>
+    <string name="share_no_targets">Спершу відкрийте канал або приватну розмову.</string>
+    <string name="share_no_upload">У цій мережі немає сервісу завантаження, тому файли не надіслано.</string>
+    <string name="share_no_upload_short">немає завантаження файлів</string>
+    <string name="section_paste_guard">Довгі вставки</string>
+    <string name="setting_paste_guard">Питати перед надсиланням довгих вставок</string>
+    <string name="setting_paste_guard_desc">Якщо повідомлення піде багатьма рядками, виберіть: надіслати їх, об’єднати в один рядок або завантажити як paste.</string>
+    <string name="setting_paste_guard_lines">Питати, якщо рядків більше</string>
+    <string name="setting_paste_service">Сервіс paste</string>
+    <string name="setting_paste_service_desc">Куди «Завантажити як paste» надсилає довгий текст. Типово pastebin.cloud. Можна вказати адресу api.php іншого сайту Paste або будь-який сервіс, що приймає текст у тілі запиту й відповідає посиланням. Залиште порожнім, щоб натомість використовувати сервіс завантаження мережі, якщо він є.</string>
+    <string name="setting_paste_service_https">Потрібна адреса https://</string>
+    <string name="setting_link_previews">Попередній перегляд посилань</string>
+    <string name="setting_link_previews_desc">Показує заголовок сторінки за посиланням під повідомленням. HexDroid сам завантажує сторінку, тому сайт бачить вашу IP-адресу. Лише посилання https у публічному інтернеті й ніколи в мережі через проксі.</string>
+    <string name="setting_notify_list_alerts">Сповіщення списку стеження</string>
+    <string name="setting_notify_list_alerts_desc">Показувати сповіщення, коли хтось зі списку стеження мережі з’являється в мережі.</string>
+    <string name="setting_auto_away">Автоматична відсутність</string>
+    <string name="setting_auto_away_desc">Позначає вас відсутнім, коли HexDroid деякий час у фоні, і знімає позначку, коли ви повертаєтеся. Відсутність, яку ви встановили самі, не змінюється.</string>
+    <string name="setting_auto_away_minutes">Хвилин у фоні</string>
+    <string name="setting_auto_away_message">Повідомлення про відсутність</string>
+    <string name="setting_auto_away_bouncers">Також для з’єднань через баунсер</string>
+    <string name="setting_auto_away_bouncers_desc">Типово вимкнено, бо баунсер зазвичай сам позначає вас відсутнім, коли жоден клієнт не під’єднаний.</string>
+    <string name="auto_away_default">Відсутній (авто)</string>
+    <string name="setting_theme_colour">Колір акценту</string>
+    <string name="theme_colour_default">Синій HexDroid</string>
+    <string name="theme_colour_dynamic">Кольори шпалер</string>
+    <string name="theme_colour_teal">Бірюзовий</string>
+    <string name="theme_colour_green">Зелений</string>
+    <string name="theme_colour_purple">Фіолетовий</string>
+    <string name="theme_colour_pink">Рожевий</string>
+    <string name="theme_colour_orange">Помаранчевий</string>
+    <string name="theme_colour_red">Червоний</string>
+    <string name="theme_colour_custom">Власний</string>
+    <string name="setting_bubbles">Спливаючі чати</string>
+    <string name="setting_bubbles_desc">Сповіщення про повідомлення пропонують відкрити розмову у спливаючому чаті. Вимкніть, щоб прибрати кнопку спливаючого чату й закрити відкриті. Android також вирішує у своїх налаштуваннях сповіщень, які розмови можуть відкриватися у спливаючих чатах.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Очистити тему</string>
+    <string name="paste_upload_to">Завантаження на %1$s</string>
+    <string name="paste_upload_to_filehost">Використовується сервіс завантаження цієї мережі</string>
+    <string name="network_delete_title">Видалити %1$s?</string>
+    <string name="network_delete_body">Її налаштування, збережені паролі, клієнтський сертифікат, ключі шифрування та налаштування каналів буде видалено з цього пристрою. Збережені журнали чату залишаться. Це не можна скасувати.</string>
+    <string name="script_remove_title">Вилучити %1$s?</string>
+    <string name="script_remove_body">Скрипт буде видалено з цього пристрою. Це не можна скасувати.</string>
+    <string name="script_remove_body_bundled">«Відновити стандартні скрипти» поверне його, але зміни в ньому буде втрачено.</string>
+    <string name="passphrase_show">Показати парольну фразу</string>
+    <string name="passphrase_hide">Приховати парольну фразу</string>
 </resources>

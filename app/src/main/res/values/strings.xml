@@ -13,6 +13,44 @@
     <string name="welcome_nick_error_invalid">Nickname contains invalid characters</string>
     <string name="welcome_nick_error_long">Nickname must be 16 characters or fewer</string>
 
+    <!-- Setup: topics and suggested channels -->
+    <string name="setup_suggested_by_netsplit" translatable="false">Provided by netsplit.de</string>
+    <string name="setup_step">Step %1$d of %2$d</string>
+    <string name="setup_topics_title">What are you into?</string>
+    <string name="setup_topics_subtitle">Pick a few topics and we\'ll suggest channels to join.</string>
+    <string name="setup_topics_loading">Loading suggestions…</string>
+    <string name="setup_topics_unavailable">Suggestions can\'t be loaded right now. You can skip this step and find channels later from Networks.</string>
+    <string name="setup_channels_title">Suggested channels</string>
+    <string name="setup_channels_subtitle">Tick the channels you\'d like to join. You can leave any of them later.</string>
+    <string name="setup_channel_users">Users: %1$s</string>
+    <string name="setup_topic_show_all">Show all %1$d</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_finish_count">Finish (%1$d selected)</string>
+    <string name="discover_title">Find channels</string>
+    <string name="discover_join_count">Join (%1$d)</string>
+    <string name="discover_search_hint">Search channels</string>
+    <string name="discover_search_clear">Clear search</string>
+    <string name="discover_searching">Searching…</string>
+    <string name="discover_no_results">No channels found. Try another word.</string>
+    <string name="discover_search_failed">Search isn\'t available right now.</string>
+    <string name="discover_load_more">Load more</string>
+    <string name="discover_results_count">Results: %1$s</string>
+    <string name="discover_added">Added</string>
+    <string name="topic_chat">Chat and hang out</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Programming</string>
+    <string name="topic_gaming">Gaming</string>
+    <string name="topic_music">Music and radio</string>
+    <string name="topic_anime">Anime and manga</string>
+    <string name="topic_retro">Retro computing</string>
+    <string name="topic_security">Security and privacy</string>
+    <string name="topic_science">Science and space</string>
+    <string name="topic_sports">Sport</string>
+    <string name="topic_movies">Films and TV</string>
+    <string name="topic_books">Books and writing</string>
+    <string name="topic_news">News</string>
+    <string name="topic_help">IRC help</string>
+
     <!-- Common / Navigation -->
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
@@ -457,6 +495,21 @@
     <string name="networks_move_up">Move up</string>
     <string name="networks_move_down">Move down</string>
     <string name="networks_empty_detail">Choose a network to see its details</string>
+    <string name="networks_open">Open</string>
+    <string name="networks_summary">%1$d of %2$d connected</string>
+    <string name="networks_section_favourites">Favourites</string>
+    <string name="networks_section_other">Other networks</string>
+    <string name="networks_search">Search networks</string>
+    <string name="networks_search_empty">No networks match</string>
+    <string name="networks_info_server">Server</string>
+    <string name="networks_info_security">Security</string>
+    <string name="networks_info_tls">Encrypted (TLS)</string>
+    <string name="networks_info_plaintext">Not encrypted</string>
+    <string name="networks_info_account">Account</string>
+    <string name="networks_info_lag">Lag</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">Proxy</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Channels</string>
@@ -464,7 +517,6 @@
     <string name="list_title">Channel list</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Fetch current modes</string>
     <string name="chat_key_password_label">Key / password</string>
     <string name="chat_max_users_label">Max users</string>
     <string name="chat_message_label">Message</string>
@@ -474,7 +526,6 @@
     <string name="chat_quiets_title">Quiets</string>
     <string name="chat_except_title">Except</string>
     <string name="chat_invex_title">Invex</string>
-    <string name="chat_text_formatting">Text formatting</string>
     <string name="chat_send_message">Send message</string>
     <string name="chat_user_list">User list</string>
     <string name="chat_drag_reorder">Drag to reorder</string>
@@ -685,6 +736,10 @@
     <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter/X links are resolved via fxtwitter.com - Previews are not automatic.</string>
     <string name="setting_previews_wifi_only">Wi-Fi only</string>
     <string name="setting_previews_wifi_only_desc">Only load previews when connected to Wi-Fi to avoid using mobile data.</string>
+    <string name="setting_media_cache">Cache</string>
+    <string name="setting_media_cache_size">Cached files use %1$s</string>
+    <string name="setting_media_cache_desc">Image previews and the video player\'s files. They stay within a size limit and download again when needed.</string>
+    <string name="setting_media_cache_clear">Clear cache</string>
     <string name="theme_system_default">System default</string>
     <string name="settings_export_backup">Export backup</string>
     <string name="settings_restore_backup">Restore backup</string>
@@ -696,7 +751,6 @@
     <string name="settings_custom_font">Custom font file…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topic</string>
-    <string name="chat_modes_panel">Channel modes</string>
     <string name="chat_mode_no_external">No external messages</string>
     <string name="chat_mode_no_external_desc">Block messages from users not in the channel</string>
     <string name="chat_mode_ops_topic">Ops-only topic</string>
@@ -877,6 +931,26 @@
     <string name="metadata_homepage">Homepage URL</string>
     <string name="metadata_pronouns">Pronouns</string>
     <string name="metadata_bio">Bio</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Channel</string>
+    <string name="chan_tools_tab_modes">Modes</string>
+    <string name="chan_tools_tab_people">People</string>
+    <string name="chan_tools_refresh">Refresh</string>
+    <string name="chan_topic_undo">Undo changes</string>
+    <string name="chan_profile_title">Channel profile</string>
+    <string name="chan_profile_desc">The picture and name shown for this channel in conversation lists and notifications, in HexDroid and other clients that support channel metadata.</string>
+    <string name="chan_profile_unsupported">Channel pictures and names need a server with draft/metadata-2. This one doesn\'t offer it.</string>
+    <string name="chan_profile_avatar">Picture address (https)</string>
+    <string name="chan_profile_avatar_error">Use an address that starts with https://</string>
+    <string name="chan_profile_display_name">Display name</string>
+    <string name="chan_profile_save">Save profile</string>
+    <string name="chan_profile_saved">Saved</string>
+    <string name="chan_profile_waiting">Sent. Waiting for the server.</string>
+    <string name="chan_profile_no_reply">The server hasn\'t confirmed this. If it refused, the reason is in the server tab.</string>
+    <string name="chan_profile_clear_hint">Empty a field and save to remove it.</string>
+    <string name="chan_modes_joining">Joining</string>
+    <string name="chan_modes_messages">Messages</string>
+    <string name="chan_modes_listing">Topic and listing</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Register account</string>
@@ -1507,7 +1581,7 @@
     <string name="vm_ev_message_deleted">(message deleted by %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(message deleted by %1$s: %2$s)</string>
     <string name="vm_history_divider">── Chat history • Last message: %1$s ──</string>
-    <string name="vm_history_gap">── Some older messages are still missing. Reopen this conversation to keep loading them ──</string>
+    <string name="vm_history_gap">Some messages are missing here. Tap to load them</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d networks: %2$s</string>
@@ -1943,4 +2017,119 @@
     <string name="debug_info_check">Read it through before sharing it publicly.</string>
     <string name="debug_info_copy">Copy</string>
     <string name="debug_info_copied">Debug info copied</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Insert emoji</string>
+    <string name="emoji_recent">Recently used</string>
+    <string name="emoji_recent_empty">Emoji you use will appear here</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">People</string>
+    <string name="emoji_nature">Animals and nature</string>
+    <string name="emoji_food">Food and drink</string>
+    <string name="emoji_activities">Activities</string>
+    <string name="emoji_travel">Travel and places</string>
+    <string name="emoji_objects">Objects</string>
+    <string name="emoji_symbols">Symbols</string>
+    <string name="emoji_flags">Flags</string>
+    <string name="composer_tab_emoji">Emoji</string>
+    <string name="composer_tab_format">Formatting</string>
+    <string name="composer_cd_picker">Formatting, emoji and uploads</string>
+    <string name="chat_fmt_applies_selection">Applies to the selected text</string>
+    <string name="chat_fmt_applies_next">Applies to what you type next</string>
+    <string name="menu_mentions">Mentions</string>
+    <string name="menu_mentions_count">Mentions (%1$d)</string>
+    <string name="mentions_title">Mentions</string>
+    <string name="mentions_empty">Messages that mention you will appear here.</string>
+    <string name="mentions_clear">Clear</string>
+    <string name="mentions_clear_title">Clear mentions?</string>
+    <string name="mentions_clear_body">Remove every mention from this list? The messages stay in their conversations.</string>
+    <string name="mentions_dismiss">Remove from list</string>
+    <string name="menu_notify_list">Notify list</string>
+    <string name="notify_list_title">Notify list: %1$s</string>
+    <string name="notify_list_desc">The server tells HexDroid when these people come online or go offline.</string>
+    <string name="notify_add">Add</string>
+    <string name="notify_add_hint">Nick</string>
+    <string name="notify_empty">Nobody is on the notify list yet.</string>
+    <string name="notify_online">online</string>
+    <string name="notify_offline">offline</string>
+    <string name="notify_unknown">status unknown</string>
+    <string name="notify_remove">Remove %1$s</string>
+    <string name="notify_unsupported">This server does not support MONITOR, so online status is not available.</string>
+    <string name="nick_notify_add">Add to notify list</string>
+    <string name="nick_notify_add_desc">Be told when they come online</string>
+    <string name="nick_notify_remove">Remove from notify list</string>
+    <string name="nick_notify_remove_desc">Stop watching for them coming online</string>
+    <string name="notif_watched_online_title">%1$s is online</string>
+    <string name="notif_watched_online_text">Online now on %1$s</string>
+    <string name="notif_mark_read">Mark as read</string>
+    <string name="notif_mute_hour">Mute for 1 hour</string>
+    <string name="channel_settings_muted_until">Notifications paused until %1$s</string>
+    <string name="channel_settings_unmute_now">Resume</string>
+    <string name="vm_notify_added">Added %1$s to the notify list</string>
+    <string name="vm_notify_already">%1$s is already on the notify list</string>
+    <string name="vm_notify_empty">The notify list is empty. Add someone with /notify &lt;nick&gt;.</string>
+    <string name="vm_notify_list">Notify list (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s is not on the notify list</string>
+    <string name="vm_notify_removed">Removed %1$s from the notify list</string>
+    <string name="vm_notify_usage">Usage: /notify [nick] or /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">Usage: /say &lt;text&gt;</string>
+    <string name="vm_server_buffer_text">This is the server window, so text typed here is not sent. Join a channel with /join #channel, or send a raw command with /quote.</string>
+    <string name="cmd_say">Send text as typed, even if it starts with /</string>
+    <string name="cmd_notify">Show the notify list, or add a nick to it</string>
+    <string name="cmd_unnotify">Remove a nick from the notify list</string>
+    <string name="cmd_mentions">Open the list of messages that mention you</string>
+    <string name="paste_guard_body">Each line goes out as a separate message.</string>
+    <string name="paste_guard_batched">This goes out as one multi-line message. Clients without multi-line support show every line separately.</string>
+    <string name="paste_upload">Upload as a paste and send the link</string>
+    <string name="paste_one_line">Join into one line</string>
+    <string name="paste_uploading">Uploading…</string>
+    <string name="paste_upload_failed">Upload failed: %1$s</string>
+    <string name="paste_no_service">No paste service is available for this network.</string>
+    <string name="paste_no_upload_hint">To upload long text as a paste instead, set a paste service in Settings &gt; Chat &amp; Messages.</string>
+    <string name="share_to_title">Share to</string>
+    <string name="share_no_targets">Open a channel or private chat first.</string>
+    <string name="share_no_upload">This network has no upload service, so the files were not shared.</string>
+    <string name="share_no_upload_short">no file uploads</string>
+    <string name="section_paste_guard">Long pastes</string>
+    <string name="setting_paste_guard">Ask before sending long pastes</string>
+    <string name="setting_paste_guard_desc">When a message would go out as many lines, choose whether to send them, join them into one line or upload them as a paste.</string>
+    <string name="setting_paste_guard_lines">Ask above this many lines</string>
+    <string name="setting_paste_service">Paste service</string>
+    <string name="setting_paste_service_desc">Where \"Upload as a paste\" sends long text. The default is pastebin.cloud. You can enter another Paste site\'s api.php address, or any service that takes the text as the request body and answers with a link. Leave blank to use the network\'s own upload service instead, where it has one.</string>
+    <string name="setting_paste_service_https">Must be an https:// address</string>
+    <string name="setting_link_previews">Link previews</string>
+    <string name="setting_link_previews_desc">Show the title of a linked web page under the message. HexDroid fetches the page itself, so the site sees your IP address. Only https links on the public internet, and never on a network that uses a proxy.</string>
+    <string name="setting_notify_list_alerts">Notify list alerts</string>
+    <string name="setting_notify_list_alerts_desc">Show a notification when someone on a network\'s notify list comes online.</string>
+    <string name="setting_auto_away">Auto-away</string>
+    <string name="setting_auto_away_desc">Mark you away after HexDroid has been in the background for a while, and back when you return. An away status you set yourself is left alone.</string>
+    <string name="setting_auto_away_minutes">Minutes in the background</string>
+    <string name="setting_auto_away_message">Away message</string>
+    <string name="setting_auto_away_bouncers">Also on bouncer connections</string>
+    <string name="setting_auto_away_bouncers_desc">Off by default, since a bouncer usually marks you away itself when no client is connected.</string>
+    <string name="auto_away_default">Away (auto)</string>
+    <string name="setting_theme_colour">Accent colour</string>
+    <string name="theme_colour_default">HexDroid blue</string>
+    <string name="theme_colour_dynamic">Wallpaper colours</string>
+    <string name="theme_colour_teal">Teal</string>
+    <string name="theme_colour_green">Green</string>
+    <string name="theme_colour_purple">Purple</string>
+    <string name="theme_colour_pink">Pink</string>
+    <string name="theme_colour_orange">Orange</string>
+    <string name="theme_colour_red">Red</string>
+    <string name="theme_colour_custom">Custom</string>
+    <string name="setting_bubbles">Conversation bubbles</string>
+    <string name="setting_bubbles_desc">Message notifications offer to open the conversation as a floating bubble. Turn off to remove the bubble button and close any open bubbles. Android also decides which conversations can bubble, in its notification settings.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Clear topic</string>
+    <string name="paste_upload_to">Uploads to %1$s</string>
+    <string name="paste_upload_to_filehost">Uses this network\'s upload service</string>
+    <string name="network_delete_title">Delete %1$s?</string>
+    <string name="network_delete_body">Its settings, saved passwords, client certificate, encryption keys and channel settings are removed from this device. Saved chat logs are kept. This can\'t be undone.</string>
+    <string name="script_remove_title">Remove %1$s?</string>
+    <string name="script_remove_body">The script is deleted from this device. This can\'t be undone.</string>
+    <string name="script_remove_body_bundled">Restore default scripts brings it back, but any changes made to it are lost.</string>
+    <string name="passphrase_show">Show passphrase</string>
+    <string name="passphrase_hide">Hide passphrase</string>
 </resources>

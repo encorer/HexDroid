@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">Bijnaam mag niet leeg zijn</string>
     <string name="welcome_nick_error_invalid">Bijnaam bevat ongeldige tekens</string>
     <string name="welcome_nick_error_long">Bijnaam mag maximaal 16 tekens zijn</string>
+    <string name="setup_step">Stap %1$d van %2$d</string>
+    <string name="setup_topics_title">Waar heb je interesse in?</string>
+    <string name="setup_topics_subtitle">Kies een paar onderwerpen en we stellen kanalen voor om lid van te worden.</string>
+    <string name="setup_topics_loading">Suggesties laden…</string>
+    <string name="setup_topics_unavailable">Suggesties kunnen nu niet worden geladen. Je kunt deze stap overslaan en later kanalen zoeken via Netwerken.</string>
+    <string name="setup_channels_title">Voorgestelde kanalen</string>
+    <string name="setup_channels_subtitle">Vink de kanalen aan waar je lid van wilt worden. Je kunt ze later altijd weer verlaten.</string>
+    <string name="setup_channel_users">Gebruikers: %1$s</string>
+    <string name="setup_topic_show_all">Alle %1$d tonen</string>
+    <string name="setup_finish">Voltooien</string>
+    <string name="setup_finish_count">Voltooien (%1$d geselecteerd)</string>
+    <string name="discover_title">Kanalen zoeken</string>
+    <string name="discover_join_count">Deelnemen (%1$d)</string>
+    <string name="discover_search_hint">Kanalen zoeken</string>
+    <string name="discover_search_clear">Zoekopdracht wissen</string>
+    <string name="discover_searching">Zoeken…</string>
+    <string name="discover_no_results">Geen kanalen gevonden. Probeer een ander woord.</string>
+    <string name="discover_search_failed">Zoeken is nu niet beschikbaar.</string>
+    <string name="discover_load_more">Meer laden</string>
+    <string name="discover_results_count">Resultaten: %1$s</string>
+    <string name="discover_added">Toegevoegd</string>
+    <string name="topic_chat">Kletsen en chillen</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Programmeren</string>
+    <string name="topic_gaming">Gaming</string>
+    <string name="topic_music">Muziek en radio</string>
+    <string name="topic_anime">Anime en manga</string>
+    <string name="topic_retro">Retrocomputing</string>
+    <string name="topic_security">Beveiliging en privacy</string>
+    <string name="topic_science">Wetenschap en ruimtevaart</string>
+    <string name="topic_sports">Sport</string>
+    <string name="topic_movies">Films en tv</string>
+    <string name="topic_books">Boeken en schrijven</string>
+    <string name="topic_news">Nieuws</string>
+    <string name="topic_help">IRC-hulp</string>
 
     <!-- Common / Navigation -->
     <string name="back">Terug</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">Omhoog</string>
     <string name="networks_move_down">Omlaag</string>
     <string name="networks_empty_detail">Kies een netwerk om de details te zien</string>
+    <string name="networks_open">Openen</string>
+    <string name="networks_summary">%1$d van %2$d verbonden</string>
+    <string name="networks_section_favourites">Favorieten</string>
+    <string name="networks_section_other">Andere netwerken</string>
+    <string name="networks_search">Netwerken zoeken</string>
+    <string name="networks_search_empty">Geen netwerken gevonden</string>
+    <string name="networks_info_server">Server</string>
+    <string name="networks_info_security">Beveiliging</string>
+    <string name="networks_info_tls">Versleuteld (TLS)</string>
+    <string name="networks_info_plaintext">Niet versleuteld</string>
+    <string name="networks_info_account">Account</string>
+    <string name="networks_info_lag">Vertraging</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">Proxy</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Kanalen</string>
@@ -462,7 +512,6 @@
     <string name="list_title">Kanalenlijst</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Huidige modi ophalen</string>
     <string name="chat_key_password_label">Sleutel / wachtwoord</string>
     <string name="chat_max_users_label">Max. gebruikers</string>
     <string name="chat_message_label">Bericht</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">Stilgezetten</string>
     <string name="chat_except_title">Uitzonderingen</string>
     <string name="chat_invex_title">Uitnodigingsuitzonderingen</string>
-    <string name="chat_text_formatting">Tekstopmaak</string>
     <string name="chat_send_message">Bericht versturen</string>
     <string name="chat_user_list">Gebruikerslijst</string>
     <string name="chat_drag_reorder">Slepen om te herordenen</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">Voorbeelden toestaan voor afbeeldingen en YouTube-links in de chat. Twitter/X-links worden verwerkt via fxtwitter.com - Voorbeelden zijn niet automatisch.</string>
     <string name="setting_previews_wifi_only">Alleen Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Voorbeelden alleen laden bij Wi-Fi-verbinding om mobiele data te besparen.</string>
+    <string name="setting_media_cache">Cache</string>
+    <string name="setting_media_cache_size">Bestanden in de cache gebruiken %1$s</string>
+    <string name="setting_media_cache_desc">Afbeeldingsvoorbeelden en bestanden van de videospeler. Ze blijven binnen een maximale grootte en worden opnieuw gedownload als dat nodig is.</string>
+    <string name="setting_media_cache_clear">Cache wissen</string>
     <string name="theme_system_default">Systeemstandaard</string>
     <string name="settings_export_backup">Back-up exporteren</string>
     <string name="settings_restore_backup">Back-up herstellen</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">Aangepast lettertypebestand…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Onderwerp</string>
-    <string name="chat_modes_panel">Kanaalmodi</string>
     <string name="chat_mode_no_external">Geen externe berichten</string>
     <string name="chat_mode_no_external_desc">Berichten blokkeren van gebruikers die niet in het kanaal zijn</string>
     <string name="chat_mode_ops_topic">Alleen ops kunnen het onderwerp wijzigen</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">Homepage-URL</string>
     <string name="metadata_pronouns">Voornaamwoorden</string>
     <string name="metadata_bio">Bio</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Kanaal</string>
+    <string name="chan_tools_tab_modes">Modi</string>
+    <string name="chan_tools_tab_people">Personen</string>
+    <string name="chan_tools_refresh">Vernieuwen</string>
+    <string name="chan_topic_undo">Wijzigingen ongedaan maken</string>
+    <string name="chan_profile_title">Kanaalprofiel</string>
+    <string name="chan_profile_desc">De afbeelding en naam van dit kanaal in gesprekslijsten en meldingen, in HexDroid en andere clients die kanaalmetadata ondersteunen.</string>
+    <string name="chan_profile_unsupported">Kanaalafbeeldingen en -namen vereisen een server met draft/metadata-2. Deze biedt dat niet.</string>
+    <string name="chan_profile_avatar">Adres van de afbeelding (https)</string>
+    <string name="chan_profile_avatar_error">Gebruik een adres dat met https:// begint</string>
+    <string name="chan_profile_display_name">Weergavenaam</string>
+    <string name="chan_profile_save">Profiel opslaan</string>
+    <string name="chan_profile_saved">Opgeslagen</string>
+    <string name="chan_profile_waiting">Verzonden. Wachten op de server.</string>
+    <string name="chan_profile_no_reply">De server heeft dit niet bevestigd. Als hij het weigerde, staat de reden in het servertabblad.</string>
+    <string name="chan_profile_clear_hint">Maak een veld leeg en sla op om het te verwijderen.</string>
+    <string name="chan_modes_joining">Toegang</string>
+    <string name="chan_modes_messages">Berichten</string>
+    <string name="chan_modes_listing">Onderwerp en zichtbaarheid</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Account registreren</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(bericht verwijderd door %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(bericht verwijderd door %1$s: %2$s)</string>
     <string name="vm_history_divider">── Chatgeschiedenis • Laatste bericht: %1$s ──</string>
-    <string name="vm_history_gap">── Sommige oudere berichten ontbreken nog. Open dit gesprek opnieuw om ze verder te laden ──</string>
+    <string name="vm_history_gap">Hier ontbreken berichten. Tik om ze te laden</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d netwerken: %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">Lees het door voordat je het openbaar deelt.</string>
     <string name="debug_info_copy">Kopiëren</string>
     <string name="debug_info_copied">Debuginfo gekopieerd</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Emoji invoegen</string>
+    <string name="emoji_recent">Recent gebruikt</string>
+    <string name="emoji_recent_empty">Emoji die je gebruikt verschijnen hier</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">Mensen</string>
+    <string name="emoji_nature">Dieren en natuur</string>
+    <string name="emoji_food">Eten en drinken</string>
+    <string name="emoji_activities">Activiteiten</string>
+    <string name="emoji_travel">Reizen en plaatsen</string>
+    <string name="emoji_objects">Voorwerpen</string>
+    <string name="emoji_symbols">Symbolen</string>
+    <string name="emoji_flags">Vlaggen</string>
+    <string name="composer_tab_emoji">Emoji</string>
+    <string name="composer_tab_format">Opmaak</string>
+    <string name="composer_cd_picker">Opmaak, emoji en uploaden</string>
+    <string name="chat_fmt_applies_selection">Geldt voor de geselecteerde tekst</string>
+    <string name="chat_fmt_applies_next">Geldt voor wat je hierna typt</string>
+    <string name="menu_mentions">Vermeldingen</string>
+    <string name="menu_mentions_count">Vermeldingen (%1$d)</string>
+    <string name="mentions_title">Vermeldingen</string>
+    <string name="mentions_empty">Berichten waarin je wordt vermeld, verschijnen hier.</string>
+    <string name="mentions_clear">Wissen</string>
+    <string name="mentions_clear_title">Vermeldingen wissen?</string>
+    <string name="mentions_clear_body">Alle vermeldingen uit deze lijst verwijderen? De berichten blijven in hun gesprekken.</string>
+    <string name="mentions_dismiss">Uit de lijst verwijderen</string>
+    <string name="menu_notify_list">Meldlijst</string>
+    <string name="notify_list_title">Meldlijst: %1$s</string>
+    <string name="notify_list_desc">De server laat HexDroid weten wanneer deze mensen online of offline gaan.</string>
+    <string name="notify_add">Toevoegen</string>
+    <string name="notify_add_hint">Nick</string>
+    <string name="notify_empty">Er staat nog niemand op de meldlijst.</string>
+    <string name="notify_online">online</string>
+    <string name="notify_offline">offline</string>
+    <string name="notify_unknown">status onbekend</string>
+    <string name="notify_remove">%1$s verwijderen</string>
+    <string name="notify_unsupported">Deze server ondersteunt MONITOR niet, dus de onlinestatus is niet beschikbaar.</string>
+    <string name="nick_notify_add">Aan meldlijst toevoegen</string>
+    <string name="nick_notify_add_desc">Een melding krijgen als die persoon online komt</string>
+    <string name="nick_notify_remove">Van meldlijst verwijderen</string>
+    <string name="nick_notify_remove_desc">Niet meer melden als die persoon online komt</string>
+    <string name="notif_watched_online_title">%1$s is online</string>
+    <string name="notif_watched_online_text">Nu online op %1$s</string>
+    <string name="notif_mark_read">Markeren als gelezen</string>
+    <string name="notif_mute_hour">1 uur dempen</string>
+    <string name="channel_settings_muted_until">Meldingen gepauzeerd tot %1$s</string>
+    <string name="channel_settings_unmute_now">Hervatten</string>
+    <string name="vm_notify_added">%1$s toegevoegd aan de meldlijst</string>
+    <string name="vm_notify_already">%1$s staat al op de meldlijst</string>
+    <string name="vm_notify_empty">De meldlijst is leeg. Voeg iemand toe met /notify &lt;nick&gt;.</string>
+    <string name="vm_notify_list">Meldlijst (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s staat niet op de meldlijst</string>
+    <string name="vm_notify_removed">%1$s verwijderd van de meldlijst</string>
+    <string name="vm_notify_usage">Gebruik: /notify [nick] of /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">Gebruik: /say &lt;tekst&gt;</string>
+    <string name="vm_server_buffer_text">Dit is het servervenster, dus tekst die je hier typt wordt niet verstuurd. Ga een kanaal in met /join #kanaal of stuur een ruw commando met /quote.</string>
+    <string name="cmd_say">Tekst versturen zoals getypt, ook als die met / begint</string>
+    <string name="cmd_notify">De meldlijst tonen of er een nick aan toevoegen</string>
+    <string name="cmd_unnotify">Een nick van de meldlijst verwijderen</string>
+    <string name="cmd_mentions">De lijst met berichten openen waarin je wordt vermeld</string>
+    <string name="paste_guard_body">Elke regel gaat als apart bericht.</string>
+    <string name="paste_guard_batched">Dit gaat als één bericht van meerdere regels. Clients zonder ondersteuning hiervoor tonen elke regel apart.</string>
+    <string name="paste_upload">Uploaden als paste en de link versturen</string>
+    <string name="paste_one_line">Samenvoegen tot één regel</string>
+    <string name="paste_uploading">Uploaden…</string>
+    <string name="paste_upload_failed">Uploaden mislukt: %1$s</string>
+    <string name="paste_no_service">Er is geen pastedienst beschikbaar voor dit netwerk.</string>
+    <string name="paste_no_upload_hint">Stel een pastedienst in bij Instellingen &gt; Chat &amp; berichten om lange tekst als paste te uploaden.</string>
+    <string name="share_to_title">Delen met</string>
+    <string name="share_no_targets">Open eerst een kanaal of privégesprek.</string>
+    <string name="share_no_upload">Dit netwerk heeft geen uploaddienst, dus de bestanden zijn niet gedeeld.</string>
+    <string name="share_no_upload_short">geen bestandsuploads</string>
+    <string name="section_paste_guard">Lange plakacties</string>
+    <string name="setting_paste_guard">Vragen voor het versturen van lange plakacties</string>
+    <string name="setting_paste_guard_desc">Als een bericht als veel regels zou gaan, kies je of je ze verstuurt, samenvoegt tot één regel of als paste uploadt.</string>
+    <string name="setting_paste_guard_lines">Vragen boven dit aantal regels</string>
+    <string name="setting_paste_service">Pastedienst</string>
+    <string name="setting_paste_service_desc">Waar ‘Uploaden als paste’ lange tekst naartoe stuurt. Standaard is pastebin.cloud. Je kunt het api.php-adres van een andere Paste-site invullen, of een dienst die de tekst als verzoekinhoud aanneemt en met een link antwoordt. Leeg laten om in plaats daarvan de uploaddienst van het netwerk te gebruiken, als het die heeft.</string>
+    <string name="setting_paste_service_https">Moet een https://-adres zijn</string>
+    <string name="setting_link_previews">Linkvoorbeelden</string>
+    <string name="setting_link_previews_desc">Toont de titel van een gelinkte webpagina onder het bericht. HexDroid haalt de pagina zelf op, dus de site ziet je IP-adres. Alleen https-links op het openbare internet en nooit op een netwerk met een proxy.</string>
+    <string name="setting_notify_list_alerts">Meldingen van de meldlijst</string>
+    <string name="setting_notify_list_alerts_desc">Een melding tonen als iemand van de meldlijst van een netwerk online komt.</string>
+    <string name="setting_auto_away">Automatisch afwezig</string>
+    <string name="setting_auto_away_desc">Markeert je als afwezig als HexDroid een tijd op de achtergrond staat, en weer terug als je terugkomt. Een afwezigheid die je zelf instelt, blijft ongemoeid.</string>
+    <string name="setting_auto_away_minutes">Minuten op de achtergrond</string>
+    <string name="setting_auto_away_message">Afwezigheidsbericht</string>
+    <string name="setting_auto_away_bouncers">Ook bij bouncerverbindingen</string>
+    <string name="setting_auto_away_bouncers_desc">Standaard uit, omdat een bouncer je meestal zelf als afwezig markeert als er geen client verbonden is.</string>
+    <string name="auto_away_default">Afwezig (auto)</string>
+    <string name="setting_theme_colour">Accentkleur</string>
+    <string name="theme_colour_default">HexDroid-blauw</string>
+    <string name="theme_colour_dynamic">Achtergrondkleuren</string>
+    <string name="theme_colour_teal">Blauwgroen</string>
+    <string name="theme_colour_green">Groen</string>
+    <string name="theme_colour_purple">Paars</string>
+    <string name="theme_colour_pink">Roze</string>
+    <string name="theme_colour_orange">Oranje</string>
+    <string name="theme_colour_red">Rood</string>
+    <string name="theme_colour_custom">Aangepast</string>
+    <string name="setting_bubbles">Gespreksbubbels</string>
+    <string name="setting_bubbles_desc">Berichtmeldingen bieden aan het gesprek als zwevende bubbel te openen. Zet dit uit om de bubbelknop te verwijderen en open bubbels te sluiten. Android bepaalt in zijn meldingsinstellingen ook welke gesprekken als bubbel mogen verschijnen.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Onderwerp wissen</string>
+    <string name="paste_upload_to">Wordt geüpload naar %1$s</string>
+    <string name="paste_upload_to_filehost">Gebruikt de uploaddienst van dit netwerk</string>
+    <string name="network_delete_title">%1$s verwijderen?</string>
+    <string name="network_delete_body">De instellingen, opgeslagen wachtwoorden, het clientcertificaat, de versleutelingssleutels en de kanaalinstellingen worden van dit apparaat verwijderd. Opgeslagen chatlogs blijven bewaard. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="script_remove_title">%1$s verwijderen?</string>
+    <string name="script_remove_body">Het script wordt van dit apparaat verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="script_remove_body_bundled">Met ‘Standaardscripts herstellen’ komt het terug, maar wijzigingen eraan gaan verloren.</string>
+    <string name="passphrase_show">Wachtwoordzin tonen</string>
+    <string name="passphrase_hide">Wachtwoordzin verbergen</string>
 </resources>

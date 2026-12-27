@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">昵称不能为空</string>
     <string name="welcome_nick_error_invalid">昵称包含无效字符</string>
     <string name="welcome_nick_error_long">昵称不能超过 16 个字符</string>
+    <string name="setup_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="setup_topics_title">你对什么感兴趣？</string>
+    <string name="setup_topics_subtitle">选择几个话题，我们会推荐可以加入的频道。</string>
+    <string name="setup_topics_loading">正在加载推荐…</string>
+    <string name="setup_topics_unavailable">暂时无法加载推荐。你可以跳过此步骤，稍后在“网络”中查找频道。</string>
+    <string name="setup_channels_title">推荐频道</string>
+    <string name="setup_channels_subtitle">勾选你想加入的频道。之后可以随时退出。</string>
+    <string name="setup_channel_users">用户数：%1$s</string>
+    <string name="setup_topic_show_all">显示全部（%1$d）</string>
+    <string name="setup_finish">完成</string>
+    <string name="setup_finish_count">完成（已选 %1$d 个）</string>
+    <string name="discover_title">查找频道</string>
+    <string name="discover_join_count">加入（%1$d）</string>
+    <string name="discover_search_hint">搜索频道</string>
+    <string name="discover_search_clear">清除搜索</string>
+    <string name="discover_searching">正在搜索…</string>
+    <string name="discover_no_results">未找到频道。请换个词试试。</string>
+    <string name="discover_search_failed">搜索暂时不可用。</string>
+    <string name="discover_load_more">加载更多</string>
+    <string name="discover_results_count">结果：%1$s 个</string>
+    <string name="discover_added">已添加</string>
+    <string name="topic_chat">闲聊交友</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">编程</string>
+    <string name="topic_gaming">游戏</string>
+    <string name="topic_music">音乐与电台</string>
+    <string name="topic_anime">动漫</string>
+    <string name="topic_retro">复古计算机</string>
+    <string name="topic_security">安全与隐私</string>
+    <string name="topic_science">科学与太空</string>
+    <string name="topic_sports">体育</string>
+    <string name="topic_movies">电影与电视</string>
+    <string name="topic_books">读书与写作</string>
+    <string name="topic_news">新闻</string>
+    <string name="topic_help">IRC 帮助</string>
 
     <!-- Common / Navigation -->
     <string name="back">返回</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">上移</string>
     <string name="networks_move_down">下移</string>
     <string name="networks_empty_detail">选择一个网络以查看详情</string>
+    <string name="networks_open">打开</string>
+    <string name="networks_summary">已连接 %1$d / %2$d</string>
+    <string name="networks_section_favourites">收藏</string>
+    <string name="networks_section_other">其他网络</string>
+    <string name="networks_search">搜索网络</string>
+    <string name="networks_search_empty">没有匹配的网络</string>
+    <string name="networks_info_server">服务器</string>
+    <string name="networks_info_security">安全</string>
+    <string name="networks_info_tls">已加密 (TLS)</string>
+    <string name="networks_info_plaintext">未加密</string>
+    <string name="networks_info_account">账号</string>
+    <string name="networks_info_lag">延迟</string>
+    <string name="networks_info_lag_ms">%1$d 毫秒</string>
+    <string name="networks_info_proxy">代理</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">频道</string>
@@ -462,7 +512,6 @@
     <string name="list_title">频道列表</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">获取当前模式</string>
     <string name="chat_key_password_label">密钥 / 密码</string>
     <string name="chat_max_users_label">最大用户数</string>
     <string name="chat_message_label">消息</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">静音</string>
     <string name="chat_except_title">例外</string>
     <string name="chat_invex_title">邀请例外</string>
-    <string name="chat_text_formatting">文本格式</string>
     <string name="chat_send_message">发送消息</string>
     <string name="chat_user_list">用户列表</string>
     <string name="chat_drag_reorder">拖动以重新排序</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">允许预览聊天中发布的图片和 YouTube 链接。Twitter/X 链接通过 fxtwitter.com 解析 - 预览不会自动加载。</string>
     <string name="setting_previews_wifi_only">仅限 Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">仅在连接 Wi-Fi 时加载预览，以避免消耗移动数据流量。</string>
+    <string name="setting_media_cache">缓存</string>
+    <string name="setting_media_cache_size">缓存文件占用 %1$s</string>
+    <string name="setting_media_cache_desc">图片预览和视频播放器文件。其大小保持在限制之内，需要时会重新下载。</string>
+    <string name="setting_media_cache_clear">清除缓存</string>
     <string name="theme_system_default">系统默认</string>
     <string name="settings_export_backup">导出备份</string>
     <string name="settings_restore_backup">恢复备份</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">自定义字体文件…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">主题</string>
-    <string name="chat_modes_panel">频道模式</string>
     <string name="chat_mode_no_external">禁止外部消息</string>
     <string name="chat_mode_no_external_desc">屏蔽不在频道中的用户的消息</string>
     <string name="chat_mode_ops_topic">仅运营者可更改主题</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">主页 URL</string>
     <string name="metadata_pronouns">代词</string>
     <string name="metadata_bio">简介</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">频道</string>
+    <string name="chan_tools_tab_modes">模式</string>
+    <string name="chan_tools_tab_people">成员</string>
+    <string name="chan_tools_refresh">刷新</string>
+    <string name="chan_topic_undo">撤销更改</string>
+    <string name="chan_profile_title">频道资料</string>
+    <string name="chan_profile_desc">此频道在会话列表和通知中显示的图片和名称，HexDroid 及其他支持频道元数据的客户端都会显示。</string>
+    <string name="chan_profile_unsupported">频道图片和名称需要支持 draft/metadata-2 的服务器，此服务器不支持。</string>
+    <string name="chan_profile_avatar">图片地址 (https)</string>
+    <string name="chan_profile_avatar_error">请使用以 https:// 开头的地址</string>
+    <string name="chan_profile_display_name">显示名称</string>
+    <string name="chan_profile_save">保存资料</string>
+    <string name="chan_profile_saved">已保存</string>
+    <string name="chan_profile_waiting">已发送，正在等待服务器。</string>
+    <string name="chan_profile_no_reply">服务器尚未确认。如果被拒绝，原因会显示在服务器标签页中。</string>
+    <string name="chan_profile_clear_hint">清空某项并保存即可删除。</string>
+    <string name="chan_modes_joining">加入</string>
+    <string name="chan_modes_messages">消息</string>
+    <string name="chan_modes_listing">主题与列表</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">注册账号</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">（%1$s 删除了一条消息）</string>
     <string name="vm_ev_message_deleted_reason">（%1$s 删除了一条消息：%2$s）</string>
     <string name="vm_history_divider">── 聊天记录 • 最后一条消息：%1$s ──</string>
-    <string name="vm_history_gap">── 仍缺少部分较早的消息。重新打开此对话以继续加载 ──</string>
+    <string name="vm_history_gap">此处缺少部分消息。点按即可加载</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d 个网络：%2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">公开分享前请先通读一遍。</string>
     <string name="debug_info_copy">复制</string>
     <string name="debug_info_copied">已复制调试信息</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">插入表情</string>
+    <string name="emoji_recent">最近使用</string>
+    <string name="emoji_recent_empty">你使用过的表情会显示在这里</string>
+    <string name="emoji_smileys">笑脸</string>
+    <string name="emoji_people">人物</string>
+    <string name="emoji_nature">动物与自然</string>
+    <string name="emoji_food">食物与饮料</string>
+    <string name="emoji_activities">活动</string>
+    <string name="emoji_travel">旅行与地点</string>
+    <string name="emoji_objects">物品</string>
+    <string name="emoji_symbols">符号</string>
+    <string name="emoji_flags">旗帜</string>
+    <string name="composer_tab_emoji">表情</string>
+    <string name="composer_tab_format">格式</string>
+    <string name="composer_cd_picker">格式、表情和上传</string>
+    <string name="chat_fmt_applies_selection">应用于所选文本</string>
+    <string name="chat_fmt_applies_next">应用于接下来输入的内容</string>
+    <string name="menu_mentions">提及</string>
+    <string name="menu_mentions_count">提及 (%1$d)</string>
+    <string name="mentions_title">提及</string>
+    <string name="mentions_empty">提到你的消息会显示在这里。</string>
+    <string name="mentions_clear">清空</string>
+    <string name="mentions_clear_title">清空提及？</string>
+    <string name="mentions_clear_body">从此列表中移除所有提及？消息仍会保留在各自的对话中。</string>
+    <string name="mentions_dismiss">从列表中移除</string>
+    <string name="menu_notify_list">关注列表</string>
+    <string name="notify_list_title">关注列表：%1$s</string>
+    <string name="notify_list_desc">当这些人上线或下线时，服务器会通知 HexDroid。</string>
+    <string name="notify_add">添加</string>
+    <string name="notify_add_hint">昵称</string>
+    <string name="notify_empty">关注列表中还没有任何人。</string>
+    <string name="notify_online">在线</string>
+    <string name="notify_offline">离线</string>
+    <string name="notify_unknown">状态未知</string>
+    <string name="notify_remove">移除 %1$s</string>
+    <string name="notify_unsupported">此服务器不支持 MONITOR，因此无法获取在线状态。</string>
+    <string name="nick_notify_add">添加到关注列表</string>
+    <string name="nick_notify_add_desc">对方上线时通知我</string>
+    <string name="nick_notify_remove">从关注列表移除</string>
+    <string name="nick_notify_remove_desc">不再关注对方何时上线</string>
+    <string name="notif_watched_online_title">%1$s 已上线</string>
+    <string name="notif_watched_online_text">现在在 %1$s 上在线</string>
+    <string name="notif_mark_read">标记为已读</string>
+    <string name="notif_mute_hour">静音 1 小时</string>
+    <string name="channel_settings_muted_until">通知已暂停至 %1$s</string>
+    <string name="channel_settings_unmute_now">恢复</string>
+    <string name="vm_notify_added">已将 %1$s 添加到关注列表</string>
+    <string name="vm_notify_already">%1$s 已在关注列表中</string>
+    <string name="vm_notify_empty">关注列表为空。使用 /notify &lt;nick&gt; 添加。</string>
+    <string name="vm_notify_list">关注列表 (%1$d)：%2$s</string>
+    <string name="vm_notify_not_listed">%1$s 不在关注列表中</string>
+    <string name="vm_notify_removed">已将 %1$s 从关注列表移除</string>
+    <string name="vm_notify_usage">用法：/notify [nick] 或 /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">用法：/say &lt;文本&gt;</string>
+    <string name="vm_server_buffer_text">这是服务器窗口，在这里输入的文本不会被发送。使用 /join #频道 加入频道，或使用 /quote 发送原始命令。</string>
+    <string name="cmd_say">按输入原样发送文本，即使以 / 开头</string>
+    <string name="cmd_notify">显示关注列表或添加昵称</string>
+    <string name="cmd_unnotify">从关注列表移除昵称</string>
+    <string name="cmd_mentions">打开提到你的消息列表</string>
+    <string name="paste_guard_body">每一行都会作为单独的消息发送。</string>
+    <string name="paste_guard_batched">这将作为一条多行消息发送。不支持多行消息的客户端会分别显示每一行。</string>
+    <string name="paste_upload">上传为粘贴并发送链接</string>
+    <string name="paste_one_line">合并为一行</string>
+    <string name="paste_uploading">正在上传…</string>
+    <string name="paste_upload_failed">上传失败：%1$s</string>
+    <string name="paste_no_service">此网络没有可用的粘贴服务。</string>
+    <string name="paste_no_upload_hint">如需将长文本上传为粘贴，请在 设置 &gt; 聊天与消息 中设置粘贴服务。</string>
+    <string name="share_to_title">分享到</string>
+    <string name="share_no_targets">请先打开一个频道或私聊。</string>
+    <string name="share_no_upload">此网络没有上传服务，因此文件未被分享。</string>
+    <string name="share_no_upload_short">不支持上传文件</string>
+    <string name="section_paste_guard">长粘贴</string>
+    <string name="setting_paste_guard">发送长粘贴前询问</string>
+    <string name="setting_paste_guard_desc">当一条消息会被拆成多行发送时，选择照常发送、合并为一行，或上传为粘贴。</string>
+    <string name="setting_paste_guard_lines">超过此行数时询问</string>
+    <string name="setting_paste_service">粘贴服务</string>
+    <string name="setting_paste_service_desc">“上传为粘贴”发送长文本的目标。默认是 pastebin.cloud。你可以填写其他 Paste 站点的 api.php 地址，或任何以请求正文接收文本并返回链接的服务。留空则改用网络自带的上传服务（如有）。</string>
+    <string name="setting_paste_service_https">必须是 https:// 地址</string>
+    <string name="setting_link_previews">链接预览</string>
+    <string name="setting_link_previews_desc">在消息下方显示所链接网页的标题。HexDroid 会自行获取页面，因此该网站能看到你的 IP 地址。仅限公共互联网上的 https 链接，在使用代理的网络中从不显示。</string>
+    <string name="setting_notify_list_alerts">关注列表提醒</string>
+    <string name="setting_notify_list_alerts_desc">当某个网络关注列表中的人上线时显示通知。</string>
+    <string name="setting_auto_away">自动离开</string>
+    <string name="setting_auto_away_desc">HexDroid 在后台一段时间后将你标记为离开，回来时再标记为返回。不会更改你自己设置的离开状态。</string>
+    <string name="setting_auto_away_minutes">在后台的分钟数</string>
+    <string name="setting_auto_away_message">离开消息</string>
+    <string name="setting_auto_away_bouncers">也用于 bouncer 连接</string>
+    <string name="setting_auto_away_bouncers_desc">默认关闭，因为没有客户端连接时，bouncer 通常会自行将你标记为离开。</string>
+    <string name="auto_away_default">离开（自动）</string>
+    <string name="setting_theme_colour">强调色</string>
+    <string name="theme_colour_default">HexDroid 蓝</string>
+    <string name="theme_colour_dynamic">壁纸颜色</string>
+    <string name="theme_colour_teal">青色</string>
+    <string name="theme_colour_green">绿色</string>
+    <string name="theme_colour_purple">紫色</string>
+    <string name="theme_colour_pink">粉色</string>
+    <string name="theme_colour_orange">橙色</string>
+    <string name="theme_colour_red">红色</string>
+    <string name="theme_colour_custom">自定义</string>
+    <string name="setting_bubbles">对话气泡</string>
+    <string name="setting_bubbles_desc">消息通知会提供以浮动气泡打开对话的选项。关闭后会移除气泡按钮并关闭已打开的气泡。哪些对话可以显示为气泡，也由 Android 的通知设置决定。</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">清除话题</string>
+    <string name="paste_upload_to">上传到 %1$s</string>
+    <string name="paste_upload_to_filehost">使用此网络的上传服务</string>
+    <string name="network_delete_title">删除 %1$s？</string>
+    <string name="network_delete_body">它的设置、已保存的密码、客户端证书、加密密钥和频道设置将从此设备中移除。已保存的聊天日志会保留。此操作无法撤销。</string>
+    <string name="script_remove_title">移除 %1$s？</string>
+    <string name="script_remove_body">该脚本将从此设备中删除。此操作无法撤销。</string>
+    <string name="script_remove_body_bundled">“恢复默认脚本”可以找回它，但对它所做的更改会丢失。</string>
+    <string name="passphrase_show">显示口令</string>
+    <string name="passphrase_hide">隐藏口令</string>
 </resources>

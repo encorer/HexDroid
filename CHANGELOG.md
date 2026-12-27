@@ -1,7 +1,74 @@
 # Changelog
 All notable changes to HexDroid are documented here.
 
-## [1.7.8] 2026-10-27
+## [1.8.0] 2025-12-10
+### Added
+- Setup: language and nickname, then topics, then suggested channels for those topics, provided by netsplit.de from hexdroid.org
+- Find channels on the Networks screen (the compass, also offered when the list is empty) runs the same topics and suggestions any time.
+- Channel avatars, and the avatars of people you have private chats with, show beside their names in the conversation list and the channel bar.
+- An emoji button in the custom reaction dialog.
+- The long paste prompt says where an upload goes: the paste site's name, or the network's upload service.
+- Show and hide buttons on backup passphrases, and the keyboard's Next and Done keys move between them and export.
+- The notify list takes several nicks at once, separated by spaces or commas, lists people who are online first, and shows avatars.
+- The topic editor shows how long the topic can be on servers that say, and can clear the topic.
+- Channel tools can set a channel's avatar and display name on servers with ""draft/metadata-2"", for ops (and halfops where the server allows it). /metadata #channel set <key> [value] does the same from the message box.
+- One button in the message box for formatting, emoji and uploads, in place of the emoji and attach buttons.
+- Settings > Media shows how much the app's cache takes and can clear it.
+
+### Changed
+- Channel tools are split into Channel, Modes and People tabs. Modes are grouped by what they govern.
+- Deleting a network asks first, since it also removes its saved passwords, client certificate and encryption keys. Removing a script asks first too.
+- When sharing files, conversations on networks without an upload service are greyed out instead of failing after you pick one.
+- Lower memory use. Image previews are decoded at the size they're shown, with a tall image cut to the part in view, and kept in a small memory cache instead of being decoded again on every scroll back. Animated GIFs are decoded at screen width, avatars are kept smaller, and image caches are emptied when HexDroid goes to the background or the system runs low on memory.
+- Conversations you haven't opened recently keep only the scrollback length set in Settings, as does every conversation but the one on screen once HexDroid is in the background. Lines read from logs or loaded from the server beyond that are released, and on servers with chat history scrolling up loads them again.
+- Less cache storage. The image cache is capped at 10 MB, the video player's web cache is cleared at startup once it passes 24 MB, and files left by DCC sends and script uploads that never finished are removed.
+- A redesigned Networks screen. Each network shows its icon or initial with its connection state, your nick and how many channels you have open there (or what it is doing, with problems in red), any mentions waiting, and tags for no TLS, a bouncer or a proxy. A row has one button, Open, Connect or Cancel; auto-connect and the conversation-list switch are in the network's details. Favourites have their own section, the title says how many networks are connected, and a search box appears once there are 8 or more. Details open full height and lead with Open and Disconnect for a connected network, then Edit, the server, security, nick, account, lag, proxy and bouncer, and the network's switches, with the server's latest status line in full at the bottom.
+- chathistory: Catching up on a conversation after time away fetches the most recent messages first: the page leading up to where the live conversation resumes. It used to walk forward from the last message you had and stop after six pages, which after a few days away left out the hours just before you came back. When more is missing than one page holds, a line marks where, and scrolling to it loads the missing messages a page at a time, or tap it. Several gaps can be open at once. They're kept across a reconnect and, with logging on, across restarts too: the log gets a ""*** History gap"" line where each one is.
+- App minimisation.
+
+### Fixed
+- A line break in a topic edited from the topic bar sent the rest of it to the channel as a message.
+- Setting an empty topic from channel tools only showed the current topic. It now clears it, and a line break in it no longer splits it.
+- Typing a space in the notify list's nick field ran the nicks together.
+- Playing a YouTube video kept its player, and the web view behind it, in memory until HexDroid was closed.
+- A typo on the Hungarian Connect button.
+- Your own nick could vanish from a channel's member list after joining, along with your avatar, when the server's history replayed the quit of your previous connection from under 30 seconds earlier.
+- An avatar or other metadata you set for yourself didn't show in member lists until you reconnected, and after a reconnect it could go missing.
+- Some avatars and network icons never appeared: images over 256 KB were refused, as were links that redirect.
+- Loading older messages on servers with chat history could stop for good, or ask for the same page over and over, once it reached a stretch of joins, parts and quits.
+- The line marking missing messages could only be resumed by reopening the conversation, stayed above the messages a resumed catch-up had just loaded, and after a reconnect a leftover line stopped a new gap from being marked.
+- Private conversations found through CHATHISTORY TARGETS were caught up before their saved log had been read, so they got the latest page with an unmarked gap above it that scrolling up never filled. They now wait for the log, as channels do.
+- Scrolling up in a busy channel could skip messages: new messages pushed the oldest loaded ones out of the conversation, and the next page carried on from beyond them. A conversation now keeps what you've loaded while you're reading back, until you leave it.
+- After a reply's quoted message was fetched from further back than a conversation reached, loading older messages carried on from that message and skipped everything in between.
+- When a request for older messages was refused while you were out of a channel, Load older messages didn't come back after rejoining until you reconnected.
+- A server that answers a request for older messages with the same page again is treated as having no more history, so Load older messages stops instead of repeating.
+- On servers without labeled-response, a page of older messages could be taken for a catch-up page, or the other way round, when both were waiting on the same conversation. Replies are now matched to requests in the order they were sent, and a rejection closes the request it answered instead of whichever load of older messages was open.
+- A labelled chat history rejection that answered none of HexDroid's requests cancelled the conversation's load of older messages.
+- People could vanish from a channel's member list, or stay listed after leaving, when chat history replayed their quit, part, kick or join from under 30 seconds earlier. Joins and departures replayed from chat history or a bouncer's playback no longer change member lists, which come from the list the server sends on join.
+- After a netsplit, the people who split off stayed in member lists, and people rejoining in a netjoin weren't added back. They now leave and rejoin the lists, with the one summary line as before. The summary also names the servers involved, where it showed none for a netsplit and channel names for a netjoin.
+
+## [1.7.9] 2026-11-23
+### Added
+- Notify list for each network. Add someone with `/notify <nick>` or from their nick actions, remove them with `/unnotify <nick>`, or manage the list from the people button above the conversation list. On servers with MONITOR the list shows who is online, private chats with someone on it show a presence dot, and an optional notification says when they come online (Settings > Notifications). Lists are kept with the network and in backups.
+- Mentions, from the @ button above the conversation list or `/mentions`: every channel message that highlighted you this session, across all networks, newest first. Tap one to open the conversation at that message.
+- Share to HexDroid from other apps. Text, images and videos can be shared to any channel or private chat; files are uploaded through the network's file host and their links put in the message box. Recent conversations appear as direct share targets.
+- Mark read and Mute for 1 hour actions on message notifications. A paused conversation shows in its Channel settings with a Resume button, and push notifications follow the pause too.
+- Paste guard, on by default. A message that would go out as more than 5 lines (adjustable) asks first, with how long sending will take, and offers to send it as lines, join it into one line, or upload it as a paste. Uploads use the network's file host, or otherwise pastebin.cloud, which can be changed or turned off in Settings > Chat & Messages. Nothing is uploaded on a proxied network.
+- Auto-away (Settings > IRC, off by default): marks you away after HexDroid has been in the background for a set number of minutes and back when you return, with your own away message. It leaves an away status you set yourself alone and skips bouncers unless you turn that on.
+- Accent colour (Settings > Appearance): HexDroid blue, wallpaper colours on Android 12 and later, six preset colours or a colour of your own. Text colours are adjusted to stay readable.
+- Emoji button inside the message box, with recently used emoji, and the upload button now sits inside the box too.
+- Link previews (Settings > Media, off by default): the title and description of a linked https page under the message. They follow the Wi-Fi only setting and are never fetched on a proxied network or from private addresses.
+- `/say <text>` and a leading `//` send text that starts with `/` as a message.
+- Conversation bubbles can be turned off in Settings > Notifications, which removes the bubble button from message notifications and closes open bubbles.
+
+### Fixed
+- A read marker from another client now clears the unread and highlight counts and the notification.
+- Text starting with `/` that isn't a command, such as a path or a smiley, is sent as a message instead of failing as an unknown command.
+- Pasting several lines that start with a command no longer drops the lines after the first.
+- Text typed in the server window shows a hint instead of being sent to the server as a raw line.
+- A command typed after a colour code is recognised as a command.
+
+## [1.7.8] 2026-11-01
 ### Added
 - Secure DCC chat (SCHAT) `/dcc schat <nick>` always offers a secure chat and `/dcc chat` follows the SDCC setting. The chat shows the certificate fingerprint.
 - Added `/dcc accept`, `/dcc reject` and `/dcc close`
@@ -196,7 +263,7 @@ All notable changes to HexDroid are documented here.
 ## [1.6.3] - 2026-05-23
 
 ### Added Secure Chat
-- **AES-256-GCM with Blowfish fallback**: Added 256-bit, per message authenticated per message encryption. +AGM with +OK fallback for interoperability with other clients. A new option appears in `menu` for Secure Chat, when you're on a channel/PM. +AGM is currently only available for HexDroid (and HexChat), See https://hexdroid.boxlabs.uk/encryption and `aes-client-plugins/docs/agm-wire-format` for more (if you're a developer and want to implement this into another client) See `/aes-client-plugins/hexchat` to add support to HexChat
+- **AES-256-GCM with Blowfish fallback**: Added 256-bit, per message authenticated per message encryption. +AGM with +OK fallback for interoperability with other clients. A new option appears in `menu` for Secure Chat, when you're on a channel/PM. +AGM is currently only available for HexDroid (and HexChat), See https://hexdroid.org/encryption and `aes-client-plugins/docs/agm-wire-format` for more (if you're a developer and want to implement this into another client) See `/aes-client-plugins/hexchat` to add support to HexChat
 
 ### Crashes fixed
 

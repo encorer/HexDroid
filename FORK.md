@@ -1,6 +1,6 @@
 # Changes in this fork
 
-This is a personal fork of [boxlabss/HexDroid](https://github.com/boxlabss/HexDroid), based on upstream **v1.7.8** (commit `08de699`). It adds a few small quality-of-life changes for a quieter chat. Everything else is unchanged from upstream.
+This is a personal fork of [boxlabss/HexDroid](https://github.com/boxlabss/HexDroid), based on upstream **v1.8.0** (commit `eb6865e`). It adds a few small quality-of-life changes for a quieter chat. Everything else is unchanged from upstream.
 
 ## 1. Hide account login lines
 

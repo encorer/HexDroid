@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">Takma ad boş olamaz</string>
     <string name="welcome_nick_error_invalid">Takma ad geçersiz karakterler içeriyor</string>
     <string name="welcome_nick_error_long">Takma ad 16 karakter veya daha kısa olmalıdır</string>
+    <string name="setup_step">Adım %1$d / %2$d</string>
+    <string name="setup_topics_title">Nelerle ilgileniyorsunuz?</string>
+    <string name="setup_topics_subtitle">Birkaç konu seçin, size katılabileceğiniz kanallar önerelim.</string>
+    <string name="setup_topics_loading">Öneriler yükleniyor…</string>
+    <string name="setup_topics_unavailable">Öneriler şu anda yüklenemiyor. Bu adımı atlayıp kanalları daha sonra Ağlar bölümünden bulabilirsiniz.</string>
+    <string name="setup_channels_title">Önerilen kanallar</string>
+    <string name="setup_channels_subtitle">Katılmak istediğiniz kanalları işaretleyin. Herhangi birinden daha sonra ayrılabilirsiniz.</string>
+    <string name="setup_channel_users">Kullanıcı: %1$s</string>
+    <string name="setup_topic_show_all">Tümünü göster (%1$d)</string>
+    <string name="setup_finish">Bitir</string>
+    <string name="setup_finish_count">Bitir (%1$d seçili)</string>
+    <string name="discover_title">Kanal bul</string>
+    <string name="discover_join_count">Katıl (%1$d)</string>
+    <string name="discover_search_hint">Kanal ara</string>
+    <string name="discover_search_clear">Aramayı temizle</string>
+    <string name="discover_searching">Aranıyor…</string>
+    <string name="discover_no_results">Kanal bulunamadı. Başka bir kelime deneyin.</string>
+    <string name="discover_search_failed">Arama şu anda kullanılamıyor.</string>
+    <string name="discover_load_more">Daha fazla yükle</string>
+    <string name="discover_results_count">Sonuç: %1$s</string>
+    <string name="discover_added">Eklendi</string>
+    <string name="topic_chat">Sohbet ve takılma</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Programlama</string>
+    <string name="topic_gaming">Oyun</string>
+    <string name="topic_music">Müzik ve radyo</string>
+    <string name="topic_anime">Anime ve manga</string>
+    <string name="topic_retro">Retro bilgisayarlar</string>
+    <string name="topic_security">Güvenlik ve gizlilik</string>
+    <string name="topic_science">Bilim ve uzay</string>
+    <string name="topic_sports">Spor</string>
+    <string name="topic_movies">Filmler ve diziler</string>
+    <string name="topic_books">Kitaplar ve yazarlık</string>
+    <string name="topic_news">Haberler</string>
+    <string name="topic_help">IRC yardımı</string>
 
     <!-- Common / Navigation -->
     <string name="back">Geri</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">Yukarı taşı</string>
     <string name="networks_move_down">Aşağı taşı</string>
     <string name="networks_empty_detail">Ayrıntılarını görmek için bir ağ seçin</string>
+    <string name="networks_open">Aç</string>
+    <string name="networks_summary">%2$d ağdan %1$d bağlı</string>
+    <string name="networks_section_favourites">Favoriler</string>
+    <string name="networks_section_other">Diğer ağlar</string>
+    <string name="networks_search">Ağlarda ara</string>
+    <string name="networks_search_empty">Eşleşen ağ yok</string>
+    <string name="networks_info_server">Sunucu</string>
+    <string name="networks_info_security">Güvenlik</string>
+    <string name="networks_info_tls">Şifreli (TLS)</string>
+    <string name="networks_info_plaintext">Şifrelenmemiş</string>
+    <string name="networks_info_account">Hesap</string>
+    <string name="networks_info_lag">Gecikme</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">Vekil sunucu</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Kanallar</string>
@@ -462,7 +512,6 @@
     <string name="list_title">Kanal listesi</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Mevcut modları al</string>
     <string name="chat_key_password_label">Anahtar / şifre</string>
     <string name="chat_max_users_label">Maks. kullanıcı</string>
     <string name="chat_message_label">Mesaj</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">Sessizceler</string>
     <string name="chat_except_title">İstisnalar</string>
     <string name="chat_invex_title">Davet istisnaları</string>
-    <string name="chat_text_formatting">Metin biçimlendirme</string>
     <string name="chat_send_message">Mesaj gönder</string>
     <string name="chat_user_list">Kullanıcı listesi</string>
     <string name="chat_drag_reorder">Yeniden sıralamak için sürükle</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">Sohbete gönderilen resimler ve YouTube bağlantıları için önizlemelere izin ver. Twitter/X bağlantıları fxtwitter.com aracılığıyla çözümlenir - Önizlemeler otomatik değildir.</string>
     <string name="setting_previews_wifi_only">Yalnızca Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Mobil veri kullanımını önlemek için önizlemeleri yalnızca Wi-Fi bağlantısında yükle.</string>
+    <string name="setting_media_cache">Önbellek</string>
+    <string name="setting_media_cache_size">Önbelleğe alınan dosyalar %1$s yer kaplıyor</string>
+    <string name="setting_media_cache_desc">Resim önizlemeleri ve video oynatıcı dosyaları. Boyutları sınırlı tutulur ve gerektiğinde yeniden indirilir.</string>
+    <string name="setting_media_cache_clear">Önbelleği temizle</string>
     <string name="theme_system_default">Sistem varsayılanı</string>
     <string name="settings_export_backup">Yedek dışa aktar</string>
     <string name="settings_restore_backup">Yedeği geri yükle</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">Özel yazı tipi dosyası…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Konu</string>
-    <string name="chat_modes_panel">Kanal modları</string>
     <string name="chat_mode_no_external">Harici mesaj yok</string>
     <string name="chat_mode_no_external_desc">Kanalda olmayan kullanıcıların mesajlarını engelle</string>
     <string name="chat_mode_ops_topic">Konuyu yalnızca oplar değiştirebilir</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">Ana sayfa adresi</string>
     <string name="metadata_pronouns">Zamirler</string>
     <string name="metadata_bio">Hakkında</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Kanal</string>
+    <string name="chan_tools_tab_modes">Modlar</string>
+    <string name="chan_tools_tab_people">Kişiler</string>
+    <string name="chan_tools_refresh">Yenile</string>
+    <string name="chan_topic_undo">Değişiklikleri geri al</string>
+    <string name="chan_profile_title">Kanal profili</string>
+    <string name="chan_profile_desc">Bu kanal için sohbet listelerinde ve bildirimlerde gösterilen resim ve ad. HexDroid ve kanal meta verilerini destekleyen diğer istemcilerde görünür.</string>
+    <string name="chan_profile_unsupported">Kanal resimleri ve adları için draft/metadata-2 destekli bir sunucu gerekir. Bu sunucu bunu sunmuyor.</string>
+    <string name="chan_profile_avatar">Resim adresi (https)</string>
+    <string name="chan_profile_avatar_error">https:// ile başlayan bir adres kullanın</string>
+    <string name="chan_profile_display_name">Görünen ad</string>
+    <string name="chan_profile_save">Profili kaydet</string>
+    <string name="chan_profile_saved">Kaydedildi</string>
+    <string name="chan_profile_waiting">Gönderildi. Sunucu bekleniyor.</string>
+    <string name="chan_profile_no_reply">Sunucu bunu onaylamadı. Reddettiyse nedeni sunucu sekmesinde.</string>
+    <string name="chan_profile_clear_hint">Kaldırmak için bir alanı boşaltıp kaydedin.</string>
+    <string name="chan_modes_joining">Katılım</string>
+    <string name="chan_modes_messages">Mesajlar</string>
+    <string name="chan_modes_listing">Konu ve görünürlük</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Hesap oluştur</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(mesaj %1$s tarafından silindi)</string>
     <string name="vm_ev_message_deleted_reason">(mesaj %1$s tarafından silindi: %2$s)</string>
     <string name="vm_history_divider">── Sohbet geçmişi • Son mesaj: %1$s ──</string>
-    <string name="vm_history_gap">── Bazı eski mesajlar hâlâ eksik. Yüklemeye devam etmek için bu sohbeti yeniden açın ──</string>
+    <string name="vm_history_gap">Burada eksik mesajlar var. Yüklemek için dokunun</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d ağ: %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">Herkese açık paylaşmadan önce baştan sona okuyun.</string>
     <string name="debug_info_copy">Kopyala</string>
     <string name="debug_info_copied">Hata ayıklama bilgisi kopyalandı</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Emoji ekle</string>
+    <string name="emoji_recent">Son kullanılanlar</string>
+    <string name="emoji_recent_empty">Kullandığın emojiler burada görünür</string>
+    <string name="emoji_smileys">Suratlar</string>
+    <string name="emoji_people">İnsanlar</string>
+    <string name="emoji_nature">Hayvanlar ve doğa</string>
+    <string name="emoji_food">Yiyecek ve içecek</string>
+    <string name="emoji_activities">Etkinlikler</string>
+    <string name="emoji_travel">Seyahat ve yerler</string>
+    <string name="emoji_objects">Nesneler</string>
+    <string name="emoji_symbols">Simgeler</string>
+    <string name="emoji_flags">Bayraklar</string>
+    <string name="composer_tab_emoji">Emoji</string>
+    <string name="composer_tab_format">Biçimlendirme</string>
+    <string name="composer_cd_picker">Biçimlendirme, emoji ve dosya yükleme</string>
+    <string name="chat_fmt_applies_selection">Seçili metne uygulanır</string>
+    <string name="chat_fmt_applies_next">Bundan sonra yazdıklarına uygulanır</string>
+    <string name="menu_mentions">Bahsetmeler</string>
+    <string name="menu_mentions_count">Bahsetmeler (%1$d)</string>
+    <string name="mentions_title">Bahsetmeler</string>
+    <string name="mentions_empty">Senden bahseden mesajlar burada görünür.</string>
+    <string name="mentions_clear">Temizle</string>
+    <string name="mentions_clear_title">Bahsetmeler temizlensin mi?</string>
+    <string name="mentions_clear_body">Bu listedeki tüm bahsetmeler kaldırılsın mı? Mesajlar kendi sohbetlerinde kalır.</string>
+    <string name="mentions_dismiss">Listeden kaldır</string>
+    <string name="menu_notify_list">Bildirim listesi</string>
+    <string name="notify_list_title">Bildirim listesi: %1$s</string>
+    <string name="notify_list_desc">Sunucu, bu kişiler çevrimiçi ya da çevrimdışı olduğunda HexDroid’e haber verir.</string>
+    <string name="notify_add">Ekle</string>
+    <string name="notify_add_hint">Nick</string>
+    <string name="notify_empty">Bildirim listesinde henüz kimse yok.</string>
+    <string name="notify_online">çevrimiçi</string>
+    <string name="notify_offline">çevrimdışı</string>
+    <string name="notify_unknown">durum bilinmiyor</string>
+    <string name="notify_remove">%1$s kaldır</string>
+    <string name="notify_unsupported">Bu sunucu MONITOR desteklemiyor, bu yüzden çevrimiçi durumu kullanılamıyor.</string>
+    <string name="nick_notify_add">Bildirim listesine ekle</string>
+    <string name="nick_notify_add_desc">Çevrimiçi olduğunda haber ver</string>
+    <string name="nick_notify_remove">Bildirim listesinden kaldır</string>
+    <string name="nick_notify_remove_desc">Çevrimiçi olmasını izlemeyi bırak</string>
+    <string name="notif_watched_online_title">%1$s çevrimiçi</string>
+    <string name="notif_watched_online_text">Şu anda %1$s üzerinde çevrimiçi</string>
+    <string name="notif_mark_read">Okundu olarak işaretle</string>
+    <string name="notif_mute_hour">1 saat sessize al</string>
+    <string name="channel_settings_muted_until">Bildirimler %1$s saatine kadar duraklatıldı</string>
+    <string name="channel_settings_unmute_now">Sürdür</string>
+    <string name="vm_notify_added">%1$s bildirim listesine eklendi</string>
+    <string name="vm_notify_already">%1$s zaten bildirim listesinde</string>
+    <string name="vm_notify_empty">Bildirim listesi boş. /notify &lt;nick&gt; ile birini ekle.</string>
+    <string name="vm_notify_list">Bildirim listesi (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s bildirim listesinde değil</string>
+    <string name="vm_notify_removed">%1$s bildirim listesinden kaldırıldı</string>
+    <string name="vm_notify_usage">Kullanım: /notify [nick] veya /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">Kullanım: /say &lt;metin&gt;</string>
+    <string name="vm_server_buffer_text">Burası sunucu penceresi, bu yüzden buraya yazılan metin gönderilmez. /join #kanal ile bir kanala katıl ya da /quote ile ham komut gönder.</string>
+    <string name="cmd_say">Metni / ile başlasa bile yazıldığı gibi gönder</string>
+    <string name="cmd_notify">Bildirim listesini göster ya da listeye nick ekle</string>
+    <string name="cmd_unnotify">Bildirim listesinden nick kaldır</string>
+    <string name="cmd_mentions">Senden bahseden mesajların listesini aç</string>
+    <string name="paste_guard_body">Her satır ayrı bir mesaj olarak gönderilir.</string>
+    <string name="paste_guard_batched">Bu, tek bir çok satırlı mesaj olarak gönderilir. Çok satır desteği olmayan istemciler her satırı ayrı gösterir.</string>
+    <string name="paste_upload">Paste olarak yükle ve bağlantıyı gönder</string>
+    <string name="paste_one_line">Tek satırda birleştir</string>
+    <string name="paste_uploading">Yükleniyor…</string>
+    <string name="paste_upload_failed">Yükleme başarısız: %1$s</string>
+    <string name="paste_no_service">Bu ağ için kullanılabilir bir paste hizmeti yok.</string>
+    <string name="paste_no_upload_hint">Uzun metni paste olarak yüklemek için Ayarlar &gt; Sohbet ve mesajlar bölümünden bir paste hizmeti ayarla.</string>
+    <string name="share_to_title">Şuraya paylaş</string>
+    <string name="share_no_targets">Önce bir kanal ya da özel sohbet aç.</string>
+    <string name="share_no_upload">Bu ağın yükleme hizmeti yok, bu yüzden dosyalar paylaşılmadı.</string>
+    <string name="share_no_upload_short">dosya yükleme yok</string>
+    <string name="section_paste_guard">Uzun yapıştırmalar</string>
+    <string name="setting_paste_guard">Uzun yapıştırmaları göndermeden önce sor</string>
+    <string name="setting_paste_guard_desc">Bir mesaj çok sayıda satır olarak gidecekse, satırları göndermeyi, tek satırda birleştirmeyi ya da paste olarak yüklemeyi seç.</string>
+    <string name="setting_paste_guard_lines">Bu satır sayısının üstünde sor</string>
+    <string name="setting_paste_service">Paste hizmeti</string>
+    <string name="setting_paste_service_desc">“Paste olarak yükle”nin uzun metni gönderdiği yer. Varsayılan pastebin.cloud. Başka bir Paste sitesinin api.php adresini ya da metni istek gövdesi olarak alıp bağlantıyla yanıt veren herhangi bir hizmeti girebilirsin. Bunun yerine ağın kendi yükleme hizmetini kullanmak için boş bırak (varsa).</string>
+    <string name="setting_paste_service_https">https:// adresi olmalı</string>
+    <string name="setting_link_previews">Bağlantı önizlemeleri</string>
+    <string name="setting_link_previews_desc">Bağlantı verilen web sayfasının başlığını mesajın altında gösterir. Sayfayı HexDroid kendisi indirir, bu yüzden site IP adresini görür. Yalnızca genel internetteki https bağlantıları ve proxy kullanan bir ağda asla.</string>
+    <string name="setting_notify_list_alerts">Bildirim listesi uyarıları</string>
+    <string name="setting_notify_list_alerts_desc">Bir ağın bildirim listesindeki biri çevrimiçi olduğunda bildirim göster.</string>
+    <string name="setting_auto_away">Otomatik uzakta</string>
+    <string name="setting_auto_away_desc">HexDroid bir süre arka planda kaldığında seni uzakta, döndüğünde de geri döndü olarak işaretler. Kendin ayarladığın uzakta durumuna dokunmaz.</string>
+    <string name="setting_auto_away_minutes">Arka planda geçen dakika</string>
+    <string name="setting_auto_away_message">Uzakta mesajı</string>
+    <string name="setting_auto_away_bouncers">Bouncer bağlantılarında da</string>
+    <string name="setting_auto_away_bouncers_desc">Varsayılan olarak kapalı, çünkü bouncer genellikle bağlı istemci yokken seni kendisi uzakta olarak işaretler.</string>
+    <string name="auto_away_default">Uzakta (otomatik)</string>
+    <string name="setting_theme_colour">Vurgu rengi</string>
+    <string name="theme_colour_default">HexDroid mavisi</string>
+    <string name="theme_colour_dynamic">Duvar kâğıdı renkleri</string>
+    <string name="theme_colour_teal">Camgöbeği</string>
+    <string name="theme_colour_green">Yeşil</string>
+    <string name="theme_colour_purple">Mor</string>
+    <string name="theme_colour_pink">Pembe</string>
+    <string name="theme_colour_orange">Turuncu</string>
+    <string name="theme_colour_red">Kırmızı</string>
+    <string name="theme_colour_custom">Özel</string>
+    <string name="setting_bubbles">Sohbet baloncukları</string>
+    <string name="setting_bubbles_desc">Mesaj bildirimleri sohbeti yüzen bir baloncukta açmayı önerir. Baloncuk düğmesini kaldırmak ve açık baloncukları kapatmak için kapat. Hangi sohbetlerin baloncuk olabileceğine Android de kendi bildirim ayarlarında karar verir.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Konuyu temizle</string>
+    <string name="paste_upload_to">%1$s adresine yüklenir</string>
+    <string name="paste_upload_to_filehost">Bu ağın yükleme hizmetini kullanır</string>
+    <string name="network_delete_title">%1$s silinsin mi?</string>
+    <string name="network_delete_body">Ayarları, kayıtlı parolaları, istemci sertifikası, şifreleme anahtarları ve kanal ayarları bu cihazdan kaldırılır. Kayıtlı sohbet günlükleri korunur. Bu geri alınamaz.</string>
+    <string name="script_remove_title">%1$s kaldırılsın mı?</string>
+    <string name="script_remove_body">Betik bu cihazdan silinir. Bu geri alınamaz.</string>
+    <string name="script_remove_body_bundled">“Varsayılan betikleri geri yükle” onu geri getirir, ancak üzerinde yapılan değişiklikler kaybolur.</string>
+    <string name="passphrase_show">Parola ifadesini göster</string>
+    <string name="passphrase_hide">Parola ifadesini gizle</string>
 </resources>

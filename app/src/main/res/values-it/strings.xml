@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">Il nickname non può essere vuoto</string>
     <string name="welcome_nick_error_invalid">Il nickname contiene caratteri non validi</string>
     <string name="welcome_nick_error_long">Il nickname deve essere al massimo 16 caratteri</string>
+    <string name="setup_step">Passo %1$d di %2$d</string>
+    <string name="setup_topics_title">Cosa ti interessa?</string>
+    <string name="setup_topics_subtitle">Scegli alcuni argomenti e ti suggeriremo dei canali in cui entrare.</string>
+    <string name="setup_topics_loading">Caricamento dei suggerimenti…</string>
+    <string name="setup_topics_unavailable">Al momento non è possibile caricare i suggerimenti. Puoi saltare questo passaggio e trovare i canali più tardi da Reti.</string>
+    <string name="setup_channels_title">Canali suggeriti</string>
+    <string name="setup_channels_subtitle">Seleziona i canali in cui vuoi entrare. Potrai uscirne in qualsiasi momento.</string>
+    <string name="setup_channel_users">Utenti: %1$s</string>
+    <string name="setup_topic_show_all">Mostra tutti (%1$d)</string>
+    <string name="setup_finish">Fine</string>
+    <string name="setup_finish_count">Fine (%1$d selezionati)</string>
+    <string name="discover_title">Trova canali</string>
+    <string name="discover_join_count">Entra (%1$d)</string>
+    <string name="discover_search_hint">Cerca canali</string>
+    <string name="discover_search_clear">Cancella ricerca</string>
+    <string name="discover_searching">Ricerca in corso…</string>
+    <string name="discover_no_results">Nessun canale trovato. Prova con un\'altra parola.</string>
+    <string name="discover_search_failed">Al momento la ricerca non è disponibile.</string>
+    <string name="discover_load_more">Carica altri</string>
+    <string name="discover_results_count">Risultati: %1$s</string>
+    <string name="discover_added">Aggiunto</string>
+    <string name="topic_chat">Chiacchiere e compagnia</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Programmazione</string>
+    <string name="topic_gaming">Videogiochi</string>
+    <string name="topic_music">Musica e radio</string>
+    <string name="topic_anime">Anime e manga</string>
+    <string name="topic_retro">Retrocomputing</string>
+    <string name="topic_security">Sicurezza e privacy</string>
+    <string name="topic_science">Scienza e spazio</string>
+    <string name="topic_sports">Sport</string>
+    <string name="topic_movies">Film e TV</string>
+    <string name="topic_books">Libri e scrittura</string>
+    <string name="topic_news">Notizie</string>
+    <string name="topic_help">Aiuto IRC</string>
 
     <!-- Common / Navigation -->
     <string name="back">Indietro</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">Sposta su</string>
     <string name="networks_move_down">Sposta giù</string>
     <string name="networks_empty_detail">Scegli una rete per vederne i dettagli</string>
+    <string name="networks_open">Apri</string>
+    <string name="networks_summary">%1$d di %2$d connesse</string>
+    <string name="networks_section_favourites">Preferite</string>
+    <string name="networks_section_other">Altre reti</string>
+    <string name="networks_search">Cerca reti</string>
+    <string name="networks_search_empty">Nessuna rete corrisponde</string>
+    <string name="networks_info_server">Server</string>
+    <string name="networks_info_security">Sicurezza</string>
+    <string name="networks_info_tls">Cifrata (TLS)</string>
+    <string name="networks_info_plaintext">Non cifrata</string>
+    <string name="networks_info_account">Account</string>
+    <string name="networks_info_lag">Latenza</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">Proxy</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Canali</string>
@@ -462,7 +512,6 @@
     <string name="list_title">Lista canali</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Ottieni modalità correnti</string>
     <string name="chat_key_password_label">Chiave / password</string>
     <string name="chat_max_users_label">Utenti massimi</string>
     <string name="chat_message_label">Messaggio</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">Silenziati</string>
     <string name="chat_except_title">Eccezioni</string>
     <string name="chat_invex_title">Eccezioni invito</string>
-    <string name="chat_text_formatting">Formattazione testo</string>
     <string name="chat_send_message">Invia messaggio</string>
     <string name="chat_user_list">Lista utenti</string>
     <string name="chat_drag_reorder">Trascina per riordinare</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">Consenti le anteprime di immagini e link YouTube pubblicati nella chat. I link Twitter/X vengono risolti tramite fxtwitter.com - Le anteprime non sono automatiche.</string>
     <string name="setting_previews_wifi_only">Solo Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Carica le anteprime solo con il Wi-Fi per evitare l’uso dei dati mobili.</string>
+    <string name="setting_media_cache">Cache</string>
+    <string name="setting_media_cache_size">I file in cache occupano %1$s</string>
+    <string name="setting_media_cache_desc">Anteprime delle immagini e file del lettore video. Restano entro un limite di dimensione e vengono riscaricati quando servono.</string>
+    <string name="setting_media_cache_clear">Svuota cache</string>
     <string name="theme_system_default">Predefinito di sistema</string>
     <string name="settings_export_backup">Esporta backup</string>
     <string name="settings_restore_backup">Ripristina backup</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">File font personalizzato…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topic</string>
-    <string name="chat_modes_panel">Modi del canale</string>
     <string name="chat_mode_no_external">Nessun messaggio esterno</string>
     <string name="chat_mode_no_external_desc">Blocca i messaggi dagli utenti non nel canale</string>
     <string name="chat_mode_ops_topic">Solo gli op possono cambiare il topic</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">URL della homepage</string>
     <string name="metadata_pronouns">Pronomi</string>
     <string name="metadata_bio">Biografia</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Canale</string>
+    <string name="chan_tools_tab_modes">Modi</string>
+    <string name="chan_tools_tab_people">Persone</string>
+    <string name="chan_tools_refresh">Aggiorna</string>
+    <string name="chan_topic_undo">Annulla modifiche</string>
+    <string name="chan_profile_title">Profilo del canale</string>
+    <string name="chan_profile_desc">L\'immagine e il nome mostrati per questo canale negli elenchi delle conversazioni e nelle notifiche, in HexDroid e negli altri client che supportano i metadati dei canali.</string>
+    <string name="chan_profile_unsupported">Immagini e nomi dei canali richiedono un server con draft/metadata-2, e questo non lo offre.</string>
+    <string name="chan_profile_avatar">Indirizzo dell\'immagine (https)</string>
+    <string name="chan_profile_avatar_error">Usa un indirizzo che inizi con https://</string>
+    <string name="chan_profile_display_name">Nome visualizzato</string>
+    <string name="chan_profile_save">Salva profilo</string>
+    <string name="chan_profile_saved">Salvato</string>
+    <string name="chan_profile_waiting">Inviato. In attesa del server.</string>
+    <string name="chan_profile_no_reply">Il server non l\'ha confermato. Se ha rifiutato, il motivo è nella scheda del server.</string>
+    <string name="chan_profile_clear_hint">Svuota un campo e salva per rimuoverlo.</string>
+    <string name="chan_modes_joining">Accesso</string>
+    <string name="chan_modes_messages">Messaggi</string>
+    <string name="chan_modes_listing">Argomento e visibilità</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Registra un account</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(messaggio eliminato da %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(messaggio eliminato da %1$s: %2$s)</string>
     <string name="vm_history_divider">── Cronologia della chat • Ultimo messaggio: %1$s ──</string>
-    <string name="vm_history_gap">── Mancano ancora alcuni messaggi precedenti. Riapri questa conversazione per continuare a caricarli ──</string>
+    <string name="vm_history_gap">Qui mancano alcuni messaggi. Tocca per caricarli</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">Reti (%1$d): %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">Rileggilo prima di condividerlo pubblicamente.</string>
     <string name="debug_info_copy">Copia</string>
     <string name="debug_info_copied">Informazioni di debug copiate</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Inserisci emoji</string>
+    <string name="emoji_recent">Usate di recente</string>
+    <string name="emoji_recent_empty">Qui compariranno le emoji che usi</string>
+    <string name="emoji_smileys">Faccine</string>
+    <string name="emoji_people">Persone</string>
+    <string name="emoji_nature">Animali e natura</string>
+    <string name="emoji_food">Cibo e bevande</string>
+    <string name="emoji_activities">Attività</string>
+    <string name="emoji_travel">Viaggi e luoghi</string>
+    <string name="emoji_objects">Oggetti</string>
+    <string name="emoji_symbols">Simboli</string>
+    <string name="emoji_flags">Bandiere</string>
+    <string name="composer_tab_emoji">Emoji</string>
+    <string name="composer_tab_format">Formattazione</string>
+    <string name="composer_cd_picker">Formattazione, emoji e caricamenti</string>
+    <string name="chat_fmt_applies_selection">Si applica al testo selezionato</string>
+    <string name="chat_fmt_applies_next">Si applica a ciò che scrivi dopo</string>
+    <string name="menu_mentions">Menzioni</string>
+    <string name="menu_mentions_count">Menzioni (%1$d)</string>
+    <string name="mentions_title">Menzioni</string>
+    <string name="mentions_empty">Qui compariranno i messaggi che ti menzionano.</string>
+    <string name="mentions_clear">Svuota</string>
+    <string name="mentions_clear_title">Svuotare le menzioni?</string>
+    <string name="mentions_clear_body">Rimuovere tutte le menzioni da questo elenco? I messaggi restano nelle loro conversazioni.</string>
+    <string name="mentions_dismiss">Rimuovi dall’elenco</string>
+    <string name="menu_notify_list">Lista di notifica</string>
+    <string name="notify_list_title">Lista di notifica: %1$s</string>
+    <string name="notify_list_desc">Il server avvisa HexDroid quando queste persone si connettono o si disconnettono.</string>
+    <string name="notify_add">Aggiungi</string>
+    <string name="notify_add_hint">Nick</string>
+    <string name="notify_empty">Nessuno è ancora nella lista di notifica.</string>
+    <string name="notify_online">online</string>
+    <string name="notify_offline">offline</string>
+    <string name="notify_unknown">stato sconosciuto</string>
+    <string name="notify_remove">Rimuovi %1$s</string>
+    <string name="notify_unsupported">Questo server non supporta MONITOR, quindi lo stato online non è disponibile.</string>
+    <string name="nick_notify_add">Aggiungi alla lista di notifica</string>
+    <string name="nick_notify_add_desc">Ricevi un avviso quando si connette</string>
+    <string name="nick_notify_remove">Rimuovi dalla lista di notifica</string>
+    <string name="nick_notify_remove_desc">Smetti di controllare quando si connette</string>
+    <string name="notif_watched_online_title">%1$s è online</string>
+    <string name="notif_watched_online_text">Online ora su %1$s</string>
+    <string name="notif_mark_read">Segna come letto</string>
+    <string name="notif_mute_hour">Silenzia per 1 ora</string>
+    <string name="channel_settings_muted_until">Notifiche in pausa fino alle %1$s</string>
+    <string name="channel_settings_unmute_now">Riprendi</string>
+    <string name="vm_notify_added">%1$s aggiunto alla lista di notifica</string>
+    <string name="vm_notify_already">%1$s è già nella lista di notifica</string>
+    <string name="vm_notify_empty">La lista di notifica è vuota. Aggiungi qualcuno con /notify &lt;nick&gt;.</string>
+    <string name="vm_notify_list">Lista di notifica (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s non è nella lista di notifica</string>
+    <string name="vm_notify_removed">%1$s rimosso dalla lista di notifica</string>
+    <string name="vm_notify_usage">Uso: /notify [nick] oppure /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">Uso: /say &lt;testo&gt;</string>
+    <string name="vm_server_buffer_text">Questa è la finestra del server, quindi il testo scritto qui non viene inviato. Entra in un canale con /join #canale oppure invia un comando grezzo con /quote.</string>
+    <string name="cmd_say">Invia il testo così com’è, anche se inizia con /</string>
+    <string name="cmd_notify">Mostra la lista di notifica o aggiungi un nick</string>
+    <string name="cmd_unnotify">Rimuovi un nick dalla lista di notifica</string>
+    <string name="cmd_mentions">Apri l’elenco dei messaggi che ti menzionano</string>
+    <string name="paste_guard_body">Ogni riga viene inviata come messaggio a sé.</string>
+    <string name="paste_guard_batched">Viene inviato come un unico messaggio su più righe. I client senza supporto multiriga mostrano ogni riga separatamente.</string>
+    <string name="paste_upload">Carica come paste e invia il link</string>
+    <string name="paste_one_line">Unisci in una sola riga</string>
+    <string name="paste_uploading">Caricamento…</string>
+    <string name="paste_upload_failed">Caricamento non riuscito: %1$s</string>
+    <string name="paste_no_service">Nessun servizio di paste disponibile per questa rete.</string>
+    <string name="paste_no_upload_hint">Per caricare un testo lungo come paste, imposta un servizio di paste in Impostazioni &gt; Chat e messaggi.</string>
+    <string name="share_to_title">Condividi con</string>
+    <string name="share_no_targets">Apri prima un canale o una chat privata.</string>
+    <string name="share_no_upload">Questa rete non ha un servizio di caricamento, quindi i file non sono stati condivisi.</string>
+    <string name="share_no_upload_short">nessun caricamento file</string>
+    <string name="section_paste_guard">Incollati lunghi</string>
+    <string name="setting_paste_guard">Chiedi prima di inviare incollati lunghi</string>
+    <string name="setting_paste_guard_desc">Quando un messaggio verrebbe inviato su molte righe, scegli se inviarle, unirle in una sola riga o caricarle come paste.</string>
+    <string name="setting_paste_guard_lines">Chiedi oltre questo numero di righe</string>
+    <string name="setting_paste_service">Servizio di paste</string>
+    <string name="setting_paste_service_desc">Dove «Carica come paste» invia i testi lunghi. Il predefinito è pastebin.cloud. Puoi inserire l’indirizzo api.php di un altro sito Paste, oppure qualsiasi servizio che accetti il testo come corpo della richiesta e risponda con un link. Lascia vuoto per usare invece il servizio di caricamento della rete, se ne ha uno.</string>
+    <string name="setting_paste_service_https">Deve essere un indirizzo https://</string>
+    <string name="setting_link_previews">Anteprime dei link</string>
+    <string name="setting_link_previews_desc">Mostra il titolo della pagina web collegata sotto il messaggio. HexDroid scarica la pagina da sé, quindi il sito vede il tuo indirizzo IP. Solo link https su internet pubblico e mai su una rete che usa un proxy.</string>
+    <string name="setting_notify_list_alerts">Avvisi della lista di notifica</string>
+    <string name="setting_notify_list_alerts_desc">Mostra una notifica quando qualcuno della lista di notifica di una rete si connette.</string>
+    <string name="setting_auto_away">Assenza automatica</string>
+    <string name="setting_auto_away_desc">Ti segna come assente quando HexDroid è in background da un po’ e di nuovo presente quando torni. Uno stato di assenza impostato da te non viene toccato.</string>
+    <string name="setting_auto_away_minutes">Minuti in background</string>
+    <string name="setting_auto_away_message">Messaggio di assenza</string>
+    <string name="setting_auto_away_bouncers">Anche sulle connessioni bouncer</string>
+    <string name="setting_auto_away_bouncers_desc">Disattivato per impostazione predefinita, perché un bouncer di solito ti segna già come assente quando nessun client è connesso.</string>
+    <string name="auto_away_default">Assente (auto)</string>
+    <string name="setting_theme_colour">Colore principale</string>
+    <string name="theme_colour_default">Blu HexDroid</string>
+    <string name="theme_colour_dynamic">Colori dello sfondo</string>
+    <string name="theme_colour_teal">Verde acqua</string>
+    <string name="theme_colour_green">Verde</string>
+    <string name="theme_colour_purple">Viola</string>
+    <string name="theme_colour_pink">Rosa</string>
+    <string name="theme_colour_orange">Arancione</string>
+    <string name="theme_colour_red">Rosso</string>
+    <string name="theme_colour_custom">Personalizzato</string>
+    <string name="setting_bubbles">Bolle delle conversazioni</string>
+    <string name="setting_bubbles_desc">Le notifiche dei messaggi propongono di aprire la conversazione in una bolla mobile. Disattiva per togliere il pulsante della bolla e chiudere le bolle aperte. Android decide anche, nelle sue impostazioni delle notifiche, quali conversazioni possono apparire come bolla.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Cancella argomento</string>
+    <string name="paste_upload_to">Caricato su %1$s</string>
+    <string name="paste_upload_to_filehost">Usa il servizio di caricamento di questa rete</string>
+    <string name="network_delete_title">Eliminare %1$s?</string>
+    <string name="network_delete_body">Le sue impostazioni, le password salvate, il certificato client, le chiavi di cifratura e le impostazioni dei canali vengono rimossi da questo dispositivo. I log delle chat salvati restano. Non si può annullare.</string>
+    <string name="script_remove_title">Rimuovere %1$s?</string>
+    <string name="script_remove_body">Lo script viene eliminato da questo dispositivo. Non si può annullare.</string>
+    <string name="script_remove_body_bundled">«Ripristina gli script predefiniti» lo riporta, ma le modifiche fatte vanno perse.</string>
+    <string name="passphrase_show">Mostra la passphrase</string>
+    <string name="passphrase_hide">Nascondi la passphrase</string>
 </resources>

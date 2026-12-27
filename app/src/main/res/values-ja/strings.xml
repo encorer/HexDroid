@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">ニックネームを入力してください</string>
     <string name="welcome_nick_error_invalid">ニックネームに無効な文字が含まれています</string>
     <string name="welcome_nick_error_long">ニックネームは16文字以内にしてください</string>
+    <string name="setup_step">ステップ %1$d / %2$d</string>
+    <string name="setup_topics_title">興味のあることは？</string>
+    <string name="setup_topics_subtitle">いくつかトピックを選ぶと、参加できるチャンネルをおすすめします。</string>
+    <string name="setup_topics_loading">おすすめを読み込み中…</string>
+    <string name="setup_topics_unavailable">現在おすすめを読み込めません。この手順をスキップして、あとで「ネットワーク」からチャンネルを探せます。</string>
+    <string name="setup_channels_title">おすすめのチャンネル</string>
+    <string name="setup_channels_subtitle">参加したいチャンネルにチェックを入れてください。どのチャンネルもあとで退出できます。</string>
+    <string name="setup_channel_users">ユーザー数: %1$s</string>
+    <string name="setup_topic_show_all">すべて表示（%1$d）</string>
+    <string name="setup_finish">完了</string>
+    <string name="setup_finish_count">完了（%1$d 件選択）</string>
+    <string name="discover_title">チャンネルを探す</string>
+    <string name="discover_join_count">参加（%1$d）</string>
+    <string name="discover_search_hint">チャンネルを検索</string>
+    <string name="discover_search_clear">検索をクリア</string>
+    <string name="discover_searching">検索中…</string>
+    <string name="discover_no_results">チャンネルが見つかりません。別の言葉で試してください。</string>
+    <string name="discover_search_failed">現在検索を利用できません。</string>
+    <string name="discover_load_more">さらに読み込む</string>
+    <string name="discover_results_count">結果: %1$s 件</string>
+    <string name="discover_added">追加済み</string>
+    <string name="topic_chat">雑談・交流</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">プログラミング</string>
+    <string name="topic_gaming">ゲーム</string>
+    <string name="topic_music">音楽・ラジオ</string>
+    <string name="topic_anime">アニメ・マンガ</string>
+    <string name="topic_retro">レトロコンピューター</string>
+    <string name="topic_security">セキュリティ・プライバシー</string>
+    <string name="topic_science">科学・宇宙</string>
+    <string name="topic_sports">スポーツ</string>
+    <string name="topic_movies">映画・テレビ</string>
+    <string name="topic_books">本・執筆</string>
+    <string name="topic_news">ニュース</string>
+    <string name="topic_help">IRC ヘルプ</string>
 
     <!-- Common / Navigation -->
     <string name="back">戻る</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">上へ移動</string>
     <string name="networks_move_down">下へ移動</string>
     <string name="networks_empty_detail">ネットワークを選ぶと詳細が表示されます</string>
+    <string name="networks_open">開く</string>
+    <string name="networks_summary">%2$d 件中 %1$d 件接続中</string>
+    <string name="networks_section_favourites">お気に入り</string>
+    <string name="networks_section_other">その他のネットワーク</string>
+    <string name="networks_search">ネットワークを検索</string>
+    <string name="networks_search_empty">一致するネットワークはありません</string>
+    <string name="networks_info_server">サーバー</string>
+    <string name="networks_info_security">セキュリティ</string>
+    <string name="networks_info_tls">暗号化 (TLS)</string>
+    <string name="networks_info_plaintext">暗号化なし</string>
+    <string name="networks_info_account">アカウント</string>
+    <string name="networks_info_lag">遅延</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">プロキシ</string>
+    <string name="networks_info_bouncer">バウンサー</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">チャンネル</string>
@@ -462,7 +512,6 @@
     <string name="list_title">チャンネルリスト</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">現在のモードを取得</string>
     <string name="chat_key_password_label">キー / パスワード</string>
     <string name="chat_max_users_label">最大ユーザー数</string>
     <string name="chat_message_label">メッセージ</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">クワイエット</string>
     <string name="chat_except_title">例外</string>
     <string name="chat_invex_title">招待例外</string>
-    <string name="chat_text_formatting">テキスト書式</string>
     <string name="chat_send_message">メッセージを送信</string>
     <string name="chat_user_list">ユーザーリスト</string>
     <string name="chat_drag_reorder">ドラッグして並べ替え</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">チャットに投稿された画像や YouTube リンクのプレビューを許可します。Twitter/X のリンクは fxtwitter.com を通じて解決されます - プレビューは自動では表示されません。</string>
     <string name="setting_previews_wifi_only">Wi-Fiのみ</string>
     <string name="setting_previews_wifi_only_desc">モバイルデータの消費を避けるため、Wi-Fi接続時のみプレビューを読み込みます。</string>
+    <string name="setting_media_cache">キャッシュ</string>
+    <string name="setting_media_cache_size">キャッシュの使用量: %1$s</string>
+    <string name="setting_media_cache_desc">画像プレビューと動画プレーヤーのファイルです。サイズは上限内に保たれ、必要に応じて再ダウンロードされます。</string>
+    <string name="setting_media_cache_clear">キャッシュを消去</string>
     <string name="theme_system_default">システムデフォルト</string>
     <string name="settings_export_backup">バックアップをエクスポート</string>
     <string name="settings_restore_backup">バックアップを復元</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">カスタムフォントファイル…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">トピック</string>
-    <string name="chat_modes_panel">チャンネルモード</string>
     <string name="chat_mode_no_external">外部メッセージなし</string>
     <string name="chat_mode_no_external_desc">チャンネルにいないユーザーからのメッセージをブロック</string>
     <string name="chat_mode_ops_topic">オペレーターのみトピック変更可</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">ホームページのURL</string>
     <string name="metadata_pronouns">代名詞</string>
     <string name="metadata_bio">自己紹介</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">チャンネル</string>
+    <string name="chan_tools_tab_modes">モード</string>
+    <string name="chan_tools_tab_people">メンバー</string>
+    <string name="chan_tools_refresh">更新</string>
+    <string name="chan_topic_undo">変更を元に戻す</string>
+    <string name="chan_profile_title">チャンネルプロフィール</string>
+    <string name="chan_profile_desc">会話リストや通知で表示されるこのチャンネルの画像と名前です。HexDroid と、チャンネルメタデータに対応したほかのクライアントで表示されます。</string>
+    <string name="chan_profile_unsupported">チャンネルの画像と名前には draft/metadata-2 に対応したサーバーが必要です。このサーバーは対応していません。</string>
+    <string name="chan_profile_avatar">画像のアドレス (https)</string>
+    <string name="chan_profile_avatar_error">https:// で始まるアドレスを入力してください</string>
+    <string name="chan_profile_display_name">表示名</string>
+    <string name="chan_profile_save">プロフィールを保存</string>
+    <string name="chan_profile_saved">保存しました</string>
+    <string name="chan_profile_waiting">送信しました。サーバーの応答を待っています。</string>
+    <string name="chan_profile_no_reply">サーバーから確認がありません。拒否された場合は、サーバータブに理由が表示されます。</string>
+    <string name="chan_profile_clear_hint">項目を空にして保存すると削除されます。</string>
+    <string name="chan_modes_joining">参加</string>
+    <string name="chan_modes_messages">メッセージ</string>
+    <string name="chan_modes_listing">トピックと一覧表示</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">アカウントを登録</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(%1$s がメッセージを削除しました)</string>
     <string name="vm_ev_message_deleted_reason">(%1$s がメッセージを削除しました: %2$s)</string>
     <string name="vm_history_divider">── チャット履歴 • 最後のメッセージ: %1$s ──</string>
-    <string name="vm_history_gap">── 古いメッセージの一部がまだありません。この会話を開き直すと引き続き読み込みます ──</string>
+    <string name="vm_history_gap">ここに抜けているメッセージがあります。タップして読み込みます</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">ネットワーク %1$d 件: %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">公開する前に内容を確認してください。</string>
     <string name="debug_info_copy">コピー</string>
     <string name="debug_info_copied">デバッグ情報をコピーしました</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">絵文字を挿入</string>
+    <string name="emoji_recent">最近使用したもの</string>
+    <string name="emoji_recent_empty">使用した絵文字がここに表示されます</string>
+    <string name="emoji_smileys">顔文字</string>
+    <string name="emoji_people">人物</string>
+    <string name="emoji_nature">動物と自然</string>
+    <string name="emoji_food">食べ物と飲み物</string>
+    <string name="emoji_activities">アクティビティ</string>
+    <string name="emoji_travel">旅行と場所</string>
+    <string name="emoji_objects">物</string>
+    <string name="emoji_symbols">記号</string>
+    <string name="emoji_flags">旗</string>
+    <string name="composer_tab_emoji">絵文字</string>
+    <string name="composer_tab_format">書式</string>
+    <string name="composer_cd_picker">書式、絵文字、アップロード</string>
+    <string name="chat_fmt_applies_selection">選択したテキストに適用</string>
+    <string name="chat_fmt_applies_next">次に入力する文字に適用</string>
+    <string name="menu_mentions">メンション</string>
+    <string name="menu_mentions_count">メンション (%1$d)</string>
+    <string name="mentions_title">メンション</string>
+    <string name="mentions_empty">あなたについて言及したメッセージがここに表示されます。</string>
+    <string name="mentions_clear">クリア</string>
+    <string name="mentions_clear_title">メンションをクリアしますか？</string>
+    <string name="mentions_clear_body">このリストからすべてのメンションを削除しますか？メッセージ自体は各会話に残ります。</string>
+    <string name="mentions_dismiss">リストから削除</string>
+    <string name="menu_notify_list">通知リスト</string>
+    <string name="notify_list_title">通知リスト: %1$s</string>
+    <string name="notify_list_desc">これらのユーザーがオンラインまたはオフラインになると、サーバーが HexDroid に知らせます。</string>
+    <string name="notify_add">追加</string>
+    <string name="notify_add_hint">ニックネーム</string>
+    <string name="notify_empty">通知リストにはまだ誰もいません。</string>
+    <string name="notify_online">オンライン</string>
+    <string name="notify_offline">オフライン</string>
+    <string name="notify_unknown">状態不明</string>
+    <string name="notify_remove">%1$s を削除</string>
+    <string name="notify_unsupported">このサーバーは MONITOR に対応していないため、オンライン状態は表示できません。</string>
+    <string name="nick_notify_add">通知リストに追加</string>
+    <string name="nick_notify_add_desc">オンラインになったら知らせる</string>
+    <string name="nick_notify_remove">通知リストから削除</string>
+    <string name="nick_notify_remove_desc">オンライン状態の監視をやめる</string>
+    <string name="notif_watched_online_title">%1$s がオンラインです</string>
+    <string name="notif_watched_online_text">%1$s で現在オンライン</string>
+    <string name="notif_mark_read">既読にする</string>
+    <string name="notif_mute_hour">1 時間ミュート</string>
+    <string name="channel_settings_muted_until">%1$s まで通知を一時停止中</string>
+    <string name="channel_settings_unmute_now">再開</string>
+    <string name="vm_notify_added">%1$s を通知リストに追加しました</string>
+    <string name="vm_notify_already">%1$s はすでに通知リストにあります</string>
+    <string name="vm_notify_empty">通知リストは空です。/notify &lt;nick&gt; で追加できます。</string>
+    <string name="vm_notify_list">通知リスト (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s は通知リストにありません</string>
+    <string name="vm_notify_removed">%1$s を通知リストから削除しました</string>
+    <string name="vm_notify_usage">使い方: /notify [nick] または /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">使い方: /say &lt;テキスト&gt;</string>
+    <string name="vm_server_buffer_text">ここはサーバーウィンドウのため、入力したテキストは送信されません。/join #チャンネル でチャンネルに参加するか、/quote で生のコマンドを送信してください。</string>
+    <string name="cmd_say">/ で始まる場合でも、入力どおりにテキストを送信</string>
+    <string name="cmd_notify">通知リストを表示、またはニックネームを追加</string>
+    <string name="cmd_unnotify">通知リストからニックネームを削除</string>
+    <string name="cmd_mentions">あなたについて言及したメッセージの一覧を開く</string>
+    <string name="paste_guard_body">各行が別々のメッセージとして送信されます。</string>
+    <string name="paste_guard_batched">1 つの複数行メッセージとして送信されます。複数行に対応していないクライアントでは各行が別々に表示されます。</string>
+    <string name="paste_upload">ペーストとしてアップロードしてリンクを送信</string>
+    <string name="paste_one_line">1 行にまとめる</string>
+    <string name="paste_uploading">アップロード中…</string>
+    <string name="paste_upload_failed">アップロードに失敗しました: %1$s</string>
+    <string name="paste_no_service">このネットワークで使えるペーストサービスがありません。</string>
+    <string name="paste_no_upload_hint">長いテキストをペーストとしてアップロードするには、設定 &gt; チャットとメッセージ でペーストサービスを設定してください。</string>
+    <string name="share_to_title">共有先</string>
+    <string name="share_no_targets">先にチャンネルかプライベートチャットを開いてください。</string>
+    <string name="share_no_upload">このネットワークにはアップロードサービスがないため、ファイルは共有されませんでした。</string>
+    <string name="share_no_upload_short">ファイルのアップロード不可</string>
+    <string name="section_paste_guard">長い貼り付け</string>
+    <string name="setting_paste_guard">長い貼り付けを送信する前に確認</string>
+    <string name="setting_paste_guard_desc">メッセージが多くの行に分かれて送信される場合に、そのまま送信するか、1 行にまとめるか、ペーストとしてアップロードするかを選べます。</string>
+    <string name="setting_paste_guard_lines">この行数を超えたら確認</string>
+    <string name="setting_paste_service">ペーストサービス</string>
+    <string name="setting_paste_service_desc">「ペーストとしてアップロード」で長いテキストを送る先です。既定は pastebin.cloud です。別の Paste サイトの api.php のアドレス、またはテキストをリクエスト本文として受け取りリンクを返すサービスを指定できます。空欄にすると、ネットワークにアップロードサービスがあればそちらを使います。</string>
+    <string name="setting_paste_service_https">https:// のアドレスを指定してください</string>
+    <string name="setting_link_previews">リンクのプレビュー</string>
+    <string name="setting_link_previews_desc">リンク先のウェブページのタイトルをメッセージの下に表示します。HexDroid がページを直接取得するため、サイトにはあなたの IP アドレスが見えます。公開インターネット上の https リンクのみで、プロキシを使うネットワークでは表示しません。</string>
+    <string name="setting_notify_list_alerts">通知リストのアラート</string>
+    <string name="setting_notify_list_alerts_desc">ネットワークの通知リストにいる人がオンラインになったら通知を表示します。</string>
+    <string name="setting_auto_away">自動離席</string>
+    <string name="setting_auto_away_desc">HexDroid がしばらくバックグラウンドにあると離席中にし、戻ると在席に戻します。自分で設定した離席状態は変更しません。</string>
+    <string name="setting_auto_away_minutes">バックグラウンドの分数</string>
+    <string name="setting_auto_away_message">離席メッセージ</string>
+    <string name="setting_auto_away_bouncers">バウンサー接続でも有効にする</string>
+    <string name="setting_auto_away_bouncers_desc">クライアントが接続していないとき、通常はバウンサー自身が離席中にするため、既定ではオフです。</string>
+    <string name="auto_away_default">離席中 (自動)</string>
+    <string name="setting_theme_colour">アクセントカラー</string>
+    <string name="theme_colour_default">HexDroid ブルー</string>
+    <string name="theme_colour_dynamic">壁紙の色</string>
+    <string name="theme_colour_teal">ティール</string>
+    <string name="theme_colour_green">グリーン</string>
+    <string name="theme_colour_purple">パープル</string>
+    <string name="theme_colour_pink">ピンク</string>
+    <string name="theme_colour_orange">オレンジ</string>
+    <string name="theme_colour_red">レッド</string>
+    <string name="theme_colour_custom">カスタム</string>
+    <string name="setting_bubbles">会話のバブル</string>
+    <string name="setting_bubbles_desc">メッセージ通知で、会話をフローティングバブルで開けるようにします。オフにするとバブルボタンが消え、開いているバブルも閉じます。どの会話をバブル表示できるかは、Android の通知設定でも決まります。</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">トピックを消去</string>
+    <string name="paste_upload_to">%1$s にアップロード</string>
+    <string name="paste_upload_to_filehost">このネットワークのアップロードサービスを使用</string>
+    <string name="network_delete_title">%1$s を削除しますか?</string>
+    <string name="network_delete_body">このネットワークの設定、保存したパスワード、クライアント証明書、暗号化キー、チャンネル設定がこの端末から削除されます。保存済みのチャットログは残ります。元に戻すことはできません。</string>
+    <string name="script_remove_title">%1$s を削除しますか?</string>
+    <string name="script_remove_body">スクリプトはこの端末から削除されます。元に戻すことはできません。</string>
+    <string name="script_remove_body_bundled">「既定のスクリプトを復元」で戻せますが、加えた変更は失われます。</string>
+    <string name="passphrase_show">パスフレーズを表示</string>
+    <string name="passphrase_hide">パスフレーズを隠す</string>
 </resources>

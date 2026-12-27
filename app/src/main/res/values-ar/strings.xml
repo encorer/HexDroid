@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">لا يمكن أن يكون الاسم المستعار فارغًا</string>
     <string name="welcome_nick_error_invalid">يحتوي الاسم المستعار على أحرف غير صالحة</string>
     <string name="welcome_nick_error_long">يجب ألا يزيد الاسم المستعار عن 16 حرفًا</string>
+    <string name="setup_step">الخطوة %1$d من %2$d</string>
+    <string name="setup_topics_title">ما الذي يهمك؟</string>
+    <string name="setup_topics_subtitle">اختر بعض المواضيع وسنقترح عليك قنوات للانضمام إليها.</string>
+    <string name="setup_topics_loading">جارٍ تحميل الاقتراحات…</string>
+    <string name="setup_topics_unavailable">تعذّر تحميل الاقتراحات الآن. يمكنك تخطي هذه الخطوة والعثور على القنوات لاحقًا من الشبكات.</string>
+    <string name="setup_channels_title">قنوات مقترحة</string>
+    <string name="setup_channels_subtitle">حدّد القنوات التي تريد الانضمام إليها. يمكنك مغادرة أي منها لاحقًا.</string>
+    <string name="setup_channel_users">المستخدمون: %1$s</string>
+    <string name="setup_topic_show_all">عرض الكل (%1$d)</string>
+    <string name="setup_finish">إنهاء</string>
+    <string name="setup_finish_count">إنهاء (%1$d محددة)</string>
+    <string name="discover_title">البحث عن قنوات</string>
+    <string name="discover_join_count">انضمام (%1$d)</string>
+    <string name="discover_search_hint">ابحث عن قنوات</string>
+    <string name="discover_search_clear">مسح البحث</string>
+    <string name="discover_searching">جارٍ البحث…</string>
+    <string name="discover_no_results">لم يتم العثور على قنوات. جرّب كلمة أخرى.</string>
+    <string name="discover_search_failed">البحث غير متاح الآن.</string>
+    <string name="discover_load_more">تحميل المزيد</string>
+    <string name="discover_results_count">النتائج: %1$s</string>
+    <string name="discover_added">مضافة</string>
+    <string name="topic_chat">الدردشة والتسلية</string>
+    <string name="topic_linux">لينكس</string>
+    <string name="topic_programming">البرمجة</string>
+    <string name="topic_gaming">الألعاب</string>
+    <string name="topic_music">الموسيقى والراديو</string>
+    <string name="topic_anime">الأنمي والمانغا</string>
+    <string name="topic_retro">الحوسبة الكلاسيكية</string>
+    <string name="topic_security">الأمان والخصوصية</string>
+    <string name="topic_science">العلوم والفضاء</string>
+    <string name="topic_sports">الرياضة</string>
+    <string name="topic_movies">الأفلام والتلفزيون</string>
+    <string name="topic_books">الكتب والكتابة</string>
+    <string name="topic_news">الأخبار</string>
+    <string name="topic_help">مساعدة IRC</string>
 
     <!-- Common / Navigation -->
     <string name="back">رجوع</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">تحريك لأعلى</string>
     <string name="networks_move_down">تحريك لأسفل</string>
     <string name="networks_empty_detail">اختر شبكة لعرض تفاصيلها</string>
+    <string name="networks_open">فتح</string>
+    <string name="networks_summary">%1$d من %2$d متصلة</string>
+    <string name="networks_section_favourites">المفضّلة</string>
+    <string name="networks_section_other">شبكات أخرى</string>
+    <string name="networks_search">البحث في الشبكات</string>
+    <string name="networks_search_empty">لا توجد شبكات مطابقة</string>
+    <string name="networks_info_server">الخادم</string>
+    <string name="networks_info_security">الأمان</string>
+    <string name="networks_info_tls">مشفّر (TLS)</string>
+    <string name="networks_info_plaintext">غير مشفّر</string>
+    <string name="networks_info_account">الحساب</string>
+    <string name="networks_info_lag">التأخير</string>
+    <string name="networks_info_lag_ms">%1$d مللي ثانية</string>
+    <string name="networks_info_proxy">الوكيل</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">القنوات</string>
@@ -462,7 +512,6 @@
     <string name="list_title">قائمة القنوات</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">جلب الأوضاع الحالية</string>
     <string name="chat_key_password_label">المفتاح / كلمة المرور</string>
     <string name="chat_max_users_label">الحد الأقصى للمستخدمين</string>
     <string name="chat_message_label">الرسالة</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">الصامتون</string>
     <string name="chat_except_title">الاستثناءات</string>
     <string name="chat_invex_title">استثناءات الدعوة</string>
-    <string name="chat_text_formatting">تنسيق النص</string>
     <string name="chat_send_message">إرسال الرسالة</string>
     <string name="chat_user_list">قائمة المستخدمين</string>
     <string name="chat_drag_reorder">اسحب لإعادة الترتيب</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">السماح بمعاينات الصور وروابط YouTube المنشورة في الدردشة. تُحلّ روابط Twitter/X عبر fxtwitter.com - المعاينات ليست تلقائية.</string>
     <string name="setting_previews_wifi_only">Wi-Fi فقط</string>
     <string name="setting_previews_wifi_only_desc">تحميل المعاينات فقط عند الاتصال بشبكة Wi-Fi لتجنب استهلاك بيانات الهاتف.</string>
+    <string name="setting_media_cache">ذاكرة التخزين المؤقت</string>
+    <string name="setting_media_cache_size">تستخدم الملفات المخزنة مؤقتًا %1$s</string>
+    <string name="setting_media_cache_desc">معاينات الصور وملفات مشغل الفيديو. يبقى حجمها ضمن حد معين وتُنزَّل من جديد عند الحاجة.</string>
+    <string name="setting_media_cache_clear">مسح ذاكرة التخزين المؤقت</string>
     <string name="theme_system_default">إعداد النظام الافتراضي</string>
     <string name="settings_export_backup">تصدير النسخة الاحتياطية</string>
     <string name="settings_restore_backup">استعادة النسخة الاحتياطية</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">ملف خط مخصص…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">الموضوع</string>
-    <string name="chat_modes_panel">أوضاع القناة</string>
     <string name="chat_mode_no_external">لا رسائل خارجية</string>
     <string name="chat_mode_no_external_desc">حظر الرسائل من المستخدمين غير الموجودين في القناة</string>
     <string name="chat_mode_ops_topic">فقط المشرفون يمكنهم تغيير الموضوع</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">رابط الصفحة الرئيسية</string>
     <string name="metadata_pronouns">ضمائر المخاطبة</string>
     <string name="metadata_bio">نبذة</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">القناة</string>
+    <string name="chan_tools_tab_modes">الأوضاع</string>
+    <string name="chan_tools_tab_people">الأشخاص</string>
+    <string name="chan_tools_refresh">تحديث</string>
+    <string name="chan_topic_undo">التراجع عن التغييرات</string>
+    <string name="chan_profile_title">ملف القناة</string>
+    <string name="chan_profile_desc">الصورة والاسم الظاهران لهذه القناة في قوائم المحادثات والإشعارات، في HexDroid وغيره من العملاء الذين يدعمون بيانات القنوات الوصفية.</string>
+    <string name="chan_profile_unsupported">تحتاج صور القنوات وأسماؤها إلى خادم يدعم draft/metadata-2، وهذا الخادم لا يوفره.</string>
+    <string name="chan_profile_avatar">عنوان الصورة (https)</string>
+    <string name="chan_profile_avatar_error">استخدم عنوانًا يبدأ بـ https://</string>
+    <string name="chan_profile_display_name">الاسم المعروض</string>
+    <string name="chan_profile_save">حفظ الملف</string>
+    <string name="chan_profile_saved">تم الحفظ</string>
+    <string name="chan_profile_waiting">تم الإرسال. بانتظار الخادم.</string>
+    <string name="chan_profile_no_reply">لم يؤكد الخادم ذلك. إن رفضه فالسبب في تبويب الخادم.</string>
+    <string name="chan_profile_clear_hint">أفرغ الحقل واحفظ لإزالته.</string>
+    <string name="chan_modes_joining">الانضمام</string>
+    <string name="chan_modes_messages">الرسائل</string>
+    <string name="chan_modes_listing">الموضوع والظهور</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">تسجيل حساب</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(حذف %1$s الرسالة)</string>
     <string name="vm_ev_message_deleted_reason">(حذف %1$s الرسالة: %2$s)</string>
     <string name="vm_history_divider">── سجل الدردشة • آخر رسالة: %1$s ──</string>
-    <string name="vm_history_gap">── لا تزال بعض الرسائل الأقدم مفقودة. أعد فتح هذه المحادثة لمتابعة تحميلها ──</string>
+    <string name="vm_history_gap">هناك رسائل مفقودة هنا. اضغط لتحميلها</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">شبكات (%1$d): %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">راجعها قبل مشاركتها علناً.</string>
     <string name="debug_info_copy">نسخ</string>
     <string name="debug_info_copied">تم نسخ معلومات التصحيح</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">إدراج رمز تعبيري</string>
+    <string name="emoji_recent">المستخدمة مؤخرًا</string>
+    <string name="emoji_recent_empty">ستظهر هنا الرموز التعبيرية التي تستخدمها</string>
+    <string name="emoji_smileys">الوجوه</string>
+    <string name="emoji_people">الأشخاص</string>
+    <string name="emoji_nature">الحيوانات والطبيعة</string>
+    <string name="emoji_food">الطعام والشراب</string>
+    <string name="emoji_activities">الأنشطة</string>
+    <string name="emoji_travel">السفر والأماكن</string>
+    <string name="emoji_objects">الأشياء</string>
+    <string name="emoji_symbols">الرموز</string>
+    <string name="emoji_flags">الأعلام</string>
+    <string name="composer_tab_emoji">رموز تعبيرية</string>
+    <string name="composer_tab_format">التنسيق</string>
+    <string name="composer_cd_picker">التنسيق والرموز التعبيرية ورفع الملفات</string>
+    <string name="chat_fmt_applies_selection">يُطبَّق على النص المحدد</string>
+    <string name="chat_fmt_applies_next">يُطبَّق على ما تكتبه بعد ذلك</string>
+    <string name="menu_mentions">الإشارات</string>
+    <string name="menu_mentions_count">الإشارات (%1$d)</string>
+    <string name="mentions_title">الإشارات</string>
+    <string name="mentions_empty">ستظهر هنا الرسائل التي تُذكر فيها.</string>
+    <string name="mentions_clear">مسح</string>
+    <string name="mentions_clear_title">مسح الإشارات؟</string>
+    <string name="mentions_clear_body">إزالة كل الإشارات من هذه القائمة؟ ستبقى الرسائل في محادثاتها.</string>
+    <string name="mentions_dismiss">إزالة من القائمة</string>
+    <string name="menu_notify_list">قائمة التنبيه</string>
+    <string name="notify_list_title">قائمة التنبيه: %1$s</string>
+    <string name="notify_list_desc">يُعلم الخادم HexDroid عندما يتصل هؤلاء الأشخاص أو ينقطعون.</string>
+    <string name="notify_add">إضافة</string>
+    <string name="notify_add_hint">الاسم المستعار</string>
+    <string name="notify_empty">لا أحد في قائمة التنبيه بعد.</string>
+    <string name="notify_online">متصل</string>
+    <string name="notify_offline">غير متصل</string>
+    <string name="notify_unknown">الحالة غير معروفة</string>
+    <string name="notify_remove">إزالة %1$s</string>
+    <string name="notify_unsupported">هذا الخادم لا يدعم MONITOR، لذا حالة الاتصال غير متاحة.</string>
+    <string name="nick_notify_add">إضافة إلى قائمة التنبيه</string>
+    <string name="nick_notify_add_desc">تنبيهك عندما يتصل</string>
+    <string name="nick_notify_remove">إزالة من قائمة التنبيه</string>
+    <string name="nick_notify_remove_desc">التوقف عن متابعة اتصاله</string>
+    <string name="notif_watched_online_title">%1$s متصل</string>
+    <string name="notif_watched_online_text">متصل الآن على %1$s</string>
+    <string name="notif_mark_read">وضع علامة مقروء</string>
+    <string name="notif_mute_hour">كتم لمدة ساعة</string>
+    <string name="channel_settings_muted_until">الإشعارات متوقفة مؤقتًا حتى %1$s</string>
+    <string name="channel_settings_unmute_now">استئناف</string>
+    <string name="vm_notify_added">تمت إضافة %1$s إلى قائمة التنبيه</string>
+    <string name="vm_notify_already">%1$s موجود بالفعل في قائمة التنبيه</string>
+    <string name="vm_notify_empty">قائمة التنبيه فارغة. أضف شخصًا باستخدام /notify &lt;nick&gt;.</string>
+    <string name="vm_notify_list">قائمة التنبيه (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s ليس في قائمة التنبيه</string>
+    <string name="vm_notify_removed">تمت إزالة %1$s من قائمة التنبيه</string>
+    <string name="vm_notify_usage">الاستخدام: /notify [nick] أو /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">الاستخدام: /say &lt;النص&gt;</string>
+    <string name="vm_server_buffer_text">هذه نافذة الخادم، لذا لا يُرسل النص المكتوب هنا. انضم إلى قناة باستخدام /join #قناة، أو أرسل أمرًا خامًا باستخدام /quote.</string>
+    <string name="cmd_say">إرسال النص كما كُتب، حتى لو بدأ بـ /</string>
+    <string name="cmd_notify">عرض قائمة التنبيه أو إضافة اسم مستعار إليها</string>
+    <string name="cmd_unnotify">إزالة اسم مستعار من قائمة التنبيه</string>
+    <string name="cmd_mentions">فتح قائمة الرسائل التي تُذكر فيها</string>
+    <string name="paste_guard_body">يُرسل كل سطر كرسالة منفصلة.</string>
+    <string name="paste_guard_batched">سيُرسل هذا كرسالة واحدة متعددة الأسطر. العملاء الذين لا يدعمون الرسائل متعددة الأسطر يعرضون كل سطر على حدة.</string>
+    <string name="paste_upload">رفع كـ paste وإرسال الرابط</string>
+    <string name="paste_one_line">الدمج في سطر واحد</string>
+    <string name="paste_uploading">جارٍ الرفع…</string>
+    <string name="paste_upload_failed">فشل الرفع: %1$s</string>
+    <string name="paste_no_service">لا تتوفر خدمة paste لهذه الشبكة.</string>
+    <string name="paste_no_upload_hint">لرفع النصوص الطويلة كـ paste، اضبط خدمة paste في الإعدادات &gt; الدردشة والرسائل.</string>
+    <string name="share_to_title">مشاركة إلى</string>
+    <string name="share_no_targets">افتح قناة أو محادثة خاصة أولًا.</string>
+    <string name="share_no_upload">لا توجد خدمة رفع في هذه الشبكة، لذا لم تتم مشاركة الملفات.</string>
+    <string name="share_no_upload_short">لا يوجد رفع للملفات</string>
+    <string name="section_paste_guard">اللصق الطويل</string>
+    <string name="setting_paste_guard">السؤال قبل إرسال لصق طويل</string>
+    <string name="setting_paste_guard_desc">عندما تُرسل رسالة على شكل أسطر كثيرة، اختر إرسالها أو دمجها في سطر واحد أو رفعها كـ paste.</string>
+    <string name="setting_paste_guard_lines">السؤال عند تجاوز هذا العدد من الأسطر</string>
+    <string name="setting_paste_service">خدمة paste</string>
+    <string name="setting_paste_service_desc">المكان الذي يرسل إليه خيار «رفع كـ paste» النص الطويل. الخدمة الافتراضية هي pastebin.cloud. يمكنك إدخال عنوان api.php لموقع Paste آخر، أو أي خدمة تقبل النص كمحتوى الطلب وترد برابط. اتركه فارغًا لاستخدام خدمة الرفع الخاصة بالشبكة بدلًا من ذلك، إن وُجدت.</string>
+    <string name="setting_paste_service_https">يجب أن يكون عنوان https://</string>
+    <string name="setting_link_previews">معاينة الروابط</string>
+    <string name="setting_link_previews_desc">يعرض عنوان صفحة الويب المرتبطة أسفل الرسالة. يجلب HexDroid الصفحة بنفسه، لذا يرى الموقع عنوان IP الخاص بك. روابط https على الإنترنت العام فقط، وأبدًا على شبكة تستخدم وكيلًا.</string>
+    <string name="setting_notify_list_alerts">تنبيهات قائمة التنبيه</string>
+    <string name="setting_notify_list_alerts_desc">عرض إشعار عندما يتصل شخص من قائمة التنبيه لشبكة ما.</string>
+    <string name="setting_auto_away">الغياب التلقائي</string>
+    <string name="setting_auto_away_desc">يضعك في حالة غياب عندما يبقى HexDroid في الخلفية لفترة، ويعيدك عند عودتك. لا يغيّر حالة الغياب التي تضبطها بنفسك.</string>
+    <string name="setting_auto_away_minutes">الدقائق في الخلفية</string>
+    <string name="setting_auto_away_message">رسالة الغياب</string>
+    <string name="setting_auto_away_bouncers">على اتصالات الـ bouncer أيضًا</string>
+    <string name="setting_auto_away_bouncers_desc">متوقف افتراضيًا، لأن الـ bouncer يضعك عادة في حالة غياب بنفسه عندما لا يكون أي عميل متصلًا.</string>
+    <string name="auto_away_default">غائب (تلقائي)</string>
+    <string name="setting_theme_colour">لون التمييز</string>
+    <string name="theme_colour_default">أزرق HexDroid</string>
+    <string name="theme_colour_dynamic">ألوان الخلفية</string>
+    <string name="theme_colour_teal">أزرق مخضر</string>
+    <string name="theme_colour_green">أخضر</string>
+    <string name="theme_colour_purple">بنفسجي</string>
+    <string name="theme_colour_pink">وردي</string>
+    <string name="theme_colour_orange">برتقالي</string>
+    <string name="theme_colour_red">أحمر</string>
+    <string name="theme_colour_custom">مخصص</string>
+    <string name="setting_bubbles">فقاعات المحادثات</string>
+    <string name="setting_bubbles_desc">تعرض إشعارات الرسائل فتح المحادثة في فقاعة عائمة. أوقف الخيار لإزالة زر الفقاعة وإغلاق الفقاعات المفتوحة. يحدد Android أيضًا في إعدادات الإشعارات المحادثات التي يمكن عرضها كفقاعات.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">مسح الموضوع</string>
+    <string name="paste_upload_to">يُرفع إلى %1$s</string>
+    <string name="paste_upload_to_filehost">يستخدم خدمة الرفع في هذه الشبكة</string>
+    <string name="network_delete_title">حذف %1$s؟</string>
+    <string name="network_delete_body">تُزال إعداداتها وكلمات المرور المحفوظة وشهادة العميل ومفاتيح التشفير وإعدادات القنوات من هذا الجهاز. تبقى سجلات الدردشة المحفوظة. لا يمكن التراجع عن ذلك.</string>
+    <string name="script_remove_title">إزالة %1$s؟</string>
+    <string name="script_remove_body">يُحذف السكربت من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
+    <string name="script_remove_body_bundled">يعيده خيار «استعادة السكربتات الافتراضية»، لكن تضيع أي تغييرات أُجريت عليه.</string>
+    <string name="passphrase_show">إظهار عبارة المرور</string>
+    <string name="passphrase_hide">إخفاء عبارة المرور</string>
 </resources>

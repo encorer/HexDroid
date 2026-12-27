@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">닉네임을 입력해주세요</string>
     <string name="welcome_nick_error_invalid">닉네임에 잘못된 문자가 포함되어 있습니다</string>
     <string name="welcome_nick_error_long">닉네임은 16자 이내여야 합니다</string>
+    <string name="setup_step">%2$d단계 중 %1$d단계</string>
+    <string name="setup_topics_title">어떤 것에 관심이 있나요?</string>
+    <string name="setup_topics_subtitle">주제를 몇 개 고르면 참여할 만한 채널을 추천해 드립니다.</string>
+    <string name="setup_topics_loading">추천을 불러오는 중…</string>
+    <string name="setup_topics_unavailable">지금은 추천을 불러올 수 없습니다. 이 단계를 건너뛰고 나중에 네트워크에서 채널을 찾을 수 있습니다.</string>
+    <string name="setup_channels_title">추천 채널</string>
+    <string name="setup_channels_subtitle">참여할 채널을 선택하세요. 언제든지 나갈 수 있습니다.</string>
+    <string name="setup_channel_users">사용자: %1$s</string>
+    <string name="setup_topic_show_all">%1$d개 모두 보기</string>
+    <string name="setup_finish">완료</string>
+    <string name="setup_finish_count">완료 (%1$d개 선택)</string>
+    <string name="discover_title">채널 찾기</string>
+    <string name="discover_join_count">참여 (%1$d)</string>
+    <string name="discover_search_hint">채널 검색</string>
+    <string name="discover_search_clear">검색어 지우기</string>
+    <string name="discover_searching">검색 중…</string>
+    <string name="discover_no_results">채널을 찾을 수 없습니다. 다른 단어로 검색해 보세요.</string>
+    <string name="discover_search_failed">지금은 검색을 사용할 수 없습니다.</string>
+    <string name="discover_load_more">더 불러오기</string>
+    <string name="discover_results_count">결과: %1$s개</string>
+    <string name="discover_added">추가됨</string>
+    <string name="topic_chat">잡담과 친목</string>
+    <string name="topic_linux">리눅스</string>
+    <string name="topic_programming">프로그래밍</string>
+    <string name="topic_gaming">게임</string>
+    <string name="topic_music">음악과 라디오</string>
+    <string name="topic_anime">애니메이션과 만화</string>
+    <string name="topic_retro">레트로 컴퓨팅</string>
+    <string name="topic_security">보안과 개인정보</string>
+    <string name="topic_science">과학과 우주</string>
+    <string name="topic_sports">스포츠</string>
+    <string name="topic_movies">영화와 TV</string>
+    <string name="topic_books">책과 글쓰기</string>
+    <string name="topic_news">뉴스</string>
+    <string name="topic_help">IRC 도움말</string>
 
     <!-- Common / Navigation -->
     <string name="back">뒤로</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">위로 이동</string>
     <string name="networks_move_down">아래로 이동</string>
     <string name="networks_empty_detail">네트워크를 선택하면 세부 정보가 표시됩니다</string>
+    <string name="networks_open">열기</string>
+    <string name="networks_summary">%2$d개 중 %1$d개 연결됨</string>
+    <string name="networks_section_favourites">즐겨찾기</string>
+    <string name="networks_section_other">기타 네트워크</string>
+    <string name="networks_search">네트워크 검색</string>
+    <string name="networks_search_empty">일치하는 네트워크가 없습니다</string>
+    <string name="networks_info_server">서버</string>
+    <string name="networks_info_security">보안</string>
+    <string name="networks_info_tls">암호화됨 (TLS)</string>
+    <string name="networks_info_plaintext">암호화되지 않음</string>
+    <string name="networks_info_account">계정</string>
+    <string name="networks_info_lag">지연</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">프록시</string>
+    <string name="networks_info_bouncer">바운서</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">채널</string>
@@ -462,7 +512,6 @@
     <string name="list_title">채널 목록</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">현재 모드 가져오기</string>
     <string name="chat_key_password_label">키 / 비밀번호</string>
     <string name="chat_max_users_label">최대 사용자</string>
     <string name="chat_message_label">메시지</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">침묵</string>
     <string name="chat_except_title">예외</string>
     <string name="chat_invex_title">초대 예외</string>
-    <string name="chat_text_formatting">텍스트 서식</string>
     <string name="chat_send_message">메시지 보내기</string>
     <string name="chat_user_list">사용자 목록</string>
     <string name="chat_drag_reorder">드래그하여 순서 변경</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">채팅에 게시된 이미지와 YouTube 링크의 미리보기를 허용합니다. Twitter/X 링크는 fxtwitter.com을 통해 확인됩니다 - 미리보기는 자동으로 표시되지 않습니다.</string>
     <string name="setting_previews_wifi_only">Wi-Fi만 사용</string>
     <string name="setting_previews_wifi_only_desc">모바일 데이터 사용을 방지하기 위해 Wi-Fi에 연결된 경우에만 미리보기를 불러옵니다.</string>
+    <string name="setting_media_cache">캐시</string>
+    <string name="setting_media_cache_size">캐시 사용량: %1$s</string>
+    <string name="setting_media_cache_desc">이미지 미리보기와 동영상 플레이어 파일입니다. 크기 제한 안에서 유지되며 필요할 때 다시 다운로드됩니다.</string>
+    <string name="setting_media_cache_clear">캐시 지우기</string>
     <string name="theme_system_default">시스템 기본값</string>
     <string name="settings_export_backup">백업 내보내기</string>
     <string name="settings_restore_backup">백업 복원</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">사용자 정의 폰트 파일…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">주제</string>
-    <string name="chat_modes_panel">채널 모드</string>
     <string name="chat_mode_no_external">외부 메시지 없음</string>
     <string name="chat_mode_no_external_desc">채널에 없는 사용자의 메시지 차단</string>
     <string name="chat_mode_ops_topic">운영자만 주제 변경 가능</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">홈페이지 URL</string>
     <string name="metadata_pronouns">대명사</string>
     <string name="metadata_bio">소개</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">채널</string>
+    <string name="chan_tools_tab_modes">모드</string>
+    <string name="chan_tools_tab_people">사람</string>
+    <string name="chan_tools_refresh">새로고침</string>
+    <string name="chan_topic_undo">변경 취소</string>
+    <string name="chan_profile_title">채널 프로필</string>
+    <string name="chan_profile_desc">대화 목록과 알림에서 이 채널에 표시되는 사진과 이름입니다. HexDroid와 채널 메타데이터를 지원하는 다른 클라이언트에 표시됩니다.</string>
+    <string name="chan_profile_unsupported">채널 사진과 이름에는 draft/metadata-2를 지원하는 서버가 필요합니다. 이 서버는 지원하지 않습니다.</string>
+    <string name="chan_profile_avatar">사진 주소 (https)</string>
+    <string name="chan_profile_avatar_error">https://로 시작하는 주소를 사용하세요</string>
+    <string name="chan_profile_display_name">표시 이름</string>
+    <string name="chan_profile_save">프로필 저장</string>
+    <string name="chan_profile_saved">저장됨</string>
+    <string name="chan_profile_waiting">보냈습니다. 서버를 기다리는 중입니다.</string>
+    <string name="chan_profile_no_reply">서버가 확인하지 않았습니다. 거부했다면 서버 탭에 이유가 있습니다.</string>
+    <string name="chan_profile_clear_hint">항목을 비우고 저장하면 삭제됩니다.</string>
+    <string name="chan_modes_joining">참가</string>
+    <string name="chan_modes_messages">메시지</string>
+    <string name="chan_modes_listing">주제와 목록 표시</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">계정 등록</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(%1$s이(가) 메시지를 삭제함)</string>
     <string name="vm_ev_message_deleted_reason">(%1$s이(가) 메시지를 삭제함: %2$s)</string>
     <string name="vm_history_divider">── 대화 기록 • 마지막 메시지: %1$s ──</string>
-    <string name="vm_history_gap">── 일부 이전 메시지가 아직 없습니다. 이 대화를 다시 열면 계속 불러옵니다 ──</string>
+    <string name="vm_history_gap">여기에 빠진 메시지가 있습니다. 탭하여 불러오세요</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">네트워크 %1$d개: %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">공개적으로 공유하기 전에 내용을 확인하세요.</string>
     <string name="debug_info_copy">복사</string>
     <string name="debug_info_copied">디버그 정보를 복사했습니다</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">이모지 삽입</string>
+    <string name="emoji_recent">최근 사용</string>
+    <string name="emoji_recent_empty">사용한 이모지가 여기에 표시됩니다</string>
+    <string name="emoji_smileys">스마일리</string>
+    <string name="emoji_people">사람</string>
+    <string name="emoji_nature">동물 및 자연</string>
+    <string name="emoji_food">음식 및 음료</string>
+    <string name="emoji_activities">활동</string>
+    <string name="emoji_travel">여행 및 장소</string>
+    <string name="emoji_objects">사물</string>
+    <string name="emoji_symbols">기호</string>
+    <string name="emoji_flags">깃발</string>
+    <string name="composer_tab_emoji">이모지</string>
+    <string name="composer_tab_format">서식</string>
+    <string name="composer_cd_picker">서식, 이모지 및 업로드</string>
+    <string name="chat_fmt_applies_selection">선택한 텍스트에 적용</string>
+    <string name="chat_fmt_applies_next">다음에 입력하는 내용에 적용</string>
+    <string name="menu_mentions">멘션</string>
+    <string name="menu_mentions_count">멘션 (%1$d)</string>
+    <string name="mentions_title">멘션</string>
+    <string name="mentions_empty">나를 언급한 메시지가 여기에 표시됩니다.</string>
+    <string name="mentions_clear">지우기</string>
+    <string name="mentions_clear_title">멘션을 지울까요?</string>
+    <string name="mentions_clear_body">이 목록에서 모든 멘션을 제거할까요? 메시지는 각 대화에 그대로 남습니다.</string>
+    <string name="mentions_dismiss">목록에서 제거</string>
+    <string name="menu_notify_list">알림 목록</string>
+    <string name="notify_list_title">알림 목록: %1$s</string>
+    <string name="notify_list_desc">이 사용자들이 접속하거나 접속을 끊으면 서버가 HexDroid에 알려 줍니다.</string>
+    <string name="notify_add">추가</string>
+    <string name="notify_add_hint">닉네임</string>
+    <string name="notify_empty">아직 알림 목록에 아무도 없습니다.</string>
+    <string name="notify_online">온라인</string>
+    <string name="notify_offline">오프라인</string>
+    <string name="notify_unknown">상태 알 수 없음</string>
+    <string name="notify_remove">%1$s 제거</string>
+    <string name="notify_unsupported">이 서버는 MONITOR를 지원하지 않으므로 온라인 상태를 확인할 수 없습니다.</string>
+    <string name="nick_notify_add">알림 목록에 추가</string>
+    <string name="nick_notify_add_desc">온라인이 되면 알림 받기</string>
+    <string name="nick_notify_remove">알림 목록에서 제거</string>
+    <string name="nick_notify_remove_desc">온라인 상태 지켜보기 중단</string>
+    <string name="notif_watched_online_title">%1$s 님이 온라인입니다</string>
+    <string name="notif_watched_online_text">지금 %1$s에서 온라인</string>
+    <string name="notif_mark_read">읽음으로 표시</string>
+    <string name="notif_mute_hour">1시간 동안 무음</string>
+    <string name="channel_settings_muted_until">%1$s까지 알림 일시 중지됨</string>
+    <string name="channel_settings_unmute_now">재개</string>
+    <string name="vm_notify_added">%1$s 님을 알림 목록에 추가했습니다</string>
+    <string name="vm_notify_already">%1$s 님은 이미 알림 목록에 있습니다</string>
+    <string name="vm_notify_empty">알림 목록이 비어 있습니다. /notify &lt;nick&gt;으로 추가하세요.</string>
+    <string name="vm_notify_list">알림 목록 (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s 님은 알림 목록에 없습니다</string>
+    <string name="vm_notify_removed">%1$s 님을 알림 목록에서 제거했습니다</string>
+    <string name="vm_notify_usage">사용법: /notify [nick] 또는 /unnotify &lt;nick&gt;</string>
+    <string name="vm_say_usage">사용법: /say &lt;텍스트&gt;</string>
+    <string name="vm_server_buffer_text">여기는 서버 창이므로 입력한 텍스트가 전송되지 않습니다. /join #채널로 채널에 참여하거나 /quote로 원시 명령을 보내세요.</string>
+    <string name="cmd_say">/로 시작하더라도 입력한 그대로 텍스트 보내기</string>
+    <string name="cmd_notify">알림 목록 보기 또는 닉네임 추가</string>
+    <string name="cmd_unnotify">알림 목록에서 닉네임 제거</string>
+    <string name="cmd_mentions">나를 언급한 메시지 목록 열기</string>
+    <string name="paste_guard_body">각 줄이 별도의 메시지로 전송됩니다.</string>
+    <string name="paste_guard_batched">하나의 여러 줄 메시지로 전송됩니다. 여러 줄을 지원하지 않는 클라이언트에서는 각 줄이 따로 표시됩니다.</string>
+    <string name="paste_upload">붙여넣기로 업로드하고 링크 보내기</string>
+    <string name="paste_one_line">한 줄로 합치기</string>
+    <string name="paste_uploading">업로드 중…</string>
+    <string name="paste_upload_failed">업로드 실패: %1$s</string>
+    <string name="paste_no_service">이 네트워크에서 사용할 수 있는 붙여넣기 서비스가 없습니다.</string>
+    <string name="paste_no_upload_hint">긴 텍스트를 붙여넣기로 업로드하려면 설정 &gt; 채팅 및 메시지에서 붙여넣기 서비스를 설정하세요.</string>
+    <string name="share_to_title">공유 대상</string>
+    <string name="share_no_targets">먼저 채널이나 개인 대화를 여세요.</string>
+    <string name="share_no_upload">이 네트워크에는 업로드 서비스가 없어 파일을 공유하지 못했습니다.</string>
+    <string name="share_no_upload_short">파일 업로드 불가</string>
+    <string name="section_paste_guard">긴 붙여넣기</string>
+    <string name="setting_paste_guard">긴 붙여넣기를 보내기 전에 묻기</string>
+    <string name="setting_paste_guard_desc">메시지가 여러 줄로 나뉘어 전송될 때, 그대로 보낼지, 한 줄로 합칠지, 붙여넣기로 업로드할지 선택합니다.</string>
+    <string name="setting_paste_guard_lines">이 줄 수를 넘으면 묻기</string>
+    <string name="setting_paste_service">붙여넣기 서비스</string>
+    <string name="setting_paste_service_desc">\'붙여넣기로 업로드\'가 긴 텍스트를 보내는 곳입니다. 기본값은 pastebin.cloud입니다. 다른 Paste 사이트의 api.php 주소나, 텍스트를 요청 본문으로 받아 링크로 응답하는 서비스를 입력할 수 있습니다. 비워 두면 네트워크에 자체 업로드 서비스가 있을 때 그것을 사용합니다.</string>
+    <string name="setting_paste_service_https">https:// 주소여야 합니다</string>
+    <string name="setting_link_previews">링크 미리보기</string>
+    <string name="setting_link_previews_desc">링크된 웹 페이지의 제목을 메시지 아래에 표시합니다. HexDroid가 직접 페이지를 가져오므로 사이트에 내 IP 주소가 보입니다. 공개 인터넷의 https 링크만 해당하며, 프록시를 쓰는 네트워크에서는 표시하지 않습니다.</string>
+    <string name="setting_notify_list_alerts">알림 목록 알림</string>
+    <string name="setting_notify_list_alerts_desc">네트워크 알림 목록에 있는 사람이 온라인이 되면 알림을 표시합니다.</string>
+    <string name="setting_auto_away">자동 자리 비움</string>
+    <string name="setting_auto_away_desc">HexDroid가 한동안 백그라운드에 있으면 자리 비움으로, 돌아오면 다시 복귀로 표시합니다. 직접 설정한 자리 비움 상태는 바꾸지 않습니다.</string>
+    <string name="setting_auto_away_minutes">백그라운드 시간(분)</string>
+    <string name="setting_auto_away_message">자리 비움 메시지</string>
+    <string name="setting_auto_away_bouncers">바운서 연결에도 적용</string>
+    <string name="setting_auto_away_bouncers_desc">연결된 클라이언트가 없으면 보통 바운서가 직접 자리 비움으로 표시하므로 기본값은 꺼짐입니다.</string>
+    <string name="auto_away_default">자리 비움 (자동)</string>
+    <string name="setting_theme_colour">강조 색상</string>
+    <string name="theme_colour_default">HexDroid 블루</string>
+    <string name="theme_colour_dynamic">배경화면 색상</string>
+    <string name="theme_colour_teal">청록</string>
+    <string name="theme_colour_green">초록</string>
+    <string name="theme_colour_purple">보라</string>
+    <string name="theme_colour_pink">분홍</string>
+    <string name="theme_colour_orange">주황</string>
+    <string name="theme_colour_red">빨강</string>
+    <string name="theme_colour_custom">사용자 지정</string>
+    <string name="setting_bubbles">대화 풍선</string>
+    <string name="setting_bubbles_desc">메시지 알림에서 대화를 떠 있는 풍선으로 열 수 있게 합니다. 끄면 풍선 버튼이 사라지고 열려 있는 풍선도 닫힙니다. 어떤 대화를 풍선으로 표시할지는 Android 알림 설정에서도 정해집니다.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">주제 지우기</string>
+    <string name="paste_upload_to">%1$s에 업로드</string>
+    <string name="paste_upload_to_filehost">이 네트워크의 업로드 서비스 사용</string>
+    <string name="network_delete_title">%1$s을(를) 삭제할까요?</string>
+    <string name="network_delete_body">이 네트워크의 설정, 저장된 비밀번호, 클라이언트 인증서, 암호화 키, 채널 설정이 이 기기에서 삭제됩니다. 저장된 채팅 로그는 유지됩니다. 되돌릴 수 없습니다.</string>
+    <string name="script_remove_title">%1$s을(를) 제거할까요?</string>
+    <string name="script_remove_body">스크립트가 이 기기에서 삭제됩니다. 되돌릴 수 없습니다.</string>
+    <string name="script_remove_body_bundled">“기본 스크립트 복원”으로 되돌릴 수 있지만, 바꾼 내용은 사라집니다.</string>
+    <string name="passphrase_show">암호문구 표시</string>
+    <string name="passphrase_hide">암호문구 숨기기</string>
 </resources>

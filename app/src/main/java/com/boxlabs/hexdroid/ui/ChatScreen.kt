@@ -50,14 +50,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,6 +79,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -99,7 +98,6 @@ import androidx.compose.material.icons.automirrored.filled.SendToMobile
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.AlternateEmail
-import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
@@ -108,7 +106,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.EmojiEmotions
-import androidx.compose.material.icons.filled.FormatColorText
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.IntegrationInstructions
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -129,14 +126,12 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Badge
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -153,7 +148,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -185,15 +179,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
@@ -220,10 +211,12 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -233,12 +226,22 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.PersonRemove
+import androidx.compose.material3.BadgedBox
 import com.boxlabs.hexdroid.ChatFontStyle
+import com.boxlabs.hexdroid.SlashInput
+import com.boxlabs.hexdroid.addToNotifyList
+import com.boxlabs.hexdroid.bufferKeyFor
+import com.boxlabs.hexdroid.fillHistoryGap
+import com.boxlabs.hexdroid.openMentions
+import com.boxlabs.hexdroid.removeFromNotifyList
+import com.boxlabs.hexdroid.serverLengthLimit
 import com.boxlabs.hexdroid.FontChoice
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiMessage
@@ -422,9 +425,23 @@ fun ChatScreen(
         lagLabel: String? = null,
         lagProgress: Float? = null,
         networkIconUrl: String? = null,
+        avatarUrl: String? = null,
+        reserveAvatar: Boolean = false,
     ) {
         val unread = meta?.unread ?: 0
         val hi = meta?.highlights ?: 0
+        // A private chat with someone on the notify list shows whether they are online.
+        val (rowNet, rowName) = splitKey(key)
+        val rowConn = state.connections[rowNet]
+        val watched = rowName.isNotBlank() && !rowName.startsWith("*") && !rowName.startsWith("DCCCHAT:") &&
+            rowName.first() !in (rowConn?.chanTypes ?: "#&!+") &&
+            state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { it.equals(rowName, ignoreCase = true) }
+        val presence: Boolean? = when {
+            !watched || rowConn?.connected != true -> null
+            rowName.lowercase() in rowConn.watchOnline -> true
+            rowName.lowercase() in rowConn.watchOffline -> false
+            else -> null
+        }
 
         Column(
             Modifier
@@ -456,6 +473,11 @@ fun ChatScreen(
                                 .clip(RoundedCornerShape(4.dp))
                         )
                     }
+                }
+                if (avatarUrl != null || reserveAvatar) {
+                    ConversationAvatar(avatarUrl, Modifier.padding(end = 6.dp), watched = watched, presence = presence)
+                } else if (watched) {
+                    PresenceDot(presence, Modifier.padding(end = 6.dp), describe = true)
                 }
                 Text(
                     text = label,
@@ -578,11 +600,54 @@ fun ChatScreen(
     var historyIndex by remember(selected) { mutableStateOf(-1) }
     var inputSnapshot by remember(selected) { mutableStateOf("") }
 
-    var showColorPicker by rememberSaveable { mutableStateOf(false) }
-    // Set when the colour sheet was opened from the selection toolbar: a swatch then colours
-    // this range of the input instead of the whole message.
-    var colourForSelection by remember { mutableStateOf<TextRange?>(null) }
-    LaunchedEffect(showColorPicker) { if (!showColorPicker) colourForSelection = null }
+    // Formatting and emoji sheet: whether it is open, its page, and the range of the input it
+    // formats (null: the whole message).
+    var pickerOpen by rememberSaveable { mutableStateOf(false) }
+    var pickerTab by rememberSaveable { mutableStateOf(ComposerPickerTab.FORMAT) }
+    var pickerTarget by remember { mutableStateOf<TextRange?>(null) }
+    fun openPicker(tab: ComposerPickerTab, target: TextRange?) {
+        pickerTab = tab
+        pickerTarget = target
+        pickerOpen = true
+    }
+    // File upload, offered when the server advertises a soju.im/FILEHOST endpoint (soju, Ergo,
+    // standalone filehost servers): picks a document, uploads it, and appends the resulting URL
+    // to the input so the user can add text before sending.
+    val filehostUrl = state.connections[selNetId]?.filehostUrl
+    val canAttach = viewModel != null && filehostUrl != null
+    var uploading by remember { mutableStateOf(false) }
+    val ctxUpload = LocalContext.current
+    val filePicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null && !uploading && viewModel != null) {
+            uploading = true
+            val startKey = selected
+            viewModel.uploadFileToFilehost(selNetId, uri) { url, err ->
+                uploading = false
+                if (url != null) {
+                    if (liveSelected == startKey) {
+                        val target = liveInputState
+                        val cur = target.value
+                        val sep = if (cur.text.isEmpty() || cur.text.endsWith(" ")) "" else " "
+                        val newText = cur.text + sep + url
+                        target.value = cur.copy(
+                            text = newText,
+                            selection = TextRange(newText.length)
+                        )
+                    } else if (startKey.isNotBlank()) {
+                        // The user moved on; the link goes into that buffer's draft.
+                        val draft = draftFor(startKey)
+                        val sep = if (draft.text.isEmpty() || draft.text.endsWith(" ")) "" else " "
+                        val newText = draft.text + sep + url
+                        onDraftChanged(startKey, newText, newText.length)
+                    }
+                } else {
+                    Toast.makeText(ctxUpload, err ?: "Upload failed", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
     val inputFormatting = remember { MircInputTransformation() }
     val formatLabels = listOf(
         stringResource(R.string.format_bold),
@@ -597,6 +662,15 @@ fun ChatScreen(
     var italicActive by rememberSaveable { mutableStateOf(false) }
     var underlineActive by rememberSaveable { mutableStateOf(false) }
     var reverseActive by rememberSaveable { mutableStateOf(false) }
+    val messageFormat = MessageFormat(boldActive, italicActive, underlineActive, reverseActive, selectedFgColor, selectedBgColor)
+    fun setMessageFormat(f: MessageFormat) {
+        boldActive = f.bold
+        italicActive = f.italic
+        underlineActive = f.underline
+        reverseActive = f.reverse
+        selectedFgColor = f.fg
+        selectedBgColor = f.bg
+    }
     // Formatting items appended to the input's text menu, after Cut/Copy/Paste. They act on the
     // selection, or on what's typed next when nothing is selected.
     val formatMenu: TextContextMenuBuilderScope.() -> Unit = {
@@ -611,7 +685,7 @@ fun ChatScreen(
             input = toggleFormat(input, '\u001F'); close()
         }
         item(key = "hexdroid.format.colour", label = formatLabels[3]) {
-            colourForSelection = input.selection; showColorPicker = true; close()
+            openPicker(ComposerPickerTab.FORMAT, input.selection); close()
         }
         item(key = "hexdroid.format.clear", label = formatLabels[4]) {
             input = clearFormat(input); close()
@@ -734,6 +808,9 @@ fun ChatScreen(
             com.boxlabs.hexdroid.connection.ProxyType.NONE
         return if (unproxied) url else null
     }
+
+    fun conversationAvatarOf(key: String): String? = conversationAvatarUrl(state, key)
+
     val currentModeString = if (isChannel) state.buffers[selected]?.modeString else null
 
     val bgLum = MaterialTheme.colorScheme.background.luminance()
@@ -811,11 +888,9 @@ fun ChatScreen(
     var showIrcOpTools by remember { mutableStateOf(false) }
     var showChanListSheet by remember { mutableStateOf(false) }
     var chanListTab by remember { mutableIntStateOf(0) } // 0=bans,1=quiets,2=excepts,3=invex
-    var opsNick by remember { mutableStateOf("") }
-    var opsReason by remember { mutableStateOf("") }
-    // Ban mask keyword passed to /ban and /kb: h host (default), n nick, a account, d domain.
-    var opsBanType by remember { mutableStateOf("h") }
-    var opsTopic by remember(selected, topic) { mutableStateOf(topic ?: "") }
+    // Where the channel tools open, and the nick to fill in when opened from a nick's actions.
+    var chanOpsTab by remember { mutableStateOf(ChannelToolsTab.CHANNEL) }
+    var chanOpsNick by remember { mutableStateOf("") }
     var showTopicQuickEdit by remember { mutableStateOf(false) }
     /**
      * Whether the EncryptionDialog is currently open. Owned at this scope so the
@@ -834,6 +909,7 @@ fun ChatScreen(
 
     var overflowExpanded by remember { mutableStateOf(false) }
     var launcherExpanded by remember { mutableStateOf(false) }
+    var showNotifyList by remember(selNetId) { mutableStateOf(false) }
 
     // Tour: on the "More actions" step, open the overflow menu so users can see what's inside.
     LaunchedEffect(tourActive, tourTarget) {
@@ -854,9 +930,7 @@ fun ChatScreen(
         // Build IRC formatting prefix based on active formatting state
         // Strip any leading IRC formatting bytes from the raw input for command detection.
         // This mirrors the ViewModel's strippedForCommandCheck so we agree on what's a command.
-        val isCommand = t.trimStart('\u0002', '\u0003', '\u000f', '\u0016', '\u001d', '\u001e', '\u001f')
-            .replace(Regex("^\u0003\\d{0,2}(?:,\\d{0,2})?"), "")
-            .startsWith("/")
+        val isCommand = SlashInput.isCommand(SlashInput.stripLeadingFormatting(t))
 
         val formattedText = if (isCommand) {
             // Commands: never prepend formatting — the slash must be the first character
@@ -918,6 +992,16 @@ fun ChatScreen(
     fun mention(nick: String) {
         val newText = if (input.text.isBlank()) "$nick: " else input.text + " $nick"
         input = TextFieldValue(newText, TextRange(newText.length))
+    }
+
+    /** Replaces the selection in the message box with [text] and puts the cursor after it. */
+    fun insertAtCursor(text: String) {
+        val len = input.text.length
+        val start = minOf(input.selection.start, input.selection.end).coerceIn(0, len)
+        val end = maxOf(input.selection.start, input.selection.end).coerceIn(0, len)
+        val newText = input.text.replaceRange(start, end, text)
+        input = TextFieldValue(newText, TextRange(start + text.length))
+        onTypingChanged(newText)
     }
 
 	@Composable
@@ -988,6 +1072,9 @@ fun ChatScreen(
 			out
 		}
 
+		// Networks where some conversation has an avatar. Their rows all keep its space so names line up.
+		val netsWithAvatars = buffersByNet.filterValues { g -> g.others.any { conversationAvatarOf(it) != null } }.keys
+
 		val lagInfoByNet = remember(state.networks, state.connections) {
 			state.networks.associate { net ->
 				val con = state.connections[net.id]
@@ -1033,7 +1120,7 @@ fun ChatScreen(
 				)
 				Row(
 					modifier = Modifier.align(Alignment.CenterEnd),
-					horizontalArrangement = Arrangement.spacedBy(4.dp),
+					horizontalArrangement = Arrangement.spacedBy(2.dp),
 					verticalAlignment = Alignment.CenterVertically
 				) {
 					IconButton(
@@ -1058,6 +1145,47 @@ fun ChatScreen(
 							tint = MaterialTheme.colorScheme.onSurfaceVariant
 						)
 					}
+					if (viewModel != null) {
+						IconButton(
+							onClick = {
+								scope.launch { if (!isWide) drawerState.close() }
+								viewModel.openMentions()
+							},
+							modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+						) {
+							BadgedBox(badge = {
+								if (state.unseenMentions > 0) {
+									Badge(containerColor = MaterialTheme.colorScheme.error) {
+										Text(if (state.unseenMentions > 99) "99+" else "${state.unseenMentions}")
+									}
+								}
+							}) {
+								Icon(
+									imageVector = Icons.Default.AlternateEmail,
+									contentDescription = if (state.unseenMentions > 0) stringResource(R.string.menu_mentions_count, state.unseenMentions)
+										else stringResource(R.string.menu_mentions),
+									modifier = Modifier.size(16.dp),
+									tint = MaterialTheme.colorScheme.onSurfaceVariant
+								)
+							}
+						}
+						if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
+							IconButton(
+								onClick = {
+									scope.launch { if (!isWide) drawerState.close() }
+									showNotifyList = true
+								},
+								modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+							) {
+								Icon(
+									imageVector = Icons.Default.People,
+									contentDescription = stringResource(R.string.menu_notify_list),
+									modifier = Modifier.size(16.dp),
+									tint = MaterialTheme.colorScheme.onSurfaceVariant
+								)
+							}
+						}
+					}
 					IconButton(
 						onClick = { showSearchDialog = true },
 						modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
@@ -1077,6 +1205,15 @@ fun ChatScreen(
 				var query by remember { mutableStateOf("") }
 				// Default to global search
 				var globalSearch by remember { mutableStateOf(true) }
+				val searchFocus = remember { FocusRequester() }
+				LaunchedEffect(Unit) { runCatching { searchFocus.requestFocus() } }
+				fun runSearch() {
+					if (query.isBlank()) return
+					onSearchFromToolbar(query, globalSearch)
+					showSearchDialog = false
+					// Close the drawer so the result shows in the chat view.
+					scope.launch { if (!isWide) drawerState.close() }
+				}
 				androidx.compose.material3.AlertDialog(
 					onDismissRequest = { showSearchDialog = false },
 					title = { Text(stringResource(R.string.buffer_toolbar_search_dialog_title)) },
@@ -1087,12 +1224,20 @@ fun ChatScreen(
 								onValueChange = { query = it },
 								placeholder = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
 								singleLine = true,
-								modifier = Modifier.fillMaxWidth()
+								keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+								keyboardActions = KeyboardActions(onSearch = { runSearch() }),
+								modifier = Modifier.fillMaxWidth().focusRequester(searchFocus)
 							)
-							Row(verticalAlignment = Alignment.CenterVertically) {
+							Row(
+								Modifier
+									.fillMaxWidth()
+									.toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it })
+									.focusHighlight(RoundedCornerShape(8.dp)),
+								verticalAlignment = Alignment.CenterVertically
+							) {
 								androidx.compose.material3.Checkbox(
 									checked = globalSearch,
-									onCheckedChange = { globalSearch = it }
+									onCheckedChange = null
 								)
 								Text(
 									stringResource(R.string.buffer_toolbar_search_global),
@@ -1104,15 +1249,8 @@ fun ChatScreen(
 					confirmButton = {
 						TextButton(
 							enabled = query.isNotBlank(),
-							onClick = {
-								onSearchFromToolbar(query, globalSearch)
-								showSearchDialog = false
-								// Close the drawer so the search-result navigation lands the
-								// user directly on the matched message in the chat view rather
-								// than leaving the sidebar open obscuring it. Mirrors what
-								// happens when the user picks a buffer from the sidebar.
-								scope.launch { if (!isWide) drawerState.close() }
-							}, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))
+							onClick = { runSearch() },
+							modifier = Modifier.focusHighlight(RoundedCornerShape(50))
 						) { Text(stringResource(R.string.buffer_toolbar_search_action)) }
 					},
 					dismissButton = {
@@ -1281,6 +1419,8 @@ fun ChatScreen(
 								key = k, label = nm, selected = selected,
 								meta = state.buffers[k], indent = 14.dp,
 								closable = true, onClose = { onSend("/closekey $k") },
+								avatarUrl = conversationAvatarOf(k),
+								reserveAvatar = activeNet in netsWithAvatars,
 							)
 						}
 					}
@@ -1418,6 +1558,8 @@ fun ChatScreen(
 											lagProgress = lag?.second,
 											networkIconUrl = if (item.isNetworkHeader && item.netId != null)
 												networkIconOf(item.netId) else null,
+											avatarUrl = if (item.isNetworkHeader) null else conversationAvatarOf(item.key),
+											reserveAvatar = !item.isNetworkHeader && netId in netsWithAvatars,
 										)
 									}
 									if (isRoot) {
@@ -1635,6 +1777,23 @@ fun ChatScreen(
         if (!historyBackfillAvailable) return@LaunchedEffect
         snapshotFlow { atOldestLoaded }
             .collect { atTop -> if (atTop) onLoadOlderHistory(selected) }
+    }
+
+    // Fill a history gap when its marker scrolls into view, one page at a time while it stays
+    // in view and nothing else is loading.
+    val selectedGaps = state.buffers[selected]?.historyGaps.orEmpty()
+    val historyBusy = state.buffers[selected]?.let { it.historyLoading || it.historyGapLoading != null } ?: true
+    val canFetchHistory = viewModel?.supportsChatHistory(selected) == true
+    val visibleGap by remember(selected, selectedGaps, historyBusy, canFetchHistory) {
+        derivedStateOf {
+            if (historyBusy || !canFetchHistory || selectedGaps.isEmpty()) null
+            else listState.layoutInfo.visibleItemsInfo.firstNotNullOfOrNull { info ->
+                (info.key as? String)?.removePrefix("S:")?.toLongOrNull()?.takeIf { it in selectedGaps }
+            }
+        }
+    }
+    LaunchedEffect(selected, visibleGap) {
+        visibleGap?.let { viewModel?.fillHistoryGap(selected, it, auto = true) }
     }
 
     // True once the user has jumped/scrolled to the unread marker this session.
@@ -1993,7 +2152,7 @@ fun ChatScreen(
         // Compact mode slims the bar: smaller icon-button touch targets, smaller
         // accent buttons + glyphs, tighter spacing and a smaller title.
         val iconBtnSize  = if (compact) 36.dp else 40.dp   // ☰ and ⋮ buttons
-        val accentBtnSize = if (compact) 22.dp else 25.dp  // colour + nicklist buttons
+        val accentBtnSize = if (compact) 22.dp else 25.dp  // nicklist button
         val accentGlyphSize = if (compact) 16.dp else 20.dp
         val barHPadding  = if (compact) 2.dp else 4.dp
         val barSpacing   = if (compact) 2.dp else 4.dp
@@ -2036,14 +2195,14 @@ fun ChatScreen(
                             size = iconBtnSize,
                             onClick = onToggleBufferList,
                             modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { Text("☰") }
+                        ) { MentionsDot(state.unseenMentions > 0) { Text("☰") } }
                     } else if (!state.settings.networkTabsAtBottom) {
                         // The bottom bar replaces the drawer in this mode, so drop the opener.
                         BarIconButton(
                             size = iconBtnSize,
                             onClick = { scope.launch { drawerState.open() } },
                             modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { Text("☰") }
+                        ) { MentionsDot(state.unseenMentions > 0) { Text("☰") } }
                     }
 
                     Column(Modifier.weight(1f)) {
@@ -2064,78 +2223,6 @@ fun ChatScreen(
                                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp),
                                 color = LocalContentColor.current.copy(alpha = 0.7f),
                             )
-                        }
-                    }
-
-                    // Colour/formatting picker button. No background: the sweep gradient
-                    // is painted onto the FormatColorText glyph itself (SrcAtop over an
-                    // offscreen layer masks it to the icon shape). When formatting is
-                    // active, the B/I/U/A indicator is tinted with the selected foreground
-                    // colour if one is set, else the same sweep brush.
-                    run {
-                        val colorInteraction = remember { MutableInteractionSource() }
-                        val colorPressed by colorInteraction.collectIsPressedAsState()
-                        val hasActiveFormatting =
-                            selectedFgColor != null || selectedBgColor != null ||
-                                    boldActive || italicActive || underlineActive || reverseActive
-                        val fontSweep = remember {
-                            Brush.sweepGradient(
-                                colors = listOf(
-                                    Color(0xFFFF6B6B),
-                                    Color(0xFFFFE66D),
-                                    Color(0xFF4ECDC4),
-                                    Color(0xFF45B7D1),
-                                    Color(0xFFDDA0DD),
-                                    Color(0xFFFF6B6B)
-                                )
-                            )
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .size(accentBtnSize)
-                                .scale(if (colorPressed) 0.92f else 1f)
-                                .focusHighlight(CircleShape)
-                                .clickable(
-                                    interactionSource = colorInteraction,
-                                    indication = ripple(bounded = false),
-                                    onClick = { showColorPicker = true }
-                                )
-                                .padding(4.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (hasActiveFormatting) {
-                                val activeFg = selectedFgColor?.let { mircColor(it) }
-                                Text(
-                                    text = buildString {
-                                        if (boldActive) append("B")
-                                        if (italicActive) append("I")
-                                        if (underlineActive) append("U")
-                                    }.ifEmpty { "A" },
-                                    color = activeFg ?: MaterialTheme.colorScheme.primary,
-                                    fontWeight = if (boldActive) FontWeight.Bold else FontWeight.Medium,
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        fontStyle = if (italicActive) FontStyle.Italic else FontStyle.Normal,
-                                        textDecoration = if (underlineActive) TextDecoration.Underline else TextDecoration.None
-                                    )
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.Filled.FormatColorText,
-                                    contentDescription = stringResource(R.string.chat_text_formatting),
-                                    tint = Color.Black,   // opaque base; replaced by the gradient below
-                                    modifier = Modifier
-                                        .size(accentGlyphSize)
-                                        .graphicsLayer {
-                                            compositingStrategy = CompositingStrategy.Offscreen
-                                            alpha = if (colorPressed) 0.7f else 1f
-                                        }
-                                        .drawWithContent {
-                                            drawContent()
-                                            drawRect(brush = fontSweep, blendMode = BlendMode.SrcAtop)
-                                        }
-                                )
-                            }
                         }
                     }
 
@@ -2233,6 +2320,18 @@ fun ChatScreen(
                                 add(MenuEntry(stringResource(R.string.menu_file_transfers)) { overflowExpanded = false; onOpenTransfers() })
                                 if (viewModel != null) {
                                     add(MenuEntry(stringResource(R.string.menu_search_logs)) { overflowExpanded = false; showLogSearch = true })
+                                    // Mentions and the notify list live in the conversation list's toolbar,
+                                    // which tabs at the bottom replace.
+                                    if (!isWide && state.settings.networkTabsAtBottom) {
+                                        val unseen = state.unseenMentions
+                                        add(MenuEntry(
+                                            if (unseen > 0) stringResource(R.string.menu_mentions_count, unseen)
+                                            else stringResource(R.string.menu_mentions)
+                                        ) { overflowExpanded = false; viewModel.openMentions() })
+                                        if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
+                                            add(MenuEntry(stringResource(R.string.menu_notify_list)) { overflowExpanded = false; showNotifyList = true })
+                                        }
+                                    }
                                 }
                                 // Encryption is only meaningful for channel/query buffers, not the
                                 // *server*/*status* tab. selNetId can be blank if no networks exist
@@ -2651,6 +2750,14 @@ fun ChatScreen(
                         // ── Normal / single message ───────────────────────────────────────────
                         is DisplayItem.Single -> {
                         val m = item.msg
+                        if (m.id in selectedGaps) {
+                            HistoryGapRow(
+                                text = m.text,
+                                loading = state.buffers[selected]?.historyGapLoading == m.id,
+                                onLoad = { viewModel?.fillHistoryGap(selected, m.id) },
+                            )
+                            return@itemsIndexed
+                        }
                         val ts =
                             if (state.settings.showTimestamps) {
                                 val style = state.settings.timestampStyle
@@ -2718,6 +2825,7 @@ fun ChatScreen(
                             ansiColorsEnabled = state.settings.ansiColorsEnabled,
                             imagePreviewsEnabled = state.settings.imagePreviewsEnabled && selNetUnproxied,
                             imagePreviewsWifiOnly = state.settings.imagePreviewsWifiOnly,
+                            linkPreviewsEnabled = state.settings.linkPreviewsEnabled && selNetUnproxied,
                             nickColor = ::nickColor,
                             displayNick = ::displayNick,
                             onToggleSelected = {
@@ -3164,6 +3272,8 @@ fun ChatScreen(
                                                     )
                                                 }
                                             }
+                                        } else {
+                                            conversationAvatarOf(key)?.let { ConversationAvatar(it, size = 16.dp, keepSpace = false) }
                                         }
                                         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         if (unread > 0) {
@@ -3373,64 +3483,7 @@ fun ChatScreen(
                         }
                     }
                 }
-                // Filehost attach button: shown when the server advertises a
-                // soju.im/FILEHOST upload endpoint (soju, Ergo, standalone filehost
-                // servers). Picks a document, uploads it, and appends the resulting
-                // URL to the input so the user can add text before sending.
-                val filehostUrl = state.connections[selNetId]?.filehostUrl
-                if (viewModel != null && filehostUrl != null) {
-                    var uploading by remember { mutableStateOf(false) }
-                    val ctxUpload = LocalContext.current
-                    val filePicker = rememberLauncherForActivityResult(
-                        ActivityResultContracts.OpenDocument()
-                    ) { uri ->
-                        if (uri != null && !uploading) {
-                            uploading = true
-                            val startKey = selected
-                            viewModel.uploadFileToFilehost(selNetId, uri) { url, err ->
-                                uploading = false
-                                if (url != null) {
-                                    if (liveSelected == startKey) {
-                                        val target = liveInputState
-                                        val cur = target.value
-                                        val sep = if (cur.text.isEmpty() || cur.text.endsWith(" ")) "" else " "
-                                        val newText = cur.text + sep + url
-                                        target.value = cur.copy(
-                                            text = newText,
-                                            selection = TextRange(newText.length)
-                                        )
-                                    } else if (startKey.isNotBlank()) {
-                                        // The user moved on; the link goes into that buffer's draft.
-                                        val draft = draftFor(startKey)
-                                        val sep = if (draft.text.isEmpty() || draft.text.endsWith(" ")) "" else " "
-                                        val newText = draft.text + sep + url
-                                        onDraftChanged(startKey, newText, newText.length)
-                                    }
-                                } else {
-                                    Toast.makeText(ctxUpload, err ?: "Upload failed", Toast.LENGTH_LONG).show()
-                                }
-                            }
-                        }
-                    }
-                    if (uploading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp
-                        )
-                    } else {
-                        IconButton(
-                            onClick = { filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
-                            modifier = Modifier.size(28.dp).focusHighlight(),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.AttachFile,
-                                contentDescription = stringResource(R.string.chat_cd_upload_file),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                    }
-                }
+                val keyboard = LocalSoftwareKeyboardController.current
                 // Build the text style for the input based on active formatting
                 val defaultTextColor = MaterialTheme.colorScheme.onSurface
                 val inputTextStyle = chatTextStyle.copy(
@@ -3545,19 +3598,51 @@ fun ChatScreen(
 					decorationBox = { innerTextField ->
 						OutlinedTextFieldDefaults.DecorationBox(
 							value = input.text,
-							innerTextField = innerTextField,
+							// One button at the start of the box for formatting, emoji and uploads, kept on
+							// the bottom line as the box grows. With text selected it opens on formatting
+							// for that text.
+							innerTextField = {
+								Row(verticalAlignment = Alignment.Bottom) {
+									val pickerLabel = stringResource(R.string.composer_cd_picker)
+									IconButton(
+										onClick = {
+											keyboard?.hide()
+											val selection = input.selection.takeUnless { it.collapsed }
+											openPicker(if (selection != null) ComposerPickerTab.FORMAT else pickerTab, selection)
+										},
+										modifier = Modifier
+											.size(40.dp)
+											.focusHighlight(CircleShape)
+											.semantics { contentDescription = pickerLabel },
+									) {
+										ComposerPickerIcon(messageFormat, canUpload = canAttach, uploading = uploading)
+									}
+									Box(
+										Modifier
+											.weight(1f)
+											.heightIn(min = 40.dp)
+											.padding(vertical = 9.dp),
+										contentAlignment = Alignment.CenterStart,
+									) {
+										if (input.text.isEmpty()) {
+											Text(
+												text = stringResource(R.string.chat_message_label),
+												color = MaterialTheme.colorScheme.onSurfaceVariant,
+												style = inputTextStyle,
+												maxLines = 1,
+												overflow = TextOverflow.Ellipsis,
+											)
+										}
+										innerTextField()
+									}
+								}
+							},
 							enabled = true,
 							singleLine = false,
 							visualTransformation = VisualTransformation.None,
 							interactionSource = interactionSource,
-							placeholder = {
-								Text(
-									text = stringResource(R.string.chat_message_label),
-									color = MaterialTheme.colorScheme.onSurfaceVariant,
-									style = inputTextStyle
-								)
-							},
-							contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+							placeholder = null,
+							contentPadding = PaddingValues(start = 0.dp, end = 8.dp, top = 0.dp, bottom = 0.dp),
 							colors = tfColors,
 							container = {
 								OutlinedTextFieldDefaults.Container(
@@ -3589,7 +3674,11 @@ fun ChatScreen(
                             .clickable(
                                 interactionSource = opsInteraction,
                                 indication = ripple(bounded = false),
-                                onClick = { showChanOps = true }
+                                onClick = {
+                                    chanOpsTab = ChannelToolsTab.CHANNEL
+                                    chanOpsNick = ""
+                                    showChanOps = true
+                                }
                             )
                             .padding(6.dp),
                         contentAlignment = Alignment.Center
@@ -3960,285 +4049,40 @@ fun ChatScreen(
     }
 
     if (showChanOps && isChannel) {
-        // Refresh the channel's modes on open so the toggles reflect the live server state.
-        LaunchedEffect(showChanOps, selBufName) {
-            if (selBufName.isNotBlank() && selBufName != "*server*") onRefreshChannelModes()
-        }
-        // contentWindowInsets = WindowInsets(0) so we control insets ourselves.
-        // imePadding() goes on the OUTER container, not inside the scroll
-        ModalBottomSheet(
-            onDismissRequest = { showChanOps = false },
-            contentWindowInsets = { WindowInsets(0) },
-        ) {
-            val scrollState = rememberScrollState()
-            // Sticky header (title + meta) — never scrolls away
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 4.dp, bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(stringResource(R.string.chat_channel_tools), style = MaterialTheme.typography.titleMedium)
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "$selNetName • $selBufName",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (currentModeString != null) {
-                        Text(
-                            currentModeString,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        TextButton(
-                            onClick = { onSend("/mode $selBufName") },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp), modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.chat_fetch_modes), style = MaterialTheme.typography.labelSmall) }
-                    }
-                }
-            }
-            HorizontalDivider()
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.88f)
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .verticalScroll(scrollState)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-
-                // Topic
-                if (canTopic) {
-                    Text(stringResource(R.string.chat_topic_panel), fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
-                        value = opsTopic,
-                        onValueChange = { opsTopic = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        maxLines = 4,
-                        label = { Text(stringResource(R.string.chat_new_topic)) }
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = {
-                            val t = opsTopic.trim()
-                            onSend(if (t.isBlank()) "/topic $selBufName" else "/topic $selBufName $t")
-                            showChanOps = false
-                        }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { opsTopic = topic ?: "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.reset)) }
-                    }
-                    HorizontalDivider()
-                }
-
-                // Channel mode toggles
-                if (canMode) {
-                    Text(stringResource(R.string.chat_modes_panel), fontWeight = FontWeight.Bold)
-
-                    // Optimistic local copy of the active simple modes.
-                    var activeModes by remember(currentModeString) {
-                        mutableStateOf(currentModeString?.removePrefix("+") ?: "")
-                    }
-
-                    @Composable
-                    fun ModeToggle(flag: Char, label: String, description: String) {
-                        val active = flag in activeModes
-                        fun toggle() {
-                            val enable = !active
-                            // Optimistic update for instant switch movement.
-                            activeModes = if (enable) {
-                                if (flag in activeModes) activeModes else activeModes + flag
-                            } else {
-                                activeModes.filter { it != flag }
-                            }
-                            onSend("/mode $selBufName ${if (enable) "+" else "-"}$flag")
-                        }
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .focusHighlight(RoundedCornerShape(8.dp))
-                                .clickable { toggle() }
-                                .padding(vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Switch(checked = active, onCheckedChange = { toggle() })
-                            Column(Modifier.weight(1f)) {
-                                Text(label, style = MaterialTheme.typography.bodyMedium)
-                                Text(
-                                    description,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Text(
-                                "+$flag",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    ModeToggle('n', stringResource(R.string.chat_mode_no_external), stringResource(R.string.chat_mode_no_external_desc))
-                    ModeToggle('t', stringResource(R.string.chat_mode_ops_topic), stringResource(R.string.chat_mode_ops_topic_desc))
-                    ModeToggle('m', stringResource(R.string.chat_mode_moderated), stringResource(R.string.chat_mode_moderated_desc))
-                    ModeToggle('i', stringResource(R.string.chat_mode_invite_only), stringResource(R.string.chat_mode_invite_only_desc))
-                    ModeToggle('s', stringResource(R.string.chat_mode_secret), stringResource(R.string.chat_mode_secret_desc))
-                    ModeToggle('p', stringResource(R.string.chat_mode_private), stringResource(R.string.chat_mode_private_desc))
-                    ModeToggle('r', stringResource(R.string.chat_mode_registered), stringResource(R.string.chat_mode_registered_desc))
-                    ModeToggle('c', stringResource(R.string.chat_mode_no_colour), stringResource(R.string.chat_mode_no_colour_desc))
-                    ModeToggle('C', stringResource(R.string.chat_mode_no_ctcp), stringResource(R.string.chat_mode_no_ctcp_desc))
-
-                    // Key (password)
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.chat_mode_key_label), fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium)
-                    var keyInput by remember { mutableStateOf("") }
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedTextField(
-                            value = keyInput,
-                            onValueChange = { keyInput = it },
-                            modifier = Modifier.weight(1f),
-                            singleLine = true,
-                            label = { Text(stringResource(R.string.chat_key_password_label)) }
-                        )
-                        Button(onClick = {
-                            val k = keyInput.trim()
-                            if (k.isNotBlank()) onSend("/mode $selBufName +k $k")
-                        }, enabled = keyInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -k *") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ignore_remove)) }
-                    }
-
-                    // Limit
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.chat_mode_limit_label), fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium)
-                    var limitInput by remember { mutableStateOf("") }
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedTextField(
-                            value = limitInput,
-                            onValueChange = { if (it.all { c -> c.isDigit() }) limitInput = it },
-                            modifier = Modifier.weight(1f),
-                            singleLine = true,
-                            label = { Text(stringResource(R.string.chat_max_users_label)) }
-                        )
-                        Button(onClick = {
-                            val l = limitInput.trim()
-                            if (l.isNotBlank()) onSend("/mode $selBufName +l $l")
-                        }, enabled = limitInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ignore_remove)) }
-                    }
-
-                    HorizontalDivider()
-                }
-
-                // Kick / Ban
-                if (canKick || canBan) {
-                    Text(stringResource(R.string.chat_mode_kick_ban), fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
-                        value = opsNick,
-                        onValueChange = { opsNick = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.chat_nick)) }
-                    )
-                    OutlinedTextField(
-                        value = opsReason,
-                        onValueChange = { opsReason = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.chat_reason)) }
-                    )
-                    if (canBan) {
-                        Text(
-                            stringResource(R.string.chat_ban_by),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(
-                                "h" to R.string.chat_ban_type_host,
-                                "n" to R.string.chat_ban_type_nick,
-                                "a" to R.string.chat_ban_type_account,
-                                "d" to R.string.chat_ban_type_domain,
-                            ).forEach { (kw, label) ->
-                                FilterChip(
-                                    selected = opsBanType == kw,
-                                    onClick = { opsBanType = kw },
-                                    label = { Text(stringResource(label)) },
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
-                                )
-                            }
-                        }
-                    }
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        if (canKick) {
-                            Button(
-                                onClick = {
-                                    val n = opsNick.trim()
-                                    if (n.isNotBlank()) {
-                                        val r = opsReason.trim()
-                                        onSend(if (r.isBlank()) "/kick $selBufName $n" else "/kick $selBufName $n $r")
-                                        showChanOps = false
-                                    }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_kick)) }
-                        }
-                        if (canBan) {
-                            OutlinedButton(
-                                onClick = {
-                                    val n = opsNick.trim()
-                                    if (n.isNotBlank()) {
-                                        onSend("/ban $selBufName $n $opsBanType")
-                                        showChanOps = false
-                                    }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_ban)) }
-                            OutlinedButton(
-                                onClick = {
-                                    val n = opsNick.trim()
-                                    if (n.isNotBlank()) {
-                                        val r = opsReason.trim()
-                                        onSend(if (r.isBlank()) "/kb $selBufName $n $opsBanType" else "/kb $selBufName $n $opsBanType $r")
-                                        showChanOps = false
-                                    }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_kick_ban_btn)) }
-                        }
-                    }
-                    if (canBan) {
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedButton(
-                            onClick = {
-                                showChanOps = false
-                                chanListTab = 0
-                                showChanListSheet = true
-                            }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                        ) { Text(stringResource(R.string.chat_channel_lists)) }
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-            }
-        }
+        val chanKey = selBufName.lowercase()
+        val metadataOk = viewModel?.serverSupportsMetadata(selNetId) == true
+        ChannelToolsSheet(
+            info = ChannelToolsInfo(
+                netName = selNetName,
+                channel = selBufName,
+                topic = topic,
+                topicLimit = remember(selNetId) { viewModel?.serverLengthLimit(selNetId, "TOPICLEN") ?: 0 },
+                modeLetters = currentModeString,
+                modeDisplay = state.buffers[selected]?.modeDisplay,
+                canTopic = canTopic,
+                canMode = canMode,
+                canKick = canKick,
+                canBan = canBan,
+                metadataSupported = metadataOk,
+                avatarUrl = selConn?.avatarUrls?.get(chanKey),
+                showImages = state.settings.imagePreviewsEnabled && selNetUnproxied,
+                displayName = selConn?.displayNames?.get(chanKey),
+            ),
+            startTab = chanOpsTab,
+            initialNick = chanOpsNick,
+            onSend = onSend,
+            onRefresh = {
+                onRefreshChannelModes()
+                if (metadataOk) viewModel.requestChannelMetadata(selNetId, selBufName)
+            },
+            onSetMetadata = { key, value -> viewModel?.setChannelMetadata(selNetId, selBufName, key, value) },
+            onOpenLists = {
+                showChanOps = false
+                chanListTab = 0
+                showChanListSheet = true
+            },
+            onDismiss = { showChanOps = false },
+        )
     }
 
     // IRCop tools
@@ -4246,341 +4090,26 @@ fun ChatScreen(
         IrcOpToolsSheet(netName = selNetName, onSend = onSend, onDismiss = { showIrcOpTools = false })
     }
 
-    // mIRC colour/style picker sheet
-    if (showColorPicker) {
-        // ── IRC text formatting: 99-colour mIRC picker ──
-        // Live preview, style chips, FG/BG tab, colour grid and hex label. A swatch sets the text
-        // colour in FG mode and the highlight in BG mode; tapping the active swatch clears it.
-
-        var colorMode by remember { mutableStateOf(0) } // 0 = FG, 1 = BG
-
-        // Insets are handled by the content, not the sheet: see the note on the channel
-        // tools sheet above.
-        ModalBottomSheet(
-            onDismissRequest = { showColorPicker = false },
-            sheetMaxWidth = 600.dp,
-            contentWindowInsets = { WindowInsets(0) },
-        ) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-
-                // ── Header ────────────────────────────────────────────────────
-                Text(stringResource(R.string.chat_text_formatting), style = MaterialTheme.typography.titleMedium)
-
-                // ── Live preview ──────────────────────────────────────────────
-                val previewText = buildAnnotatedString {
-                    val styleState = MircStyleState(
-                        fg = selectedFgColor,
-                        bg = selectedBgColor,
-                        bold = boldActive,
-                        italic = italicActive,
-                        underline = underlineActive,
-                        reverse = reverseActive
-                    )
-                    withStyle(styleState.toSpanStyle()) {
-                        append(stringResource(R.string.chat_font_preview))
-                    }
+    if (pickerOpen) {
+        ComposerPickerSheet(
+            tab = pickerTab,
+            onTabChange = { pickerTab = it },
+            initialTarget = pickerTarget,
+            input = input,
+            onInputChange = { input = it },
+            format = messageFormat,
+            onFormatChange = ::setMessageFormat,
+            onPickEmoji = { emoji -> insertAtCursor(emoji) },
+            onUpload = if (canAttach) {
+                {
+                    pickerOpen = false
+                    filePicker.launchPicker(ctxUpload, arrayOf("*/*"))
                 }
-                Surface(
-                    tonalElevation = 1.dp,
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = previewText,
-                        modifier = Modifier.padding(12.dp),
-                        style = chatTextStyle
-                    )
-                }
-
-                // ── Style chips (B / I / U / Rev) ─────────────────────────────
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = boldActive,
-                        onClick = { boldActive = !boldActive },
-                        label = { Text(stringResource(R.string.chat_fmt_bold), fontWeight = FontWeight.Bold) }
-                    )
-                    FilterChip(
-                        selected = italicActive,
-                        onClick = { italicActive = !italicActive },
-                        label = { Text(stringResource(R.string.chat_fmt_italic), fontStyle = FontStyle.Italic) }
-                    )
-                    FilterChip(
-                        selected = underlineActive,
-                        onClick = { underlineActive = !underlineActive },
-                        label = { Text(stringResource(R.string.chat_fmt_underline), textDecoration = TextDecoration.Underline) }
-                    )
-                    FilterChip(
-                        selected = reverseActive,
-                        onClick = { reverseActive = !reverseActive },
-                        label = { Text(stringResource(R.string.chat_fmt_reverse)) }
-                    )
-                    Spacer(Modifier.weight(1f))
-                    // Active colour chips showing current selection
-                    if (selectedFgColor != null) {
-                        val fgCol = mircColor(selectedFgColor!!) ?: Color.Gray
-                        Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = fgCol,
-                            border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
-                            modifier = Modifier
-                                .size(28.dp)
-                                .focusHighlight(CircleShape)
-                                .clickable { selectedFgColor = null }
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(stringResource(R.string.chat_fmt_colour), style = MaterialTheme.typography.labelSmall,
-                                    color = if (fgCol.luminance() > 0.4f) Color.Black else Color.White)
-                            }
-                        }
-                    }
-                    if (selectedBgColor != null) {
-                        val bgCol = mircColor(selectedBgColor!!) ?: Color.Gray
-                        Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = bgCol,
-                            border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
-                            modifier = Modifier
-                                .size(28.dp)
-                                .focusHighlight(CircleShape)
-                                .clickable { selectedBgColor = null }
-                        ) {}
-                    }
-                }
-
-                // ── FG / BG mode selector ─────────────────────────────────────
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // FG tab
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (colorMode == 0) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceVariant,
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusHighlight(RoundedCornerShape(8.dp))
-                            .clickable { colorMode = 0 }
-                    ) {
-                        Row(
-                            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Box(
-                                Modifier
-                                    .size(16.dp)
-                                    .background(
-                                        selectedFgColor?.let { mircColor(it) } ?: Color(0xFF888888),
-                                        CircleShape
-                                    )
-                                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
-                            )
-                            Text(stringResource(R.string.chat_text_colour),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (colorMode == 0) MaterialTheme.colorScheme.onPrimaryContainer
-                                        else MaterialTheme.colorScheme.onSurfaceVariant)
-                            if (selectedFgColor != null) {
-                                Text("#${"%06X".format(MIRC_PALETTE.getOrNull(selectedFgColor!!)?.and(0xFFFFFF) ?: 0)}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontFamily = FontFamily.Monospace,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                    // BG tab
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (colorMode == 1) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceVariant,
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusHighlight(RoundedCornerShape(8.dp))
-                            .clickable { colorMode = 1 }
-                    ) {
-                        Row(
-                            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Box(
-                                Modifier
-                                    .size(16.dp)
-                                    .background(
-                                        selectedBgColor?.let { mircColor(it) } ?: Color(0xFF888888),
-                                        CircleShape
-                                    )
-                                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
-                            )
-                            Text(stringResource(R.string.chat_bg_colour),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (colorMode == 1) MaterialTheme.colorScheme.onPrimaryContainer
-                                        else MaterialTheme.colorScheme.onSurfaceVariant)
-                            if (selectedBgColor != null) {
-                                Text("#${"%06X".format(MIRC_PALETTE.getOrNull(selectedBgColor!!)?.and(0xFFFFFF) ?: 0)}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontFamily = FontFamily.Monospace,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                }
-
-                // ── Colour grid ──
-                // The standard mIRC layout: codes 0-15 in the first row, 16-87 as a 6x12 spectrum
-                // (dark to light, red through pink), 88-98 as the greyscale ramp.
-
-                val activeSel = if (colorMode == 0) selectedFgColor else selectedBgColor
-
-                @Composable
-                fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
-                    val col = mircColor(code) ?: return
-                    val isSelected = activeSel == code
-                    Box(
-                        modifier = modifier
-                            .background(col)
-                            .then(
-                                if (isSelected) Modifier.border(2.dp, Color.White)
-                                else Modifier
-                            )
-                            .focusHighlight(RoundedCornerShape(4.dp))
-                            .clickable {
-                                val range = colourForSelection
-                                if (range != null) {
-                                    input = colourFormat(
-                                        input.copy(selection = range),
-                                        fg = if (colorMode == 0) code else null,
-                                        bg = if (colorMode == 1) code else null,
-                                    )
-                                    showColorPicker = false
-                                } else if (colorMode == 0)
-                                    selectedFgColor = if (selectedFgColor == code) null else code
-                                else
-                                    selectedBgColor = if (selectedBgColor == code) null else code
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (isSelected) {
-                            // Filled circle marker - visible on both light and dark swatches
-                            Box(
-                                Modifier
-                                    .size(7.dp)
-                                    .background(
-                                        if (col.luminance() > 0.45f) Color(0xB3000000)
-                                        else Color(0xCCFFFFFF),
-                                        CircleShape
-                                    )
-                            )
-                        }
-                    }
-                }
-
-                // Row 0: legacy 16 colours - square swatches, full width
-                Row(Modifier.fillMaxWidth()) {
-                    for (code in 0 until 16) {
-                        ColorSwatch(
-                            code = code,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(2.dp))
-
-                // Rows 1–6: extended colour spectrum, 12 columns × 6 rows (codes 16–87).
-                // The column axis maps to hue; the row axis maps to lightness (dark->light).
-                // This creates the gradient grid that looks like a mini HTML colour picker.
-                val spectrumCols = 12
-                for (row in 0 until 6) {
-                    Row(Modifier.fillMaxWidth()) {
-                        for (col in 0 until spectrumCols) {
-                            val code = 16 + row * spectrumCols + col
-                            ColorSwatch(
-                                code = code,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .aspectRatio(0.85f) // slightly taller than wide - better touch target
-                            )
-                        }
-                    }
-                }
-
-                Spacer(Modifier.height(2.dp))
-
-                // Greyscale ramp: codes 88–98 (11 swatches - black to silver)
-                Row(Modifier.fillMaxWidth()) {
-                    for (code in 88 until MIRC_COLOR_COUNT) {
-                        ColorSwatch(
-                            code = code,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                        )
-                    }
-                    // Pad to full width (16 cols) with transparent spacer so swatches aren't oversized
-                    val greyPad = 16 - (MIRC_COLOR_COUNT - 88)
-                    if (greyPad > 0) Spacer(Modifier.weight(greyPad.toFloat()))
-                }
-
-                // ── Hex label for hovered/selected colour ─────────────────────
-                val labelCode = activeSel
-                if (labelCode != null) {
-                    val labelColor = mircColor(labelCode) ?: Color.Gray
-                    val hexStr = "#%06X".format(MIRC_PALETTE.getOrNull(labelCode)?.and(0xFFFFFF) ?: 0)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Box(Modifier.size(18.dp).background(labelColor, RoundedCornerShape(4.dp))
-                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp)))
-                        Text(
-                            "Code $labelCode  $hexStr",
-                            style = MaterialTheme.typography.bodySmall,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-
-                // ── Bottom buttons ─────────────────────────────────────────────
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = {
-                            selectedFgColor = null
-                            selectedBgColor = null
-                            boldActive = false
-                            italicActive = false
-                            underlineActive = false
-                            reverseActive = false
-                        },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
-                    ) { Text(stringResource(R.string.chat_clear_all)) }
-
-                    Button(
-                        onClick = { showColorPicker = false },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
-                    ) { Text(stringResource(R.string.done)) }
-                }
-            }
-        }
+            } else null,
+            uploading = uploading,
+            textStyle = chatTextStyle,
+            onDismiss = { pickerOpen = false },
+        )
     }
 
     if (showChanListSheet && isChannel) {
@@ -4948,8 +4477,19 @@ fun ChatScreen(
     // Typed reaction: draft/react carries arbitrary text, not just emoji.
     customReactionFor?.let { reactMsgId ->
         var reactionText by remember(reactMsgId) { mutableStateOf("") }
+        var pickingEmoji by remember(reactMsgId) { mutableStateOf(false) }
         val focusRequester = remember { FocusRequester() }
         LaunchedEffect(reactMsgId) { runCatching { focusRequester.requestFocus() } }
+
+        if (pickingEmoji) {
+            EmojiPickerSheet(
+                onPick = { emoji ->
+                    reactionText = emoji
+                    pickingEmoji = false
+                },
+                onDismiss = { pickingEmoji = false },
+            )
+        }
 
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { customReactionFor = null },
@@ -4962,6 +4502,14 @@ fun ChatScreen(
                         reactionText = it.replace("\n", "").take(32)
                     },
                     label = { Text(stringResource(R.string.chat_react_custom_hint)) },
+                    trailingIcon = {
+                        IconButton(
+                            onClick = { pickingEmoji = true },
+                            modifier = Modifier.focusHighlight(CircleShape),
+                        ) {
+                            Icon(Icons.Default.EmojiEmotions, contentDescription = stringResource(R.string.chat_cd_emoji))
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
@@ -4981,10 +4529,11 @@ fun ChatScreen(
                         onSendReaction(reactMsgId, reactionText.trim(), false)
                         customReactionFor = null
                     },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                 ) { Text(stringResource(R.string.chat_react_send)) }
             },
             dismissButton = {
-                TextButton(onClick = { customReactionFor = null }) {
+                TextButton(onClick = { customReactionFor = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -4993,26 +4542,39 @@ fun ChatScreen(
 
     // Topic quick-edit dialog appears when an op long-presses the topic bar.
     if (showTopicQuickEdit && canTopic) {
-        var editTopicText by remember(topic) { mutableStateOf(topic ?: "") }
+        val originalTopic = remember { topic.orEmpty() }
+        var editTopicText by remember { mutableStateOf(originalTopic) }
+        val topicLimit = remember(selNetId) { viewModel?.serverLengthLimit(selNetId, "TOPICLEN") ?: 0 }
+        val newTopic = editTopicText.trim()
+        val clearing = newTopic.isEmpty() && originalTopic.isNotBlank()
+        val topicFocus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { runCatching { topicFocus.requestFocus() } }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showTopicQuickEdit = false },
             title = { Text(stringResource(R.string.topic_edit_title)) },
             text = {
                 OutlinedTextField(
                     value = editTopicText,
-                    onValueChange = { editTopicText = it },
+                    // Topics are one line.
+                    onValueChange = { editTopicText = it.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ') },
                     label = { Text(stringResource(R.string.topic_edit_label)) },
-                    modifier = Modifier.fillMaxWidth(),
+                    supportingText = if (topicLimit > 0) ({ Text("${newTopic.length} / $topicLimit") }) else null,
+                    isError = topicLimit in 1 until newTopic.length,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    modifier = Modifier.fillMaxWidth().focusRequester(topicFocus),
                     singleLine = false,
                     maxLines = 4,
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    val t = editTopicText.trim()
-                    onSend("/topic $selBufName $t")
-                    showTopicQuickEdit = false
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.topic_set)) }
+                TextButton(
+                    enabled = newTopic != originalTopic.trim(),
+                    onClick = {
+                        if (clearing) onSend("/raw TOPIC $selBufName :") else onSend("/topic $selBufName $newTopic")
+                        showTopicQuickEdit = false
+                    },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                ) { Text(stringResource(if (clearing) R.string.topic_clear else R.string.topic_set)) }
             },
             dismissButton = {
                 TextButton(onClick = { showTopicQuickEdit = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
@@ -5254,6 +4816,28 @@ fun ChatScreen(
         }
     }
 
+    if (showNotifyList && viewModel != null && selNetId.isNotBlank()) {
+        val conn = state.connections[selNetId]
+        NotifyListDialog(
+            networkName = selNetName,
+            nicks = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty(),
+            online = conn?.watchOnline ?: emptySet(),
+            offline = conn?.watchOffline ?: emptySet(),
+            connected = conn?.connected == true,
+            monitorAvailable = conn?.monitorSupported,
+            alertsOn = state.settings.notifyListAlerts,
+            onToggleAlerts = { on -> onUpdateSettings { copy(notifyListAlerts = on) } },
+            onAdd = { nick -> viewModel.addToNotifyList(selNetId, nick) },
+            onRemove = { nick -> viewModel.removeFromNotifyList(selNetId, nick) },
+            onOpenQuery = { nick ->
+                showNotifyList = false
+                onSelectBuffer(viewModel.bufferKeyFor(selNetId, nick))
+            },
+            onDismiss = { showNotifyList = false },
+            avatarFor = { nick -> conversationAvatarUrl(state, "$selNetId::$nick") },
+        )
+    }
+
     confirmAutoAcceptFor?.let { pendingNick ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmAutoAcceptFor = null },
@@ -5449,6 +5033,20 @@ fun ChatScreen(
                     subtitle = stringResource(R.string.nick_mention_desc, selectedNick),
                     onClick = { mention(selectedNick); showNickActions = false }
                 )
+                if (viewModel != null && !selectedNick.equals(myNick, ignoreCase = true)) {
+                    val watchedNick = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty()
+                        .any { it.equals(selectedNick, ignoreCase = true) }
+                    ActionRow(
+                        icon = if (watchedNick) Icons.Default.PersonRemove else Icons.Default.PersonAdd,
+                        label = stringResource(if (watchedNick) R.string.nick_notify_remove else R.string.nick_notify_add),
+                        subtitle = stringResource(if (watchedNick) R.string.nick_notify_remove_desc else R.string.nick_notify_add_desc),
+                        onClick = {
+                            if (watchedNick) viewModel.removeFromNotifyList(selNetId, selectedNick)
+                            else viewModel.addToNotifyList(selNetId, selectedNick)
+                            showNickActions = false
+                        }
+                    )
+                }
 
                 // ── DCC ─────────────────────────────────────────────────────
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -5617,8 +5215,8 @@ fun ChatScreen(
                         subtitle = stringResource(R.string.nick_kick_ban_desc, selectedNick),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = {
-                            opsNick = selectedNick
-                            opsReason = ""
+                            chanOpsNick = selectedNick
+                            chanOpsTab = ChannelToolsTab.PEOPLE
                             showNickActions = false
                             showChanOps = true
                         }

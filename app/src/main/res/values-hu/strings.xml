@@ -12,6 +12,41 @@
     <string name="welcome_nick_error_empty">A becenév nem hiányozhat</string>
     <string name="welcome_nick_error_invalid">A becenév érvénytelen karaktereket tartalmaz</string>
     <string name="welcome_nick_error_long">A becenév legfeljebb 16 karakterből állhat</string>
+    <string name="setup_step">%1$d. lépés / %2$d</string>
+    <string name="setup_topics_title">Mi érdekel?</string>
+    <string name="setup_topics_subtitle">Válassz néhány témát, és csatornákat ajánlunk, amelyekhez csatlakozhatsz.</string>
+    <string name="setup_topics_loading">Javaslatok betöltése…</string>
+    <string name="setup_topics_unavailable">A javaslatok most nem tölthetők be. Ezt a lépést kihagyhatod, és később a Hálózatok résznél kereshetsz csatornákat.</string>
+    <string name="setup_channels_title">Javasolt csatornák</string>
+    <string name="setup_channels_subtitle">Jelöld be azokat a csatornákat, amelyekhez csatlakozni szeretnél. Bármelyikből később kiléphetsz.</string>
+    <string name="setup_channel_users">Felhasználók: %1$s</string>
+    <string name="setup_topic_show_all">Mind a(z) %1$d megjelenítése</string>
+    <string name="setup_finish">Befejezés</string>
+    <string name="setup_finish_count">Befejezés (%1$d kiválasztva)</string>
+    <string name="discover_title">Csatornák keresése</string>
+    <string name="discover_join_count">Csatlakozás (%1$d)</string>
+    <string name="discover_search_hint">Csatorna keresése</string>
+    <string name="discover_search_clear">Keresés törlése</string>
+    <string name="discover_searching">Keresés…</string>
+    <string name="discover_no_results">Nincs ilyen csatorna. Próbálj másik szót.</string>
+    <string name="discover_search_failed">A keresés most nem érhető el.</string>
+    <string name="discover_load_more">Továbbiak betöltése</string>
+    <string name="discover_results_count">Találatok: %1$s</string>
+    <string name="discover_added">Hozzáadva</string>
+    <string name="topic_chat">Beszélgetés és lazulás</string>
+    <string name="topic_linux">Linux</string>
+    <string name="topic_programming">Programozás</string>
+    <string name="topic_gaming">Játékok</string>
+    <string name="topic_music">Zene és rádió</string>
+    <string name="topic_anime">Anime és manga</string>
+    <string name="topic_retro">Retro számítástechnika</string>
+    <string name="topic_security">Biztonság és adatvédelem</string>
+    <string name="topic_science">Tudomány és űr</string>
+    <string name="topic_sports">Sport</string>
+    <string name="topic_movies">Filmek és sorozatok</string>
+    <string name="topic_books">Könyvek és írás</string>
+    <string name="topic_news">Hírek</string>
+    <string name="topic_help">IRC-súgó</string>
 
     <!-- Common / Navigation -->
     <string name="back">Vissza</string>
@@ -218,7 +253,7 @@
 
     <!-- Network screens -->
     <string name="networks_title">Hálózatok</string>
-    <string name="networks_connect">Kspcsolódás</string>
+    <string name="networks_connect">Kapcsolódás</string>
     <string name="networks_disconnect">Lecsatlakozás</string>
     <string name="networks_edit">Szerkeszt</string>
     <string name="networks_add">Hálózat hozzáadás</string>
@@ -455,6 +490,21 @@
     <string name="networks_move_up">Mozgatás fel</string>
     <string name="networks_move_down">Mozgatás le</string>
     <string name="networks_empty_detail">Válassz hálózatot a részletek megtekintéséhez</string>
+    <string name="networks_open">Megnyitás</string>
+    <string name="networks_summary">%2$d hálózatból %1$d csatlakozva</string>
+    <string name="networks_section_favourites">Kedvencek</string>
+    <string name="networks_section_other">További hálózatok</string>
+    <string name="networks_search">Hálózatok keresése</string>
+    <string name="networks_search_empty">Nincs egyező hálózat</string>
+    <string name="networks_info_server">Szerver</string>
+    <string name="networks_info_security">Biztonság</string>
+    <string name="networks_info_tls">Titkosított (TLS)</string>
+    <string name="networks_info_plaintext">Nem titkosított</string>
+    <string name="networks_info_account">Fiók</string>
+    <string name="networks_info_lag">Késleltetés</string>
+    <string name="networks_info_lag_ms">%1$d ms</string>
+    <string name="networks_info_proxy">Proxy</string>
+    <string name="networks_info_bouncer">Bouncer</string>
 
     <!-- Channel / List screen -->
     <string name="list_channels_title">Csatornák</string>
@@ -462,7 +512,6 @@
     <string name="list_title">Csatornalista</string>
 
     <!-- Chat screen — channel tools -->
-    <string name="chat_fetch_modes">Jelenlegi módok lekérdezése</string>
     <string name="chat_key_password_label">Kulcs / jelszó</string>
     <string name="chat_max_users_label">Legtöbb felhasználó</string>
     <string name="chat_message_label">Üzenet</string>
@@ -472,7 +521,6 @@
     <string name="chat_quiets_title">Némítások</string>
     <string name="chat_except_title">Kivétel</string>
     <string name="chat_invex_title">Meghívás-mentesség</string>
-    <string name="chat_text_formatting">Szövegformázás</string>
     <string name="chat_send_message">Üzenetküldés</string>
     <string name="chat_user_list">Felhasználólista</string>
     <string name="chat_drag_reorder">Húzd az átrendezéshez</string>
@@ -683,6 +731,10 @@
     <string name="setting_image_previews_desc">Csevegésben közzétett kép és YouTube link előnézet engedélyezése. A Twitter/X linkek feloldása fxtwitter.com-on keresztül történik - Az előnézet nem automatikus.</string>
     <string name="setting_previews_wifi_only">Csak Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Előnézet betöltése kizárólag Wi-Fi kapcsolat esetén, elkerülve mobil adat felhasználását.</string>
+    <string name="setting_media_cache">Gyorsítótár</string>
+    <string name="setting_media_cache_size">A gyorsítótárazott fájlok %1$s helyet foglalnak</string>
+    <string name="setting_media_cache_desc">Képelőnézetek és a videólejátszó fájljai. A méretük korlátozott, és szükség esetén újra letöltődnek.</string>
+    <string name="setting_media_cache_clear">Gyorsítótár törlése</string>
     <string name="theme_system_default">Rendszer alapértelmezés</string>
     <string name="settings_export_backup">Mentés exportálása</string>
     <string name="settings_restore_backup">Mentés visszaállítása</string>
@@ -694,7 +746,6 @@
     <string name="settings_custom_font">Egyedi betűtípus…</string>
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topik</string>
-    <string name="chat_modes_panel">Csatornamódok</string>
     <string name="chat_mode_no_external">Nincs külső üzenet</string>
     <string name="chat_mode_no_external_desc">Csatornán kívüli felhasználók üzeneteinek blokkolása</string>
     <string name="chat_mode_ops_topic">Topik csak Op-oknak</string>
@@ -876,6 +927,26 @@
     <string name="metadata_homepage">Honlap URL-je</string>
     <string name="metadata_pronouns">Névmások</string>
     <string name="metadata_bio">Bemutatkozás</string>
+    <!-- Channel tools: tabs, channel profile (draft/metadata-2) and mode groups -->
+    <string name="chan_tools_tab_channel">Csatorna</string>
+    <string name="chan_tools_tab_modes">Módok</string>
+    <string name="chan_tools_tab_people">Személyek</string>
+    <string name="chan_tools_refresh">Frissítés</string>
+    <string name="chan_topic_undo">Módosítások visszavonása</string>
+    <string name="chan_profile_title">Csatornaprofil</string>
+    <string name="chan_profile_desc">A csatorna képe és neve a beszélgetéslistákban és az értesítésekben, a HexDroidban és más, csatorna-metaadatokat támogató kliensekben.</string>
+    <string name="chan_profile_unsupported">A csatornaképekhez és -nevekhez draft/metadata-2 támogatású szerver kell. Ez a szerver nem kínálja.</string>
+    <string name="chan_profile_avatar">Kép címe (https)</string>
+    <string name="chan_profile_avatar_error">https:// kezdetű címet adj meg</string>
+    <string name="chan_profile_display_name">Megjelenítendő név</string>
+    <string name="chan_profile_save">Profil mentése</string>
+    <string name="chan_profile_saved">Mentve</string>
+    <string name="chan_profile_waiting">Elküldve. Várakozás a szerverre.</string>
+    <string name="chan_profile_no_reply">A szerver nem erősítette meg. Ha elutasította, az okát a szerver fülön találod.</string>
+    <string name="chan_profile_clear_hint">Ürítsd ki a mezőt és ments a törléshez.</string>
+    <string name="chan_modes_joining">Belépés</string>
+    <string name="chan_modes_messages">Üzenetek</string>
+    <string name="chan_modes_listing">Téma és láthatóság</string>
 
     <!-- IRCv3 account registration (draft/account-registration) -->
     <string name="menu_register_account">Fiók regisztrálása</string>
@@ -1503,7 +1574,7 @@
     <string name="vm_ev_message_deleted">(az üzenetet törölte: %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(az üzenetet törölte: %1$s: %2$s)</string>
     <string name="vm_history_divider">── Csevegési előzmények • Utolsó üzenet: %1$s ──</string>
-    <string name="vm_history_gap">── Néhány régebbi üzenet még hiányzik. Nyisd meg újra ezt a beszélgetést a betöltésük folytatásához ──</string>
+    <string name="vm_history_gap">Itt üzenetek hiányoznak. Koppints a betöltésükhöz</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d hálózat: %2$s</string>
@@ -1941,4 +2012,119 @@
     <string name="debug_info_check">Olvasd át, mielőtt nyilvánosan megosztod.</string>
     <string name="debug_info_copy">Másolás</string>
     <string name="debug_info_copied">Hibakeresési adatok másolva</string>
+
+    <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
+    <string name="chat_cd_emoji">Emoji beszúrása</string>
+    <string name="emoji_recent">Legutóbb használt</string>
+    <string name="emoji_recent_empty">Az általad használt emojik itt jelennek meg</string>
+    <string name="emoji_smileys">Hangulatjelek</string>
+    <string name="emoji_people">Emberek</string>
+    <string name="emoji_nature">Állatok és természet</string>
+    <string name="emoji_food">Étel és ital</string>
+    <string name="emoji_activities">Tevékenységek</string>
+    <string name="emoji_travel">Utazás és helyek</string>
+    <string name="emoji_objects">Tárgyak</string>
+    <string name="emoji_symbols">Szimbólumok</string>
+    <string name="emoji_flags">Zászlók</string>
+    <string name="composer_tab_emoji">Emoji</string>
+    <string name="composer_tab_format">Formázás</string>
+    <string name="composer_cd_picker">Formázás, emoji és feltöltés</string>
+    <string name="chat_fmt_applies_selection">A kijelölt szövegre vonatkozik</string>
+    <string name="chat_fmt_applies_next">A következőként beírt szövegre vonatkozik</string>
+    <string name="menu_mentions">Említések</string>
+    <string name="menu_mentions_count">Említések (%1$d)</string>
+    <string name="mentions_title">Említések</string>
+    <string name="mentions_empty">Az üzenetek, amelyekben említenek, itt jelennek meg.</string>
+    <string name="mentions_clear">Törlés</string>
+    <string name="mentions_clear_title">Törlöd az említéseket?</string>
+    <string name="mentions_clear_body">Eltávolítod az összes említést a listáról? Az üzenetek a beszélgetéseikben maradnak.</string>
+    <string name="mentions_dismiss">Eltávolítás a listáról</string>
+    <string name="menu_notify_list">Figyelőlista</string>
+    <string name="notify_list_title">Figyelőlista: %1$s</string>
+    <string name="notify_list_desc">A kiszolgáló jelzi a HexDroidnak, amikor ezek a személyek online vagy offline állapotba kerülnek.</string>
+    <string name="notify_add">Hozzáadás</string>
+    <string name="notify_add_hint">Becenév</string>
+    <string name="notify_empty">Még senki sincs a figyelőlistán.</string>
+    <string name="notify_online">online</string>
+    <string name="notify_offline">offline</string>
+    <string name="notify_unknown">ismeretlen állapot</string>
+    <string name="notify_remove">%1$s eltávolítása</string>
+    <string name="notify_unsupported">Ez a kiszolgáló nem támogatja a MONITOR parancsot, ezért az online állapot nem érhető el.</string>
+    <string name="nick_notify_add">Hozzáadás a figyelőlistához</string>
+    <string name="nick_notify_add_desc">Értesítés, amikor online lesz</string>
+    <string name="nick_notify_remove">Eltávolítás a figyelőlistáról</string>
+    <string name="nick_notify_remove_desc">Ne figyelje tovább, mikor lesz online</string>
+    <string name="notif_watched_online_title">%1$s online</string>
+    <string name="notif_watched_online_text">Most online itt: %1$s</string>
+    <string name="notif_mark_read">Megjelölés olvasottként</string>
+    <string name="notif_mute_hour">Némítás 1 órára</string>
+    <string name="channel_settings_muted_until">Értesítések szüneteltetve eddig: %1$s</string>
+    <string name="channel_settings_unmute_now">Folytatás</string>
+    <string name="vm_notify_added">%1$s felkerült a figyelőlistára</string>
+    <string name="vm_notify_already">%1$s már a figyelőlistán van</string>
+    <string name="vm_notify_empty">A figyelőlista üres. Adj hozzá valakit a /notify &lt;becenév&gt; paranccsal.</string>
+    <string name="vm_notify_list">Figyelőlista (%1$d): %2$s</string>
+    <string name="vm_notify_not_listed">%1$s nincs a figyelőlistán</string>
+    <string name="vm_notify_removed">%1$s lekerült a figyelőlistáról</string>
+    <string name="vm_notify_usage">Használat: /notify [becenév] vagy /unnotify &lt;becenév&gt;</string>
+    <string name="vm_say_usage">Használat: /say &lt;szöveg&gt;</string>
+    <string name="vm_server_buffer_text">Ez a kiszolgáló ablaka, ezért az ide írt szöveg nem kerül elküldésre. Lépj be egy csatornára a /join #csatorna paranccsal, vagy küldj nyers parancsot a /quote segítségével.</string>
+    <string name="cmd_say">A szöveg elküldése begépelt formában, akkor is, ha /-rel kezdődik</string>
+    <string name="cmd_notify">A figyelőlista megjelenítése vagy becenév hozzáadása</string>
+    <string name="cmd_unnotify">Becenév eltávolítása a figyelőlistáról</string>
+    <string name="cmd_mentions">Az említéseket tartalmazó üzenetek listájának megnyitása</string>
+    <string name="paste_guard_body">Minden sor külön üzenetként megy el.</string>
+    <string name="paste_guard_batched">Ez egyetlen többsoros üzenetként megy el. A többsoros üzeneteket nem támogató kliensek minden sort külön mutatnak.</string>
+    <string name="paste_upload">Feltöltés pasteként és a hivatkozás elküldése</string>
+    <string name="paste_one_line">Összevonás egy sorba</string>
+    <string name="paste_uploading">Feltöltés…</string>
+    <string name="paste_upload_failed">A feltöltés sikertelen: %1$s</string>
+    <string name="paste_no_service">Ehhez a hálózathoz nem érhető el paste szolgáltatás.</string>
+    <string name="paste_no_upload_hint">Ha a hosszú szöveget pasteként szeretnéd feltölteni, állíts be paste szolgáltatást itt: Beállítások &gt; Csevegés és üzenetek.</string>
+    <string name="share_to_title">Megosztás ide</string>
+    <string name="share_no_targets">Először nyiss meg egy csatornát vagy privát beszélgetést.</string>
+    <string name="share_no_upload">Ennek a hálózatnak nincs feltöltési szolgáltatása, ezért a fájlok nem lettek megosztva.</string>
+    <string name="share_no_upload_short">nincs fájlfeltöltés</string>
+    <string name="section_paste_guard">Hosszú beillesztések</string>
+    <string name="setting_paste_guard">Kérdezzen hosszú beillesztés küldése előtt</string>
+    <string name="setting_paste_guard_desc">Ha egy üzenet sok sorként menne el, választhatsz: elküldöd, egy sorba vonod, vagy pasteként feltöltöd.</string>
+    <string name="setting_paste_guard_lines">Kérdezzen ennyi sor fölött</string>
+    <string name="setting_paste_service">Paste szolgáltatás</string>
+    <string name="setting_paste_service_desc">Ahová a „Feltöltés pasteként” a hosszú szöveget küldi. Alapértelmezés: pastebin.cloud. Megadhatod egy másik Paste oldal api.php címét, vagy bármely szolgáltatást, amely a kérés törzseként fogadja a szöveget és hivatkozással válaszol. Hagyd üresen, ha inkább a hálózat saját feltöltési szolgáltatását használnád, ha van ilyen.</string>
+    <string name="setting_paste_service_https">https:// címnek kell lennie</string>
+    <string name="setting_link_previews">Hivatkozás-előnézetek</string>
+    <string name="setting_link_previews_desc">Az üzenet alatt megjeleníti a hivatkozott weboldal címét. Az oldalt a HexDroid maga tölti le, így a webhely látja az IP-címedet. Csak a nyilvános interneten elérhető https hivatkozásoknál, proxyt használó hálózaton soha.</string>
+    <string name="setting_notify_list_alerts">Figyelőlista-értesítések</string>
+    <string name="setting_notify_list_alerts_desc">Értesítés megjelenítése, amikor valaki egy hálózat figyelőlistájáról online lesz.</string>
+    <string name="setting_auto_away">Automatikus távollét</string>
+    <string name="setting_auto_away_desc">Távollévőnek jelöl, ha a HexDroid egy ideje a háttérben van, és visszajelöl, amikor visszatérsz. Az általad beállított távollétet nem módosítja.</string>
+    <string name="setting_auto_away_minutes">Percek a háttérben</string>
+    <string name="setting_auto_away_message">Távolléti üzenet</string>
+    <string name="setting_auto_away_bouncers">Bouncer-kapcsolatoknál is</string>
+    <string name="setting_auto_away_bouncers_desc">Alapból ki van kapcsolva, mert a bouncer általában magától távollévőnek jelöl, amikor nincs csatlakozott kliens.</string>
+    <string name="auto_away_default">Távol (automatikus)</string>
+    <string name="setting_theme_colour">Kiemelőszín</string>
+    <string name="theme_colour_default">HexDroid kék</string>
+    <string name="theme_colour_dynamic">Háttérkép színei</string>
+    <string name="theme_colour_teal">Kékeszöld</string>
+    <string name="theme_colour_green">Zöld</string>
+    <string name="theme_colour_purple">Lila</string>
+    <string name="theme_colour_pink">Rózsaszín</string>
+    <string name="theme_colour_orange">Narancs</string>
+    <string name="theme_colour_red">Piros</string>
+    <string name="theme_colour_custom">Egyéni</string>
+    <string name="setting_bubbles">Beszélgetésbuborékok</string>
+    <string name="setting_bubbles_desc">Az üzenetértesítések felajánlják a beszélgetés lebegő buborékban való megnyitását. Kapcsold ki a buborék gomb eltávolításához és a nyitott buborékok bezárásához. Azt, hogy mely beszélgetések jelenhetnek meg buborékként, az Android is szabályozza az értesítési beállításaiban.</string>
+
+    <!-- Topic, paste upload, delete confirmations, passphrase -->
+    <string name="topic_clear">Topik törlése</string>
+    <string name="paste_upload_to">Feltöltés ide: %1$s</string>
+    <string name="paste_upload_to_filehost">A hálózat feltöltési szolgáltatását használja</string>
+    <string name="network_delete_title">Törlöd: %1$s?</string>
+    <string name="network_delete_body">A beállításai, a mentett jelszavai, a kliens tanúsítványa, a titkosítási kulcsai és a csatornabeállításai törlődnek erről az eszközről. A mentett csevegési naplók megmaradnak. Ez nem vonható vissza.</string>
+    <string name="script_remove_title">Eltávolítod: %1$s?</string>
+    <string name="script_remove_body">A szkript törlődik erről az eszközről. Ez nem vonható vissza.</string>
+    <string name="script_remove_body_bundled">Az „Alapértelmezett szkriptek visszaállítása” visszahozza, de a rajta végzett módosítások elvesznek.</string>
+    <string name="passphrase_show">Jelmondat megjelenítése</string>
+    <string name="passphrase_hide">Jelmondat elrejtése</string>
 </resources>

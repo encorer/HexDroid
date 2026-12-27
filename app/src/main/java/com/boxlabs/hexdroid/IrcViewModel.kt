@@ -93,6 +93,13 @@ class IrcViewModel(
     internal val awayMessages: MutableMap<String, String> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Networks marked away by auto-away, which are the only ones it marks back. */
+    internal val autoAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** Waits out the background delay before auto-away. */
+    internal var autoAwayJob: Job? = null
+    /** Auto-away is in effect: the app has been in the background long enough. */
+    @Volatile internal var autoAwayActive = false
+
     /** Per buffer, the newest server-stamped line written to the log. */
     internal val lastLoggedServerMs: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
@@ -213,6 +220,8 @@ class IrcViewModel(
         const val MAX_PENDING_REACTIONS = 32
         /** Largest backwards step [settleLogOrder] will correct. */
         const val LOG_REORDER_WINDOW_MS = 60_000L
+        /** Status line written to a log where messages are missing, read back as a gap marker. */
+        const val LOG_GAP_LINE = "*** History gap: messages missing here"
         /** How long after our own join a notice counts as that channel's entry notice. */
         const val ENTRY_NOTICE_WINDOW_MS = 15_000L
         /** How long a declined script file pick keeps refusing requests the user did not start. */
@@ -383,6 +392,8 @@ class IrcViewModel(
         val bouncerOps: ArrayDeque<BouncerOp> = ArrayDeque(),
         /** soju.im/muted values listed on this connection before the subscription was confirmed. */
         val muteSync: MuteSync = MuteSync(),
+        /** The notify list has been sent with MONITOR on this connection. */
+        @Volatile var notifyListSent: Boolean = false,
     )
 
     // These per-network maps and sets are read and written from each network's event coroutine
@@ -935,6 +946,9 @@ class IrcViewModel(
                     it.client.nickRegainEnabled = s.nickRegainEnabled
                 }
                 syncPushNotifyPolicy()
+                if (st.settingsLoaded && s.bubblesEnabled != st.settings.bubblesEnabled) {
+                    runCatching { notifier.refreshConversations() }
+                }
                 maybeAutoConnect()
                 maybeRestoreDesiredConnections()
             }
@@ -1423,20 +1437,6 @@ class IrcViewModel(
             // The same profile a fresh install starts with.
             val n = repo.defaultNetworks().firstOrNull { it.id == "AfterNET" } ?: return@launch
             repo.upsertNetwork(n)
-        }
-    }
-
-    /**
-     * Called from the WelcomeScreen to persist the chosen language and nick, mark welcome as done,
-     * and apply the nick to all default network profiles.
-     */
-    fun completeWelcome(languageCode: String, nick: String) {
-        updateAllDefaultNetworkNicks(nick)
-        updateSettings {
-            copy(
-                welcomeCompleted = true,
-                appLanguage = languageCode
-            )
         }
     }
 
@@ -2594,8 +2594,7 @@ fun startAddNetwork() {
 
         typingDoneJob?.cancel()
 
-        // "//" sends a literal slash, so only a single leading slash marks a command.
-        val isCommand = text.startsWith("/") && !text.startsWith("//")
+        val isCommand = SlashInput.isCommand(SlashInput.stripLeadingFormatting(text.trimStart()))
         if (text.isEmpty() || isCommand) {
             typingLastKey?.let { sendTypingDone(it) }
             typingLastKey = null
@@ -2624,15 +2623,17 @@ fun startAddNetwork() {
     /**
      * Send what the user typed in the input box. `on INPUT` script handlers see it first and may
      * rewrite or halt it; lines sent by scripts, buttons and menus use [sendInput] and skip them.
+     * [pasteGuard] is false for composers outside the main screen, which cannot show its dialog.
      */
-    fun sendUserInput(raw: String, targetKey: String? = null) {
+    fun sendUserInput(raw: String, targetKey: String? = null, pasteGuard: Boolean = true) {
+        onAutoAwayInteraction()
         val st = _state.value
         val key = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
         if (key.isBlank() || raw.isBlank()) return
         val (netId, bufferName) = splitKey(key)
         val result = scriptEngine.onInput(com.boxlabs.hexdroid.script.InputEvent(netId, bufferName, raw))
         if (result.halted) return
-        sendInputInternal(result.text, 0, targetKey)
+        sendInputInternal(result.text, 0, targetKey, fromUser = true, pasteConfirmed = !pasteGuard)
     }
 
     fun joinChannel(channel: String) {
@@ -2838,18 +2839,20 @@ fun startAddNetwork() {
     /** Buffers whose replay batch ended while its lines were still held. */
     internal val dividerAfterFlush: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
-    /**
-     * Oldest message of the last page each buffer received, anchoring the next request. The spec
-     * pages from the previous reply, not from the screen: a page that deduplicated to nothing
-     * leaves the buffer unchanged, and anchoring on it would repeat the request forever.
-     */
-    internal val historyAnchors: MutableMap<String, UiMessage> =
+    /** Where the last older page for each buffer began on the wire; the next request pages from it. */
+    internal val historyAnchors: MutableMap<String, HistoryAnchor> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Consecutive pages per buffer that reached no further back than they were asked from. */
+    internal val historyStalls: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
+
+    /** Buffers opened most recently, oldest first. They keep scrollback held beyond the cap. */
+    internal val recentlyViewed = ArrayDeque<String>()
+
     /**
-     * Oldest message each buffer saw arrive live this session, which is the far end of any
-     * gap a catch-up has to fill. Dropped with the rest of a network's history state on
-     * registration, since it describes the connection that ended.
+     * Oldest message each buffer saw arrive live this session; a catch-up fetches the page
+     * before it. Dropped with the rest of a network's history state on registration, since it
+     * describes the connection that ended.
      */
     internal val sessionFirstLive: MutableMap<String, UiMessage> =
         java.util.concurrent.ConcurrentHashMap()
@@ -2872,22 +2875,18 @@ fun startAddNetwork() {
         val rt = runtimes[netId] ?: return
         if (!rt.client.supportsChatHistory()) return
 
-        // Anchor on the oldest message of the previous page where there was one, otherwise
-        // on the oldest the buffer holds. System lines are generated locally, so their
-        // timestamps and absent msgids mean nothing to the server.
-        //
-        // A server that takes no timestamp selector can only be anchored on a message it
-        // sent, so lines read back from the log files are no use. With none to anchor on the
-        // request below falls through to LATEST, whose reply carries msgids to page from.
+        // Pages from where the previous page began, else the oldest line from the server.
+        // Without a usable anchor the request falls through to LATEST.
         val needsMsgId = !rt.client.acceptsHistoryTimestamps()
         val usable = { m: UiMessage -> m.from != null && (!needsMsgId || m.msgId != null) }
-        val oldest = historyAnchors[key]?.takeIf(usable) ?: buf.messages.firstOrNull(usable)
+        val oldest = historyAnchors[key]?.takeIf { !needsMsgId || it.msgId != null }
+            ?: buf.messages.firstOrNull(usable)?.let { HistoryAnchor.of(it) }
         val anchorTs = oldest?.let {
             runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull()
         }
 
         // Before sending: the send suspends and a reply can arrive before it resumes.
-        if (!chatHistory.begin(key, BackfillKind.OLDER)) return
+        if (!chatHistory.begin(key, BackfillKind.OLDER, oldest)) return
         setHistoryFlags(key, loading = true, exhausted = false)
 
         viewModelScope.launch {
@@ -2987,8 +2986,11 @@ fun startAddNetwork() {
         return runtimes[netId]?.client?.supportsChatHistory() == true
     }
 
-    /** Where each buffer's catch-up has reached, for the next page and for resuming a gap. */
-    internal val catchupCursor: MutableMap<String, UiMessage> = java.util.concurrent.ConcurrentHashMap()
+    /** How far back each buffer's catch-up page has to reach: what it held from before. */
+    internal val catchupSince: MutableMap<String, HistoryAnchor> = java.util.concurrent.ConcurrentHashMap()
+
+    /** Each open history gap, by the id of the line marking it. */
+    internal val historyGaps: MutableMap<Long, HistoryGap> = java.util.concurrent.ConcurrentHashMap()
 
     /** The first message id of each network's current connection. */
     internal val historySessionStartId: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
@@ -2999,8 +3001,8 @@ fun startAddNetwork() {
     /** When we last left each channel this session, by the server's clock where given. */
     internal val leftChannelAtMs: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
 
-    /** Channels whose join catch-up waits for their saved log, with the page size to use. */
-    internal val pendingJoinCatchups: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
+    /** Buffers whose catch-up waits for their saved log, with the page size to use. */
+    internal val pendingCatchups: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
 
     /** Log writes run here one at a time, so lines reach each file in the order they arrived. */
     internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
@@ -3011,11 +3013,6 @@ fun startAddNetwork() {
     /** Channels from an irc:// link to join once each network has registered. */
     internal val pendingUriJoins: MutableMap<String, List<AutoJoinChannel>> = java.util.concurrent.ConcurrentHashMap()
 
-    /** Where each buffer's last catch-up request was anchored, to tell progress from a loop. */
-    internal val catchupAnchorMs: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
-
-    /** The line marking each buffer's unfilled gap, so it can be taken out again. */
-    internal val gapMarkers: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
 
     /**
      * Unsent composer text per buffer. Delegated to [DraftStore] rather than held as
@@ -3347,6 +3344,53 @@ fun startAddNetwork() {
      * the proxy.
      */
     fun uploadFileToFilehost(netId: String, uri: android.net.Uri, onDone: (url: String?, error: String?) -> Unit) {
+        uploadToFilehost(
+            netId = netId,
+            describe = {
+                val name = queryDisplayName(uri)
+                    ?: runCatching { java.net.URLDecoder.decode(uri.lastPathSegment ?: "", "UTF-8") }.getOrNull()
+                val size = try {
+                    appContext.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
+                        if (c.moveToFirst()) {
+                            val idx = c.getColumnIndex(OpenableColumns.SIZE)
+                            if (idx >= 0 && !c.isNull(idx)) c.getLong(idx) else -1L
+                        } else -1L
+                    } ?: -1L
+                } catch (_: Throwable) { -1L }
+                val mime = runCatching { appContext.contentResolver.getType(uri) }.getOrNull()
+                Triple(name, mime, size)
+            },
+            open = { appContext.contentResolver.openInputStream(uri) },
+            onDone = onDone,
+        )
+    }
+
+    /** Upload [bytes] as a file named [fileName] to the network's FILEHOST endpoint. See [uploadFileToFilehost]. */
+    fun uploadBytesToFilehost(
+        netId: String,
+        bytes: ByteArray,
+        fileName: String,
+        mimeType: String,
+        onDone: (url: String?, error: String?) -> Unit,
+    ) {
+        uploadToFilehost(
+            netId = netId,
+            describe = { Triple(fileName, mimeType, bytes.size.toLong()) },
+            open = { java.io.ByteArrayInputStream(bytes) },
+            onDone = onDone,
+        )
+    }
+
+    /**
+     * The FILEHOST upload behind [uploadFileToFilehost] and [uploadBytesToFilehost]. [describe]
+     * gives the name, MIME type and size (or -1), and [open] the content; both run off the main thread.
+     */
+    private fun uploadToFilehost(
+        netId: String,
+        describe: () -> Triple<String?, String?, Long>,
+        open: () -> java.io.InputStream?,
+        onDone: (url: String?, error: String?) -> Unit,
+    ) {
         val cfg = runtimes[netId]?.client?.config
         val uploadUrl = _state.value.connections[netId]?.filehostUrl
         if (cfg == null || uploadUrl.isNullOrBlank()) {
@@ -3380,20 +3424,10 @@ fun startAddNetwork() {
         }
         viewModelScope.launch(Dispatchers.IO) {
             val result = try {
-                val name = queryDisplayName(uri)
-                    ?: runCatching { java.net.URLDecoder.decode(uri.lastPathSegment ?: "", "UTF-8") }.getOrNull()
-                val size = try {
-                    appContext.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
-                        if (c.moveToFirst()) {
-                            val idx = c.getColumnIndex(OpenableColumns.SIZE)
-                            if (idx >= 0 && !c.isNull(idx)) c.getLong(idx) else -1L
-                        } else -1L
-                    } ?: -1L
-                } catch (_: Throwable) { -1L }
-                val mime = runCatching { appContext.contentResolver.getType(uri) }.getOrNull()
+                val (name, mime, size) = describe()
 
                 fun send(declaredLength: Long): FilehostUpload.Result {
-                    val stream = appContext.contentResolver.openInputStream(uri)
+                    val stream = open()
                         ?: return FilehostUpload.Result(null, appContext.getString(R.string.vm_file_open_failed))
                     return stream.use { inp ->
                         FilehostUpload.upload(
@@ -3461,6 +3495,23 @@ fun startAddNetwork() {
     fun requestOwnMetadata(netId: String) {
         viewModelScope.launch {
             runCatching { runtimes[netId]?.client?.sendMetadata("*", "LIST") }
+        }
+    }
+
+    /** Ask for [channel]'s avatar and display name. Replies land in avatarUrls and displayNames. */
+    fun requestChannelMetadata(netId: String, channel: String) {
+        viewModelScope.launch {
+            runCatching { runtimes[netId]?.client?.sendMetadata(channel, "GET", "avatar display-name") }
+        }
+    }
+
+    /** Set one of [channel]'s draft/metadata-2 keys; a null or blank value removes it. */
+    fun setChannelMetadata(netId: String, channel: String, key: String, value: String?) {
+        val v = value?.trim()
+        viewModelScope.launch {
+            runCatching {
+                runtimes[netId]?.client?.sendMetadata(channel, "SET", if (v.isNullOrEmpty()) key else "$key :$v")
+            }
         }
     }
 

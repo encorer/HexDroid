@@ -54,6 +54,16 @@ import com.boxlabs.hexdroid.AppScreen
 import com.boxlabs.hexdroid.ui.script.ScriptsScreen
 import com.boxlabs.hexdroid.ui.script.ScriptViewHost
 import com.boxlabs.hexdroid.IrcViewModel
+import com.boxlabs.hexdroid.addSuggestedChannels
+import com.boxlabs.hexdroid.bufKey
+import com.boxlabs.hexdroid.cancelShare
+import com.boxlabs.hexdroid.clearMentions
+import com.boxlabs.hexdroid.completeSetup
+import com.boxlabs.hexdroid.deliverShare
+import com.boxlabs.hexdroid.dismissMention
+import com.boxlabs.hexdroid.openMention
+import com.boxlabs.hexdroid.resolvePasteGuard
+import com.boxlabs.hexdroid.sendComposerReply
 import com.boxlabs.hexdroid.data.ThemeMode
 import com.boxlabs.hexdroid.ui.theme.HexDroidIRCTheme
 import androidx.compose.foundation.layout.Box
@@ -234,6 +244,8 @@ fun AppRoot(
     key(themeMode, state.settings.fontChoice, state.settings.customFontPath) {
         HexDroidIRCTheme(
             themeMode = themeMode,
+            themeColor = state.settings.themeColor,
+            themeColorCustomInt = state.settings.themeColorCustomInt,
             fontChoice = state.settings.fontChoice,
             customFontPath = state.settings.customFontPath
         ) {
@@ -243,8 +255,9 @@ fun AppRoot(
         // Welcome screen gate: shown before everything else on first launch.
         if (showWelcome) {
             WelcomeScreen(
-                onContinue = { langCode, nick ->
-                    vm.completeWelcome(langCode, nick)
+                networks = state.networks,
+                onContinue = { langCode, nick, picks ->
+                    vm.completeSetup(langCode, nick, picks)
                     welcomeCompletedThisSession = true
                 }
             )
@@ -270,6 +283,7 @@ fun AppRoot(
                     // Mirror the top-bar arrow: Trusted Senders was opened from Transfers,
                     // so system Back returns there rather than jumping to chat.
                     AppScreen.DCC_TRUSTED -> vm.goTo(AppScreen.TRANSFERS)
+                    AppScreen.DISCOVER -> vm.goTo(AppScreen.NETWORKS)
                     AppScreen.NETWORKS -> vm.backToChat()
                     else -> vm.backToChat()
                 }
@@ -287,7 +301,7 @@ fun AppRoot(
                     state = state,
                     onSelectBuffer = vm::openBuffer,
                     onSend = vm::sendUserInput,
-                    onSendReply = vm::sendToBuffer,
+                    onSendReply = vm::sendComposerReply,
                     onSendReaction = { msgId, emoji, remove -> vm.sendReaction(msgId, emoji, remove) },
                     onDisconnect = vm::disconnectActive,
                     onReconnect = vm::reconnectActive,
@@ -355,6 +369,11 @@ fun AppRoot(
                     },
                     onDismissLocalNetworkWarning = vm::dismissLocalNetworkWarning,
                     onOpenSettings = { vm.goTo(AppScreen.SETTINGS) },
+                    onOpen = { netId ->
+                        val current = state.selectedBuffer
+                        vm.openBuffer(if (current.startsWith("$netId::")) current else vm.bufKey(netId, "*server*"))
+                    },
+                    onFindChannels = { vm.goTo(AppScreen.DISCOVER) },
                     onReorder = vm::reorderNetworks,
                     onToggleFavourite = vm::toggleFavourite,
                     bouncerActions = bouncerActions,
@@ -482,6 +501,20 @@ fun AppRoot(
                     onUnignoreNick = vm::unignoreNick,
                     onSetIgnoreTypes = vm::setIgnoreTypes,
                 )
+
+                AppScreen.DISCOVER -> DiscoverChannelsScreen(
+                    networks = state.networks,
+                    onBack = { vm.goTo(AppScreen.NETWORKS) },
+                    onJoin = vm::addSuggestedChannels,
+                )
+
+                AppScreen.MENTIONS -> MentionsScreen(
+                    state = state,
+                    onBack = vm::backToChat,
+                    onOpen = { entry -> vm.openMention(entry) },
+                    onDismiss = { entry -> vm.dismissMention(entry) },
+                    onClearAll = { vm.clearMentions() },
+                )
 }
             }
 
@@ -578,6 +611,21 @@ fun AppRoot(
             onAction = vm::scriptViewAction,
             onClose = vm::closeScriptView,
             onScreenChanged = vm::scriptScreenChanged,
+        )
+    }
+
+    // Text held by the paste guard until the user chooses how to send it.
+    state.pasteGuard?.let { req ->
+        PasteGuardDialog(req = req, onChoice = { choice -> vm.resolvePasteGuard(choice) })
+    }
+
+    // Something shared from another app without a conversation picked yet.
+    state.pendingShare?.let { share ->
+        ShareTargetDialog(
+            state = state,
+            share = share,
+            onPick = { key -> vm.deliverShare(key, share) },
+            onDismiss = { vm.cancelShare() },
         )
     }
 }
